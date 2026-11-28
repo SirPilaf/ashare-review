@@ -1,0 +1,88 @@
+{
+ "generated_at": "2026-11-23T21:58:09",
+ "window": [
+  "2026-11-03",
+  "2026-11-20"
+ ],
+ "note": "涨停池为东财精确口径（近14个交易日）；次日收益用前复权日K（qfq 优先、raw 兜底）；promote_rate=次日仍在涨停池的比例；3日收益样本较少。",
+ "summary": {
+  "samples": 719,
+  "dates": 14,
+  "next_win_rate": 0.569,
+  "next_avg_pct": 1.64
+ },
+ "by_boards": [
+  {
+   "group": "1板",
+   "samples": 566,
+   "next_avg_pct": 1.67,
+   "next_median_pct": 1.56,
+   "next_win_rate": 0.581,
+   "next3_avg_pct": -1.59,
+   "next3_win_rate": 0.408,
+   "promote_rate": 0.184
+  },
+  {
+   "group": "2板",
+   "samples": 104,
+   "next_avg_pct": 0.65,
+   "next_median_pct": -0.67,
+   "next_win_rate": 0.462,
+   "next3_avg_pct": -0.58,
+   "next3_win_rate": 0.38,
+   "promote_rate": 0.288
+  },
+  {
+   "group": "3板",
+   "samples": 29,
+   "next_avg_pct": 3.32,
+   "next_median_pct": 6.63,
+   "next_win_rate": 0.621,
+   "next3_avg_pct": 1.25,
+   "next3_win_rate": 0.5,
+   "promote_rate": 0.448
+  },
+  {
+   "group": "4板+",
+   "samples": 20,
+   "next_avg_pct": 3.3,
+   "next_median_pct": 4.81,
+   "next_win_rate": 0.7,
+   "next3_avg_pct": 2.61,
+   "next3_win_rate": 0.611,
+   "promote_rate": 0.4
+  }
+ ],
+ "by_stage": [
+  {
+   "stage": "diverge",
+   "samples": 136,
+   "next_avg_pct": 1.33,
+   "next_win_rate": 0.574
+  },
+  {
+   "stage": "ebb",
+   "samples": 202,
+   "next_avg_pct": 2.36,
+   "next_win_rate": 0.584
+  },
+  {
+   "stage": "ferment",
+   "samples": 251,
+   "next_avg_pct": 0.53,
+   "next_win_rate": 0.47
+  },
+  {
+   "stage": "freeze",
+   "samples": 23,
+   "next_avg_pct": -3.4,
+   "next_win_rate": 0.304
+  },
+  {
+   "stage": "start",
+   "samples": 107,
+   "next_avg_pct": 4.35,
+   "next_win_rate": 0.822
+  }
+ ]
+}
