@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#080c12">
+  <meta name="description" content="A 股盘后复盘看板：情绪节点、题材评分、事件驱动、形态信号、涨停明细与统计">
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiNmNWE2MjMiLz48dGV4dCB4PSIzMiIgeT0iNDYiIGZvbnQtc2l6ZT0iMzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMwYTBmMTYiIGZvbnQtZmFtaWx5PSJQaW5nRmFuZyBTQywgTWljcm9zb2Z0IFlhSGVpLCBzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iNzAwIj7lpI08L3RleHQ+PC9zdmc+">
+  <title>龙头复盘 · A 股情绪看板</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- ============ 全局头部：品牌 / 一级 Tab / 刷新 ============ -->
+  <header class="app-header">
+    <div class="h-brand">
+      <div class="brand-logo" aria-hidden="true">复</div>
+      <div class="brand-text">
+        <h1>龙头复盘</h1>
+        <p class="brand-sub">A 股情绪 · 题材 · 事件 · 信号</p>
+      </div>
+      <span class="trade-date" id="trade-date" title="数据交易日">--</span>
+      <span class="source-badge" id="source-badge">加载中</span>
+      <div class="date-nav" id="date-nav" hidden>
+        <label for="date-select">回看</label>
+        <select id="date-select" aria-label="选择交易日"></select>
+      </div>
+    </div>
+
+    <nav class="page-tabs" id="page-tabs" aria-label="看板分区">
+      <a class="page-tab" data-page="overview" href="#/overview">总览</a>
+      <a class="page-tab" data-page="themes" href="#/themes">题材</a>
+      <a class="page-tab" data-page="events" href="#/events">事件</a>
+      <a class="page-tab" data-page="signals" href="#/signals">信号</a>
+      <a class="page-tab" data-page="detail" href="#/detail">明细</a>
+      <a class="page-tab" data-page="stats" href="#/stats">统计</a>
+      <a class="page-tab" data-page="risk" href="#/risk">风险</a>
+      <a class="page-tab" data-page="help" href="#/help">帮助</a>
+    </nav>
+
+    <div class="h-search" id="global-search">
+      <input id="global-search-input" class="global-search-input" type="search"
+             placeholder="搜索股票 / 题材 / 事件（/）" autocomplete="off"
+             aria-label="全局搜索" aria-expanded="false" aria-controls="global-search-results">
+      <div class="global-search-results" id="global-search-results" hidden role="listbox" aria-label="搜索建议"></div>
+    </div>
+
+    <div class="h-actions">
+      <button type="button" class="refresh-btn" id="refresh-btn" title="抓取最新行情 / 涨停池 / 同花顺 / 财联社并重建看板（约 2~5 分钟）">⟳ 刷新</button>
+      <span class="refresh-state" id="refresh-state" hidden></span>
+      <button type="button" class="refresh-log-toggle" id="refresh-log-toggle" hidden aria-expanded="false">日志</button>
+    </div>
+    <div class="refresh-progress" id="refresh-progress" hidden aria-hidden="true"><i id="refresh-progress-fill"></i></div>
+    <pre class="refresh-log" id="refresh-log" hidden></pre>
+  </header>
+
+  <main class="pages">
+    <div class="error-banner" id="error-banner" role="alert" aria-live="polite" hidden></div>
+
+    <!-- ================= 总览 ================= -->
+    <section class="page" data-page="overview" id="page-overview" aria-label="总览">
+      <div class="ov-top-strip" id="ov-top-strip">
+        <section class="overnight-strip" id="overnight-strip" aria-label="隔夜映射" hidden>
+          <span class="os-title">隔夜映射</span>
+          <div class="os-quotes" id="overnight-quotes"></div>
+          <div class="os-mapping" id="overnight-mapping"></div>
+          <span class="os-summary" id="overnight-summary"></span>
+        </section>
+        <button type="button" class="risk-badge" id="risk-badge" hidden title="查看风险雷达（风险公告 / 解禁 / 财经日历）">
+          <span class="rb-icon" aria-hidden="true">⚠</span>
+          <span id="risk-badge-text">高风险 -- 只</span>
+          <span class="rb-mid" id="risk-badge-mid"></span>
+        </button>
+      </div>
+
+      <div class="ov-grid ov-grid-top">
+        <section class="panel ov-market" aria-label="情绪与关键指标">
+          <div class="ov-market-head">
+            <div class="stage-head">
+              <span class="stage-title">情绪节点</span>
+              <span class="stage-label" id="stage-label">--</span>
+              <span class="stage-score" title="情绪温度 0-100"><b id="stage-score">--</b><small>/100</small></span>
+            </div>
+            <div class="temp-bar" id="temp-bar" role="img" aria-label="情绪温度 6 档"></div>
+            <ul class="stage-reasons" id="stage-reasons"></ul>
+          </div>
+          <div class="kpi-grid-compact" id="kpi-grid" aria-label="关键指标"></div>
+        </section>
+
+        <section class="panel ov-pulse" id="panel-theme-pulse" aria-label="最强主题与升温分支">
+          <header class="panel-head">
+            <h2>最强主题</h2>
+            <span class="panel-meta" id="theme-pulse-meta">--</span>
+            <a class="link-more" href="#/themes">题材页 →</a>
+          </header>
+          <div class="panel-body pulse-body" id="theme-pulse-body">
+            <div class="loading">加载中…</div>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel ov-core" id="panel-core" aria-label="市场核心池" hidden>
+        <header class="panel-head">
+          <h2>核心池 · 减法聚焦</h2>
+          <span class="panel-meta" id="core-meta">--</span>
+          <a class="link-more" href="#/themes" id="core-more-link">查看全部题材核心 →</a>
+        </header>
+        <div class="ov-core-body" id="core-body">
+          <div class="loading">加载中…</div>
+        </div>
+      </section>
+
+      <div class="ov-grid ov-grid-main">
+        <section class="panel panel-ladder ov-ladder" id="panel-ladder" aria-label="连板梯队">
+          <header class="panel-head">
+            <h2>连板梯队</h2>
+            <span class="panel-meta" id="ladder-meta">--</span>
+          </header>
+          <div class="panel-body scroll-y ov-ladder-body" id="ladder-body">
+            <div class="loading">加载中…</div>
+          </div>
+        </section>
+
+        <section class="panel ov-broken" id="panel-broken" aria-label="断板股观察池" hidden>
+          <header class="panel-head">
+            <h2>断板观察池</h2>
+            <span class="panel-meta" id="broken-meta">--</span>
+          </header>
+          <div class="panel-body scroll-y ov-broken-body" id="broken-body">
+            <div class="loading">加载中…</div>
+          </div>
+        </section>
+
+        <section class="panel ov-signals" aria-label="信号预览">
+          <header class="panel-head">
+            <h2>信号预览</h2>
+            <span class="panel-meta" id="signal-preview-meta">--</span>
+            <a class="link-more" href="#/signals">全部信号 →</a>
+          </header>
+          <div class="panel-body scroll-y" id="signal-preview-body">
+            <div class="loading">加载中…</div>
+          </div>
+        </section>
+      </div>
+
+      <section class="ov-auction" id="auction-block" aria-label="盘前竞价摘要">
+        <button type="button" class="auction-strip" id="auction-toggle" aria-expanded="false" aria-controls="auction-body">
+          <span class="auction-title">盘前竞价</span>
+          <span class="auction-badge" id="auction-badge">--</span>
+          <span class="auction-chips" id="auction-chips"></span>
+          <span class="auction-caret" id="auction-caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="auction-body" id="auction-body">
+          <div class="auction-summary" id="auction-summary"></div>
+          <div class="auction-list scroll-y" id="auction-list">
+            <div class="loading">加载中…</div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ================= 题材 ================= -->
+    <section class="page" data-page="themes" id="page-themes" aria-label="题材">
+      <div class="page-head">
+        <div>
+          <h2>题材</h2>
+          <p>题材评分榜 → 题材族分支 → 轮动候选，回答「资金在哪个题材、下一步轮到谁」</p>
+        </div>
+        <span class="panel-hint">点击行 → 筛明细</span>
+      </div>
+      <div class="themes-layout">
+        <section class="panel theme-rating" id="panel-theme-rating" aria-label="题材评分榜">
+          <header class="panel-head">
+            <h2>题材评分榜</h2>
+            <div class="rating-switch" id="theme-rating-tabs" role="tablist" aria-label="题材/行业榜">
+              <button type="button" class="rating-tab active" data-kind="theme" role="tab" aria-selected="true">题材榜</button>
+              <button type="button" class="rating-tab" data-kind="industry" role="tab" aria-selected="false">行业榜</button>
+            </div>
+            <span class="panel-meta" id="theme-rating-meta">--</span>
+          </header>
+          <div class="panel-body no-pad">
+            <div class="table-wrap theme-rating-wrap" id="theme-rating-body">
+              <div class="loading">加载中…</div>
+            </div>
+          </div>
+        </section>
+
+        <div class="themes-side">
+          <section class="panel" id="panel-families" aria-label="题材族">
+            <header class="panel-head">
+              <h2>题材族 → 分支</h2>
+              <span class="panel-meta" id="families-meta">--</span>
+            </header>
+            <div class="panel-body scroll-y" id="families-body">
+              <div class="loading">加载中…</div>
+            </div>
+          </section>
+
+          <section class="panel" id="panel-rotation" aria-label="轮动候选">
+            <header class="panel-head">
+              <h2>轮动候选</h2>
+              <span class="panel-meta" id="rotation-meta">--</span>
+            </header>
+            <div class="panel-body scroll-y" id="rotation-body">
+              <div class="loading">加载中…</div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <details class="panel panel-fold core-themes-fold" id="core-themes-fold" open>
+        <summary>
+          <span class="fold-title">题材核心股 · 减法视图</span>
+          <span class="fold-meta" id="core-themes-meta">--</span>
+        </summary>
+        <div class="fold-body core-themes-body" id="core-themes-body">
+          <div class="loading">加载中…</div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ================= 事件 ================= -->
+    <section class="page" data-page="events" id="page-events" aria-label="事件">
+      <div class="page-head">
+        <div>
+          <h2>事件驱动</h2>
+          <p>按事件类型分组，联动相关涨停股与财联社快讯，回答「今天涨的是因为什么事」</p>
+        </div>
+        <span class="panel-hint">点击股票 → 筛明细</span>
+      </div>
+      <div class="event-tabs" id="event-tabs" role="tablist" aria-label="事件类型"></div>
+      <div class="events-grid" id="events-body">
+        <div class="loading">加载中…</div>
+      </div>
+    </section>
+
+    <!-- ================= 信号 ================= -->
+    <section class="page" data-page="signals" id="page-signals" aria-label="信号">
+      <div class="page-head">
+        <div>
+          <h2>形态信号</h2>
+          <p>首次突破 / 二波 / 趋势低吸 / 四层共振，每只候选附五道闸（红黄绿）</p>
+        </div>
+      </div>
+      <section class="panel panel-signals page-fill" id="panel-signals" aria-label="形态信号">
+        <header class="panel-head">
+          <h2>信号列表</h2>
+          <span class="panel-meta" id="signals-meta">五道闸 · 盘后扫描</span>
+          <div class="signals-core-tools" id="signals-core-tools" hidden>
+            <label class="core-only-toggle" title="只显示辨识度为核心/龙头的信号（减法聚焦）">
+              <input type="checkbox" id="signals-core-only" checked> 只看核心
+            </label>
+          </div>
+        </header>
+        <div class="signal-tabs" id="signal-tabs" role="tablist" aria-label="信号分类"></div>
+        <div class="panel-body scroll-y signal-body" id="signals-body" role="tabpanel">
+          <div class="loading">加载中…</div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ================= 明细 ================= -->
+    <section class="page" data-page="detail" id="page-detail" aria-label="涨停明细">
+      <div class="page-head">
+        <div>
+          <h2>涨停明细</h2>
+          <p>默认核心字段；更多字段可开启。排序 / 筛选 / 搜索 / 题材点选均保留</p>
+        </div>
+      </div>
+      <section class="panel panel-detail page-fill" id="panel-detail" aria-label="涨停明细表">
+        <header class="panel-head detail-head">
+          <h2>涨停明细</h2>
+          <span class="panel-meta" id="detail-meta">--</span>
+          <div class="detail-tools">
+            <input id="detail-search" class="search-input" type="search" placeholder="搜索代码 / 名称 / 题材 / 原因" autocomplete="off" aria-label="搜索涨停明细">
+            <select id="detail-sector" aria-label="按行业筛选"><option value="">全部行业</option></select>
+            <select id="detail-boards" aria-label="按连板筛选"><option value="">全部连板</option></select>
+            <label class="detail-more-toggle" title="显示首封/封成比/流通市值等次级字段">
+              <input type="checkbox" id="detail-more-fields"> 更多字段
+            </label>
+            <label class="detail-more-toggle" id="detail-risk-only-wrap" title="只显示有风险公告的个股（红=高风险，黄=中风险）" hidden>
+              <input type="checkbox" id="detail-risk-only"> 只看有风险
+            </label>
+            <label class="detail-more-toggle" id="detail-core-only-wrap" title="只显示辨识度为核心/龙头的个股（减法聚焦）" hidden>
+              <input type="checkbox" id="detail-core-only"> 只看核心
+            </label>
+            <button id="detail-reset" class="btn-reset" type="button">重置</button>
+          </div>
+        </header>
+        <div class="table-wrap detail-wrap" id="detail-body">
+          <div class="loading">加载中…</div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ================= 统计 ================= -->
+    <section class="page" data-page="stats" id="page-stats" aria-label="统计">
+      <div class="page-head">
+        <div>
+          <h2>统计</h2>
+          <p>人气 / 快讯 / 龙虎榜（今日榜单 · 席位胜率）/ 信号后验 / 成交额，回答「资金关注度、席位行为与胜率」</p>
+        </div>
+      </div>
+      <div class="grid grid-aux" id="grid-aux" aria-label="人气榜与财联社快讯" hidden>
+        <section class="panel panel-hotrank" id="panel-hotrank" aria-label="人气榜" hidden>
+          <header class="panel-head">
+            <h2>人气榜</h2>
+            <span class="panel-meta" id="hotrank-meta">--</span>
+            <span class="panel-hint" id="hotrank-hint">点击标的定位明细</span>
+          </header>
+          <div class="hotrank-tabs" id="hotrank-tabs" role="tablist" aria-label="人气榜类型"></div>
+          <div class="panel-body scroll-y" id="hotrank-body">
+            <div class="loading">加载中…</div>
+          </div>
+        </section>
+
+        <section class="panel panel-news" id="panel-news" aria-label="财联社快讯" hidden>
+          <header class="panel-head">
+            <h2>财联社快讯</h2>
+            <span class="panel-meta" id="news-meta">--</span>
+            <div class="news-tools">
+              <label class="news-ab" title="只看 A/B 级快讯"><input type="checkbox" id="news-ab-only"> 只看 A/B</label>
+              <button type="button" class="news-collapse" id="news-collapse" aria-expanded="true">收起 ▾</button>
+            </div>
+          </header>
+          <div class="panel-body scroll-y news-body" id="news-body"></div>
+        </section>
+      </div>
+
+      <section class="panel panel-lhb" id="panel-lhb" aria-label="龙虎榜" hidden>
+        <header class="panel-head">
+          <h2>龙虎榜</h2>
+          <div class="lhb-view-tabs" id="lhb-view-tabs" role="tablist" aria-label="龙虎榜视图">
+            <button type="button" class="lhb-view-tab active" data-view="today" role="tab" aria-selected="true">今日榜单</button>
+            <button type="button" class="lhb-view-tab" data-view="stats" role="tab" aria-selected="false" hidden>席位胜率</button>
+          </div>
+          <span class="panel-meta" id="lhb-meta">--</span>
+          <div class="lhb-tag-filter" id="lhb-tag-filter" role="tablist" aria-label="龙虎榜标签筛选"></div>
+        </header>
+        <div class="lhb-summary" id="lhb-summary"></div>
+        <div class="panel-body lhb-body" id="lhb-body">
+          <div class="loading">加载中…</div>
+        </div>
+        <div class="lhb-footer" id="lhb-today-footer">
+          <button type="button" class="lhb-expand" id="lhb-expand" hidden>展开全部 ▾</button>
+        </div>
+        <div class="lhb-stats" id="lhb-stats" hidden>
+          <div class="lhb-stats-summary" id="lhb-stats-summary"></div>
+          <div class="lhb-kind-cards" id="lhb-kind-cards"></div>
+          <div class="lhb-stats-toolbar">
+            <div class="lhb-stats-filter" id="lhb-stats-filter" role="tablist" aria-label="席位类型筛选"></div>
+            <span class="lhb-stats-meta" id="lhb-stats-meta">--</span>
+          </div>
+          <div class="panel-body lhb-stats-body" id="lhb-stats-body">
+            <div class="loading">加载中…</div>
+          </div>
+          <div class="lhb-footer">
+            <button type="button" class="lhb-expand" id="lhb-stats-expand" hidden>展开 30 条 ▾</button>
+          </div>
+          <p class="lhb-stats-note" id="lhb-stats-note"></p>
+        </div>
+      </section>
+
+      <section class="panel panel-backtest" id="panel-backtest" aria-label="信号后验统计">
+        <header class="panel-head">
+          <h2>信号后验统计</h2>
+          <span class="panel-meta" id="backtest-meta">--</span>
+          <span class="panel-hint" id="backtest-note" title=""></span>
+        </header>
+        <div class="panel-body backtest-body">
+          <div class="bt-cards" id="bt-cards">
+            <div class="loading">加载中…</div>
+          </div>
+          <div class="bt-stages" id="bt-stages"></div>
+        </div>
+      </section>
+
+      <details class="panel panel-fold" id="amount-fold" open>
+        <summary>
+          <span class="fold-title">成交额梯队 / Top50 / 情绪趋势</span>
+          <span class="fold-meta" id="amount-fold-meta">--</span>
+          <span class="fold-caret" aria-hidden="true">▾</span>
+        </summary>
+        <div class="fold-body grid-amount">
+          <section class="panel panel-trend" id="panel-trend" aria-label="情绪趋势">
+            <header class="panel-head">
+              <h2>情绪趋势</h2>
+              <span class="panel-meta" id="trend-meta">--</span>
+            </header>
+            <div class="panel-body chart-body">
+              <div class="chart-box" id="trend-chart"></div>
+              <div class="chart-note" id="trend-note"></div>
+            </div>
+          </section>
+          <section class="panel panel-tiers" id="panel-tiers" aria-label="成交额梯队">
+            <header class="panel-head">
+              <h2>成交额梯队</h2>
+              <span class="panel-meta" id="tiers-meta">--</span>
+            </header>
+            <div class="panel-body scroll-y" id="tiers-body">
+              <div class="loading">加载中…</div>
+            </div>
+          </section>
+          <section class="panel panel-rank" id="panel-rank" aria-label="成交额 Top50">
+            <header class="panel-head">
+              <h2>成交额 Top50</h2>
+              <span class="panel-meta" id="rank-meta">--</span>
+            </header>
+            <div class="panel-body no-pad" id="rank-body">
+              <div class="table-wrap"><div class="loading">加载中…</div></div>
+            </div>
+          </section>
+        </div>
+      </details>
+    </section>
+
+    <!-- ================= 风险 ================= -->
+    <section class="page page-risk" data-page="risk" id="page-risk" aria-label="风险">
+      <div class="page-head">
+        <div>
+          <h2>风险雷达</h2>
+          <p>风险公告 · 解禁日历 · 财经日历，回答「手里/想买的票有没有雷」</p>
+        </div>
+        <span class="panel-hint">点击股票 → 筛明细</span>
+      </div>
+      <div class="risk-summary" id="risk-summary"></div>
+      <div class="risk-layout">
+        <section class="panel risk-items-panel" id="panel-risk-items" aria-label="风险公告">
+          <header class="panel-head">
+            <h2>风险公告</h2>
+            <div class="risk-tag-filter" id="risk-tag-filter" role="tablist" aria-label="风险类型筛选"></div>
+            <span class="panel-meta" id="risk-items-meta">--</span>
+          </header>
+          <div class="panel-body scroll-y risk-items-body" id="risk-items-body">
+            <div class="loading">加载中…</div>
+          </div>
+        </section>
+        <div class="risk-side">
+          <section class="panel risk-unlock-panel" id="panel-risk-unlocks" aria-label="解禁日历">
+            <header class="panel-head">
+              <h2>解禁日历</h2>
+              <span class="panel-meta" id="risk-unlocks-meta">--</span>
+            </header>
+            <div class="panel-body scroll-y risk-unlocks-body" id="risk-unlocks-body">
+              <div class="loading">加载中…</div>
+            </div>
+          </section>
+          <section class="panel risk-calendar-panel" id="panel-risk-calendar" aria-label="财经日历">
+            <header class="panel-head">
+              <h2>财经日历</h2>
+              <div class="calendar-kind-filter" id="calendar-kind-filter" role="tablist" aria-label="日历类型筛选"></div>
+              <span class="panel-meta" id="risk-calendar-meta">--</span>
+            </header>
+            <div class="panel-body scroll-y risk-calendar-body" id="risk-calendar-body">
+              <div class="loading">加载中…</div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 帮助 ================= -->
+    <section class="page page-help" data-page="help" id="page-help" aria-label="帮助">
+      <div class="page-head">
+        <div>
+          <h2>使用手册</h2>
+          <p>盘后复盘 10 分钟路线 · 盘前 5 分钟检查 · 数据口径与限制</p>
+        </div>
+      </div>
+      <div class="help-grid">
+        <section class="panel help-card">
+          <header class="panel-head"><h2>先看哪里</h2></header>
+          <div class="panel-body">
+            <ol class="help-list">
+              <li><b>盘后（10 分钟）</b>：总览 → 情绪节点决定仓位 → 最强主题 / 升温分支确认主线 → 连板梯队看空间板 → 信号预览挑次日候选 → 明细核对封单/换手。</li>
+              <li><b>盘前（5 分钟）</b>：总览看隔夜映射条（外围涨跌 + 映射方向）→ 竞价摘要条（高开/低开/一字/昨涨停红盘率）→ 风险页扫一遍高风险公告/解禁 → 事件页看隔夜消息 → 信号页确认候选。</li>
+              <li><b>复盘校验</b>：页脚「✓ 数据校验」→ 东财/同花顺涨停数、炸板口径、连板逐档对比。</li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="panel help-card">
+          <header class="panel-head"><h2>模块含义</h2></header>
+          <div class="panel-body">
+            <dl class="help-dl">
+              <dt>情绪节点</dt><dd>冰点/启动/发酵/高潮/分歧/退潮 6 档 + 0-100 温度，综合涨停/跌停/炸板率/晋级率/溢价。</dd>
+              <dt>最强主题 / 升温分支</dt><dd>题材强度分（正=强势，负=退潮）与环比 delta；最强主题看当日核心，升温分支看明日轮动。</dd>
+              <dt>连板梯队</dt><dd>按板数降序；金色为空间板，断板/炸板折叠；4 板以下折叠进「其余梯队」。</dd>
+              <dt>信号</dt><dd>首次突破 / 二波 / 趋势低吸 / 四层共振；每条附五道闸（绿=通过、黄=存疑、红=不通过、灰=待确认）与 detail 摘要。</dd>
+              <dt>题材评分 / 题材族 / 轮动</dt><dd>评分榜回答「今天谁最强」；族视图回答「大主题下的分支结构」；轮动回答「明天可能轮动到谁」。</dd>
+              <dt>事件驱动</dt><dd>按并购重组/业绩/政策等类型归组，联动涨停股与财联社快讯。</dd>
+              <dt>明细</dt><dd>涨停池全字段；默认核心列，勾选「更多字段」展开次级字段；点击题材/行业榜行可筛明细。</dd>
+              <dt>隔夜映射</dt><dd>外围 12 个行情（纳指/道指/英伟达/特斯拉/A50/黄金/原油/离岸人民币等）的隔夜涨跌 + 对 A 股题材的映射方向与强度；点击映射 chip 可跳题材页筛选对应题材。</dd>
+              <dt>风险雷达</dt><dd>风险公告（高/中风险、标签筛选）+ 未来解禁日历（关注池高亮）+ 财经日历；股票可点击筛明细。总览右上有 ⚠ 高风险角标直达。</dd>
+              <dt>龙虎榜</dt><dd>当日上榜个股（默认前 15，可展开 40）：净买额、机构/游资/北向/量化席位标签、换手、次日涨幅；可按席位标签筛选，点击股票回明细筛选。明细表名称旁「榜」标记可悬停查看净买与席位。</dd>
+              <dt>席位胜率</dt><dd>龙虎榜「席位胜率」视图：按买入侧席位统计后续表现（近 60 交易日、样本≥5）——次日胜率=次日涨幅&gt;0 比例，配合平均次日/3日/5日与累计净买，寻找「样本够、胜率稳」的席位；注意样本量与风格漂移，仅作参考。</dd>
+              <dt>地位标签 / 卡位 / 断板股池</dt><dd>地位标签来自淘股吧卡位与晋级方法论（启发式）：<b>空间高度 / 妖股 / 总龙</b>=金、<b>情绪风标</b>=紫、<b>趋势龙头 / 趋势中军</b>=蓝、<b>分支老大</b>=青、<b>权重核心</b>=灰蓝、<b>前排跟风</b>=灰。卡位质量=首封时间（早封/非早封）+开板次数+封单质量（封单额/成交额口径）。断板股观察池=昨日连板今日断板但仍守住支撑的「良性断板」候选。以上均为辅助参考，<b>不改变原有信号触发逻辑</b>。</dd>
+              <dt>核心池 / 辨识度 · 弱市韧性</dt><dd><b>核心机制（已验证）</b>：「量能缺失时像黑夜，核心是那盏灯」——缩量弱市里投机资金向核心聚拢抱团，所以核心更抗跌；「冰点反转时核心先走出来」；「量能充沛时像白天，核心最亮」——放量强市核心涨幅最大、从万花丛中脱颖而出。6,848 段主升浪实测：主升浪中的核心票，弱市同期超额 <b>+1.52%</b> vs 其余 <b>-0.16%</b>；冰点反转周 <b>+2.20%</b> vs <b>-0.27%</b>（胜率 <b>55.9%</b> vs <b>42.7%</b>）。看板标注：<span class="help-tag weak">弱市抗跌</span>（青）、<span class="help-tag lead">冰点领涨</span>（金）、韧性 0-12 分、弱市α、冰点领先。减法聚焦：每日从涨停与强势候选中筛出市场核心池（≤12 只），按辨识度分 tier 分为 龙头 / 核心 / 边缘 / 杂毛；弱水三千只取一瓢，黑夜看灯、白天看最亮。</dd>
+              <dt>财经日历</dt><dd>合并三类事件：解禁、新股申购/上市、关注池财报预约披露；支持类型筛选，重要度高亮；财报预约用醒目色。</dd>
+              <dt>全局搜索</dt><dd>页头搜索框（快捷键 <span class="kbd">/</span>）支持股票 / 题材 / 事件三类建议：股票→明细筛选、题材→题材榜筛选、事件→事件页选中该类型。</dd>
+            </dl>
+          </div>
+        </section>
+
+        <section class="panel help-card">
+          <header class="panel-head"><h2>刷新与数据口径</h2></header>
+          <div class="panel-body">
+            <ul class="help-list help-dot">
+              <li><b>刷新数据</b>：右上「⟳ 刷新」→ 依次抓取 行情 → 涨停池 → 同花顺/财联社 → 重建看板 → 竞价快照（约 2~5 分钟）。运行中可展开「日志」查看进度；完成后自动重载数据。</li>
+              <li><b>交易日回看</b>：头部「回看」下拉切换历史日；历史日 signals/成交额可能为空，属正常。</li>
+              <li><b>口径</b>：涨停/跌停/连板为东财池精确口径（近 14 日）；更早日期为日 K 重建；炸板优先同花顺真实炸板池，缺失回退重建；行业=同花顺行业优先，题材=同花顺概念+涨停板块统计优先、腾讯概念兜底。</li>
+              <li><b>已知限制</b>：北交所不参与形态扫描；财联社快讯关联个股部分缺失；题材族/轮动为启发式口径，仅作候选不构成结论。</li>
+              <li><b>快捷键</b>：<span class="kbd">1</span>-<span class="kbd">8</span> 切换 Tab；<span class="kbd">/</span> 聚焦全局搜索；<span class="kbd">R</span> 刷新数据；<span class="kbd">?</span> 打开帮助。</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="panel help-card">
+          <header class="panel-head"><h2>操作提示</h2></header>
+          <div class="panel-body">
+            <ul class="help-list help-dot">
+              <li>题材评分榜点击任意行 → 自动筛选「明细」页并高亮该题材/行业。</li>
+              <li>事件页点击股票 → 跳转明细并定位该股；点击事件类型可只看该类。</li>
+              <li>人气榜「日/时/飙升」切换；点击标的若在涨停明细中可直接定位。</li>
+              <li>财联社快讯：点击 subject 标签按题材筛明细；「只看 A/B」过滤重要级别。</li>
+              <li>折叠状态（更多字段 / 成交额 / 竞价候选）会记忆在本机浏览器。</li>
+              <li>隔夜映射 chip 点击 → 题材页自动聚焦对应题材；风险角标 ⚠ → 风险页；风险公告/解禁里的股票点击 → 明细筛选。</li>
+              <li>全局搜索：输入代码/名称/题材/事件类型，↑↓ 选择、Enter 跳转、Esc 关闭；股票→明细、题材→题材页、事件→事件页。</li>
+              <li>统计页龙虎榜：点席位标签筛选（机构净买/游资净买/北向参与/量化席位），「展开全部」看 40 条；点股票跳明细。明细表「榜」标记 hover 可看净买额+席位标签。</li>
+              <li>龙虎榜右上切「席位胜率」：看类型胜率卡与席位排行（≥55% 红 / 45-55% 中性 / &lt;45% 绿），可按知名游资/机构/北向/高频筛选，「展开 30 条」看更多；席位表仅展示、不可点跳。</li>
+              <li>核心池：总览点核心卡→明细筛该股；信号页「只看核心」默认开（记忆设置）只看龙头/核心；明细「更多字段」辨识度/韧性列与「只看核心」开关；题材页可展开各主线题材的边缘/杂毛。</li><li>弱市/冰点：核心池卡片与信号卡上的「弱市抗跌」（青）、「冰点领涨」（金）标签，对应缩量弱市抱团抗跌、冰点反转先行走出来的核心机制；hover 可看韧性分、弱市α、冰点领先具体数值。</li>
+              <li>地位/卡位：核心池卡片上的地位徽章与「卡位 09:45 早封 · 开板7 · 封单质0.07」小字，说明个股在市场/题材中的地位与封板质量；明细「更多字段」可看「地位」「卡位」列，信号卡有 core_role 时显示地位小标。断板观察池点股票→明细筛选（不在涨停池则提示）。</li>
+              <li>风险页财经日历：按「全部/解禁/新股/财报」筛选；「重要」「关注池」高亮，财报预约醒目色。</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-main">
+      <span id="footer-generated">数据生成时间：--</span>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <span id="footer-quality" class="footer-quality">数据口径加载中</span>
+      <button type="button" class="check-badge" id="check-badge" hidden aria-expanded="false" title="多源数据校验">
+        <span class="check-badge-icon" id="check-badge-icon">✓</span>
+        <span id="check-badge-text">数据校验</span>
+      </button>
+    </div>
+    <div class="check-panel" id="check-panel" hidden></div>
+    <details class="quality-fold" id="quality-fold">
+      <summary>数据口径 <span id="quality-count" class="quality-count">-- 条</span>（点击展开）</summary>
+      <ul class="quality-notes" id="quality-notes"></ul>
+    </details>
+  </footer>
+</div>
+
+<div class="toast-wrap" id="toast-wrap" role="status" aria-live="polite"></div>
+
+<script src="vendor/echarts.min.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
