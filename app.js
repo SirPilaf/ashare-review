@@ -5198,7 +5198,88 @@
   }
 
   /* ============================================================
-   * 24. 启动
+   * 24. v3.0 交互增强（视觉层之外的轻量行为）
+   *   1) 桌面端粘性头部的 elevation 状态
+   *   2) 一级 Tab 键盘导航（←/→/Home/End）+ 当前 Tab 自动滚入视野
+   *   3) 点击已激活 Tab 安静回到顶部（不改变 hash 路由语义）
+   * ============================================================ */
+  function prefersReducedMotion() {
+    try {
+      return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function activeTabScrollIntoView() {
+    const tabs = document.querySelector('.page-tabs');
+    const active = tabs ? tabs.querySelector('.page-tab.active') : null;
+    if (!tabs || !active) return;
+    if (tabs.scrollWidth <= tabs.clientWidth + 2) return;
+    const left = active.offsetLeft - (tabs.clientWidth - active.offsetWidth) / 2;
+    if (typeof tabs.scrollTo === 'function') {
+      tabs.scrollTo({ left: Math.max(0, left), behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    } else {
+      tabs.scrollLeft = Math.max(0, left);
+    }
+  }
+
+  function initV3Interactions() {
+    /* 1) 粘性头部：滚动后加一点层级阴影，避免与内容糊在一起 */
+    const header = document.querySelector('.app-header');
+    if (header) {
+      let ticking = false;
+      const syncHeader = function () {
+        header.classList.toggle('is-stuck', window.scrollY > 6);
+        ticking = false;
+      };
+      window.addEventListener('scroll', function () {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(syncHeader);
+      }, { passive: true });
+      syncHeader();
+    }
+
+    /* 2) 一级 Tab 键盘导航：遵循 ARIA tabs 的箭头键习惯 */
+    const tabList = document.querySelector('.page-tabs');
+    if (tabList) {
+      const tabs = Array.prototype.slice.call(tabList.querySelectorAll('.page-tab'));
+      tabList.addEventListener('keydown', function (event) {
+        const key = event.key;
+        if (key !== 'ArrowRight' && key !== 'ArrowLeft' && key !== 'Home' && key !== 'End') return;
+        const current = tabs.indexOf(document.activeElement);
+        if (current < 0) return;
+        event.preventDefault();
+        let next = current;
+        if (key === 'ArrowRight') next = (current + 1) % tabs.length;
+        if (key === 'ArrowLeft') next = (current - 1 + tabs.length) % tabs.length;
+        if (key === 'Home') next = 0;
+        if (key === 'End') next = tabs.length - 1;
+        const target = tabs[next];
+        if (!target) return;
+        target.focus();
+        if (target.dataset.page) {
+          if (hashPage() !== target.dataset.page) window.location.hash = '#/' + target.dataset.page;
+          activatePage(target.dataset.page);
+        }
+      });
+      tabList.addEventListener('click', function (event) {
+        const tab = event.target && event.target.closest ? event.target.closest('.page-tab') : null;
+        if (!tab || !tab.classList.contains('active')) return;
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+      });
+    }
+
+    /* 3) 页面切换后把当前 Tab 滚进可视区（移动端 Tab 横向滚动） */
+    window.addEventListener('hashchange', function () {
+      window.requestAnimationFrame(activeTabScrollIntoView);
+    });
+    window.requestAnimationFrame(activeTabScrollIntoView);
+  }
+
+  /* ============================================================
+   * 25. 启动
    * ============================================================ */
   async function init() {
     state.currentDate = 'latest';
@@ -5212,6 +5293,7 @@
     state.auctionOpen = uiPref('auctionOpen', false) === true;
     activatePage(hashPage(), { noScroll: true });
     bindEvents();
+    initV3Interactions();
     initRefresh();
     const extrasPromise = loadExtras().catch(function (err) {
       state.extrasLoaded = true;
