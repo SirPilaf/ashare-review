@@ -31,6 +31,7 @@
 
     <nav class="page-tabs" id="page-tabs" aria-label="看板分区">
       <a class="page-tab" data-page="overview" href="#/overview">总览</a>
+      <a class="page-tab" data-page="review" href="#/review">复盘</a>
       <a class="page-tab" data-page="themes" href="#/themes">题材</a>
       <a class="page-tab" data-page="events" href="#/events">事件</a>
       <a class="page-tab" data-page="signals" href="#/signals">信号</a>
@@ -161,6 +162,25 @@
       </section>
     </section>
 
+    <!-- ================= 复盘 ================= -->
+    <section class="page" data-page="review" id="page-review" aria-label="每日复盘">
+      <div class="page-head">
+        <div>
+          <h2>每日复盘</h2>
+          <p>按交易者 8 步动作自动生成：①指数结构 → ②市场量能 → ③涨停温度 → ④涨跌分布 → ⑤题材资金 → ⑥候选榜 → ⑦连板梯队 → ⑧核心观测</p>
+        </div>
+        <span class="panel-hint" id="review-date">--</span>
+      </div>
+      <div class="review-summary" id="review-summary">
+        <span class="review-summary-label">一句话总结</span>
+        <span class="review-summary-text">加载中…</span>
+      </div>
+      <div class="review-steps" id="review-steps">
+        <div class="empty-state"><div class="empty-title">复盘数据生成中</div>
+          <div class="empty-sub">review_flow 字段就绪后自动展示 8 步复盘流程。</div></div>
+      </div>
+    </section>
+
     <!-- ================= 题材 ================= -->
     <section class="page" data-page="themes" id="page-themes" aria-label="题材">
       <div class="page-head">
@@ -215,6 +235,13 @@
           <span class="fold-title">题材核心股 · 减法视图</span>
           <span class="fold-meta" id="core-themes-meta">--</span>
         </summary>
+        <div class="core-view-toolbar">
+          <div class="core-view-switch" id="core-view-switch" role="tablist" aria-label="题材核心股视图">
+            <button type="button" class="core-view-btn active" data-view="family" role="tab" aria-selected="true">按族（默认）</button>
+            <button type="button" class="core-view-btn" data-view="theme" role="tab" aria-selected="false">按题材</button>
+          </div>
+          <span class="core-view-hint" id="core-view-hint">按题材族合并、核心股去重，并标注来源题材（origin_theme）</span>
+        </div>
         <div class="fold-body core-themes-body" id="core-themes-body">
           <div class="loading">加载中…</div>
         </div>
@@ -429,7 +456,8 @@
       <div class="risk-layout">
         <section class="panel risk-items-panel" id="panel-risk-items" aria-label="风险公告">
           <header class="panel-head">
-            <h2>风险公告</h2>
+            <h2>风险公告 · 同股合并</h2>
+            <div class="risk-level-filter" id="risk-level-filter" role="tablist" aria-label="风险等级筛选"></div>
             <div class="risk-tag-filter" id="risk-tag-filter" role="tablist" aria-label="风险类型筛选"></div>
             <span class="panel-meta" id="risk-items-meta">--</span>
           </header>
@@ -493,9 +521,11 @@
               <dt>事件驱动</dt><dd>按并购重组/业绩/政策等类型归组，联动涨停股与财联社快讯。</dd>
               <dt>明细</dt><dd>涨停池全字段；默认核心列，勾选「更多字段」展开次级字段；点击题材/行业榜行可筛明细。</dd>
               <dt>隔夜映射</dt><dd>外围 12 个行情（纳指/道指/英伟达/特斯拉/A50/黄金/原油/离岸人民币等）的隔夜涨跌 + 对 A 股题材的映射方向与强度；点击映射 chip 可跳题材页筛选对应题材。</dd>
-              <dt>风险雷达</dt><dd>风险公告（高/中风险、标签筛选）+ 未来解禁日历（关注池高亮）+ 财经日历；股票可点击筛明细。总览右上有 ⚠ 高风险角标直达。</dd>
+              <dt>风险雷达</dt><dd><b>同一股票多公告合并</b>为股票级一行，按<b>加权风险指数</b>降序展示：风险分 ≥60 红 / 30-60 黄 / &lt;30 灰，附等级（高/中/低）、公告条数、风险标签、最新标题与日期；点击行展开公告标题列表（≤6 条）。指数口径：标签权重（重大风险 30 / 监管函 15 / 业绩 12 / 减持解禁 8 / 异常波动 6）× high 系数 1.5 × 时效系数 0.8-1.2 + 重复公告次数加成，归一化 0-100；≥60 高、30-60 中、&lt;30 低。另有解禁日历（关注池高亮）与财经日历；股票点击可筛明细，总览右上有 ⚠ 高风险角标直达。</dd>
               <dt>龙虎榜</dt><dd>当日上榜个股（默认前 15，可展开 40）：净买额、机构/游资/北向/量化席位标签、换手、次日涨幅；可按席位标签筛选，点击股票回明细筛选。明细表名称旁「榜」标记可悬停查看净买与席位。</dd>
               <dt>席位胜率</dt><dd>龙虎榜「席位胜率」视图：按买入侧席位统计后续表现（近 60 交易日、样本≥5）——次日胜率=次日涨幅&gt;0 比例，配合平均次日/3日/5日与累计净买，寻找「样本够、胜率稳」的席位；注意样本量与风格漂移，仅作参考。</dd>
+              <dt>题材族合并 / 个股归位</dt><dd>题材核心股默认按「题材族」合并展示，解决同类炒作概念被拆开：例如「机器人/具身智能」= 机器人概念（129 家）+ 人形机器人（65 家），「AI算力/半导体」= 芯片概念 + 数据中心(AIDC) + 东数西算(算力) + 共封装光学(CPO) + AI应用/AIGC/光刻胶。核心股跨成员题材去重合并，每只标注来源题材 <b>origin_theme</b>；个股按涨停原因归位（如华盛昌归位 CPO、福赛科技归位机器人概念），族卡底部另有「归位个股」chips（名称 + →目标题材 + tier 颜色，hover 可看 from_theme→to_theme、涨停原因、涨跌幅/成交额）。可在「题材核心股 · 减法视图」顶部切换「按族（默认）/ 按题材（原细分）」，选择会记忆在本机浏览器。</dd>
+              <dt>复盘（8 步流程）</dt><dd>按交易者每日复盘动作自动生成 8 步卡片：① 指数结构与风格（指数涨跌 + 风格结论）② 市场量能（成交额、环比、量能四档、趋势与穿越提示）③ 涨停温度（涨停/跌停/炸板率/情绪标签）④ 涨跌分布（>5%、0-5%、0~-5%、<-5% 家数与占比、环比）⑤ 题材板块与资金（涨幅/跌幅榜、主力净流入流出、延续性）⑥ 涨停与成交额榜（共性行业、潜在龙头、完整榜单）⑦ 连板梯队与断板（最高板、各高度、断板）⑧ 核心观测（上证50/中证1000、CPO/消费/金融/银行核心、宽基 ETF 量能、容量核心池）。量能四档口径：≥2.5万亿 过热 / 2-2.5万亿 繁荣 / 1.5-2万亿 混沌 / <1.5万亿 枯竭；数据来源：index_kline、etf_daily、sector_flow、metrics_daily、snapshot、zt_pool、ths_block_daily、capacity_core_log。</dd>
               <dt>地位标签 / 卡位 / 断板股池</dt><dd>地位标签来自淘股吧卡位与晋级方法论（启发式）：<b>空间高度 / 妖股 / 总龙</b>=金、<b>情绪风标</b>=紫、<b>趋势龙头 / 趋势中军</b>=蓝、<b>分支老大</b>=青、<b>权重核心</b>=灰蓝、<b>前排跟风</b>=灰。卡位质量=首封时间（早封/非早封）+开板次数+封单质量（封单额/成交额口径）。断板股观察池=昨日连板今日断板但仍守住支撑的「良性断板」候选。以上均为辅助参考，<b>不改变原有信号触发逻辑</b>。</dd>
               <dt>核心池 / 辨识度 · 弱市韧性</dt><dd><b>核心机制（已验证）</b>：「量能缺失时像黑夜，核心是那盏灯」——缩量弱市里投机资金向核心聚拢抱团，所以核心更抗跌；「冰点反转时核心先走出来」；「量能充沛时像白天，核心最亮」——放量强市核心涨幅最大、从万花丛中脱颖而出。6,848 段主升浪实测：主升浪中的核心票，弱市同期超额 <b>+1.52%</b> vs 其余 <b>-0.16%</b>；冰点反转周 <b>+2.20%</b> vs <b>-0.27%</b>（胜率 <b>55.9%</b> vs <b>42.7%</b>）。看板标注：<span class="help-tag weak">弱市抗跌</span>（青）、<span class="help-tag lead">冰点领涨</span>（金）、韧性 0-12 分、弱市α、冰点领先。减法聚焦：每日从涨停与强势候选中筛出市场核心池（≤12 只），按辨识度分 tier 分为 龙头 / 核心 / 边缘 / 杂毛；弱水三千只取一瓢，黑夜看灯、白天看最亮。</dd>
               <dt>财经日历</dt><dd>合并三类事件：解禁、新股申购/上市、关注池财报预约披露；支持类型筛选，重要度高亮；财报预约用醒目色。</dd>
@@ -512,7 +542,7 @@
               <li><b>交易日回看</b>：头部「回看」下拉切换历史日；历史日 signals/成交额可能为空，属正常。</li>
               <li><b>口径</b>：涨停/跌停/连板为东财池精确口径（近 14 日）；更早日期为日 K 重建；炸板优先同花顺真实炸板池，缺失回退重建；行业=同花顺行业优先，题材=同花顺概念+涨停板块统计优先、腾讯概念兜底。</li>
               <li><b>已知限制</b>：北交所不参与形态扫描；财联社快讯关联个股部分缺失；题材族/轮动为启发式口径，仅作候选不构成结论。</li>
-              <li><b>快捷键</b>：<span class="kbd">1</span>-<span class="kbd">8</span> 切换 Tab；<span class="kbd">/</span> 聚焦全局搜索；<span class="kbd">R</span> 刷新数据；<span class="kbd">?</span> 打开帮助。</li>
+              <li><b>快捷键</b>：<span class="kbd">1</span>-<span class="kbd">9</span> 切换 Tab；<span class="kbd">/</span> 聚焦全局搜索；<span class="kbd">R</span> 刷新数据；<span class="kbd">?</span> 打开帮助。</li>
             </ul>
           </div>
         </section>
@@ -532,6 +562,7 @@
               <li>龙虎榜右上切「席位胜率」：看类型胜率卡与席位排行（≥55% 红 / 45-55% 中性 / &lt;45% 绿），可按知名游资/机构/北向/高频筛选，「展开 30 条」看更多；席位表仅展示、不可点跳。</li>
               <li>核心池：总览点核心卡→明细筛该股；信号页「只看核心」默认开（记忆设置）只看龙头/核心；明细「更多字段」辨识度/韧性列与「只看核心」开关；题材页可展开各主线题材的边缘/杂毛。</li><li>弱市/冰点：核心池卡片与信号卡上的「弱市抗跌」（青）、「冰点领涨」（金）标签，对应缩量弱市抱团抗跌、冰点反转先行走出来的核心机制；hover 可看韧性分、弱市α、冰点领先具体数值。</li>
               <li>地位/卡位：核心池卡片上的地位徽章与「卡位 09:45 早封 · 开板7 · 封单质0.07」小字，说明个股在市场/题材中的地位与封板质量；明细「更多字段」可看「地位」「卡位」列，信号卡有 core_role 时显示地位小标。断板观察池点股票→明细筛选（不在涨停池则提示）。</li>
+              <li>复盘页：顶部一句话总结（风格 + 量能 + 涨停温度 + 涨跌分布），8 步卡片顺序阅读；第⑥步榜单可展开全部涨停/成交额名单，第⑧步可对照宽基 ETF 放量情况与容量核心池。</li>
               <li>风险页财经日历：按「全部/解禁/新股/财报」筛选；「重要」「关注池」高亮，财报预约醒目色。</li>
             </ul>
           </div>
