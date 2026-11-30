@@ -356,6 +356,67 @@
     "risk.calendar[].title",
     "risk.calendar[].detail",
     "risk.calendar[].importance",
+    "risk.summary.low",
+    "risk.summary.stocks",
+    "risk.items[].risk_score",
+    "risk.items[].level_code",
+    "risk.items[].count",
+    "risk.items[].latest_title",
+    "risk.items[].latest_date",
+    "risk.items[].titles",
+    "risk.items[].dates",
+    "review_flow",
+    "review_flow.date",
+    "review_flow.step1_index",
+    "review_flow.step1_index.items",
+    "review_flow.step1_index.items[].name",
+    "review_flow.step1_index.items[].pct",
+    "review_flow.step1_index.style",
+    "review_flow.step1_index.style.label",
+    "review_flow.step1_index.style.detail",
+    "review_flow.step2_amount",
+    "review_flow.step2_amount.total_yi",
+    "review_flow.step2_amount.ratio_prev",
+    "review_flow.step2_amount.ratio5",
+    "review_flow.step2_amount.ratio20",
+    "review_flow.step2_amount.zone",
+    "review_flow.step2_amount.zone.code",
+    "review_flow.step2_amount.zone.range",
+    "review_flow.step2_amount.zone.desc",
+    "review_flow.step2_amount.trend",
+    "review_flow.step2_amount.crossing",
+    "review_flow.step3_zt",
+    "review_flow.step3_zt.zt",
+    "review_flow.step3_zt.dt",
+    "review_flow.step3_zt.blown_rate",
+    "review_flow.step3_zt.delta_zt",
+    "review_flow.step3_zt.label",
+    "review_flow.step4_breadth",
+    "review_flow.step4_breadth.current",
+    "review_flow.step4_breadth.prev",
+    "review_flow.step4_breadth.label",
+    "review_flow.step5_boards",
+    "review_flow.step5_boards.top_gain",
+    "review_flow.step5_boards.top_loss",
+    "review_flow.step5_boards.inflow",
+    "review_flow.step5_boards.outflow",
+    "review_flow.step5_boards.continuity",
+    "review_flow.step6_candidates",
+    "review_flow.step6_candidates.zt_list",
+    "review_flow.step6_candidates.big_amount",
+    "review_flow.step6_candidates.common_industries",
+    "review_flow.step6_candidates.potential_leaders",
+    "review_flow.step6_candidates.counts",
+    "review_flow.step7_ladder",
+    "review_flow.step7_ladder.max_board",
+    "review_flow.step7_ladder.levels",
+    "review_flow.step7_ladder.broken",
+    "review_flow.step7_ladder.broken_count",
+    "review_flow.step8_watch",
+    "review_flow.step8_watch.indices",
+    "review_flow.step8_watch.groups",
+    "review_flow.step8_watch.etf",
+    "review_flow.step8_watch.capacity_core",
     "zt_detail[].risk",
     "lhb",
     "lhb.date",
@@ -615,6 +676,8 @@
     trendRendered: false,
     ratingFilter: null,
     riskTag: 'all',
+    riskLevel: 'all',
+    riskExpanded: {},
     riskOnly: false,
     lhbTag: 'all',
     lhbExpanded: false,
@@ -623,6 +686,7 @@
     lhbStatsExpanded: false,
     signalsCoreOnly: true,
     detailCoreOnly: false,
+    coreThemesView: 'family',
     calendarKind: 'all',
     searchQuery: '',
     searchItems: [],
@@ -1221,6 +1285,7 @@
     safe('关键指标', function () { renderKpis(d.sentiment || {}); });
     safe('题材脉冲', function () { renderThemePulse(); });
     safe('核心池', function () { renderCorePool(); });
+    safe('复盘流程', function () { renderReview(); });
     safe('隔夜映射', function () { renderOvernight(); });
     safe('风险角标', function () { renderRiskBadge(); });
     safe('连板梯队', function () { renderLadder(d.ladder || {}); });
@@ -3171,7 +3236,7 @@
   /* ============================================================
    * 19. 信息架构：Tab 路由 / 页面切换 / 折叠记忆（v1.4）
    * ============================================================ */
-  const PAGES = ['overview', 'themes', 'events', 'signals', 'detail', 'stats', 'risk', 'help'];
+  const PAGES = ['overview', 'review', 'themes', 'events', 'signals', 'detail', 'stats', 'risk', 'help'];
 
   function uiPref(key, fallback) {
     try {
@@ -3780,17 +3845,58 @@
     const mid = toNum(summary.mid) || 0;
     const unlockCount = toNum(summary.unlock_count) != null ? toNum(summary.unlock_count) : unlocks.length;
     const watchCount = toNum(summary.unlock_watch_count) != null ? toNum(summary.unlock_watch_count) : watchList.length;
+    const low = toNum(summary.low) || 0;
+    const stocks = toNum(summary.stocks) != null ? toNum(summary.stocks) : items.length;
+    const totalItems = toNum(summary.items) != null ? toNum(summary.items) : items.length;
     summaryEl.innerHTML =
       '<div class="risk-card high"><div class="rc-label">高风险</div><div class="rc-value">' + fmtInt(high) + '<small>只</small></div>' +
-      '<div class="rc-sub">风险公告 ' + fmtInt(summary.items != null ? summary.items : items.length) + ' 条 · 覆盖 ' + fmtInt(summary.universe) + ' 只自选/持仓池</div></div>' +
+      '<div class="rc-sub">风险公告 ' + fmtInt(totalItems) + ' 条 · 覆盖 ' + fmtInt(summary.universe) + ' 只自选/持仓池</div>' +
+      '<div class="rc-sub2">已合并为 ' + fmtInt(stocks) + ' 只股票</div></div>' +
       '<div class="risk-card mid"><div class="rc-label">中风险</div><div class="rc-value">' + fmtInt(mid) + '<small>只</small></div>' +
-      '<div class="rc-sub">关注公告进展，回避情绪退潮期</div></div>' +
+      '<div class="rc-sub">低风险 ' + fmtInt(low) + ' 只 · 关注公告进展，回避退潮期</div></div>' +
       '<div class="risk-card unlock"><div class="rc-label">解禁</div><div class="rc-value">' + fmtInt(unlockCount) + '<small>条</small></div>' +
       '<div class="rc-sub">关注池 ' + fmtInt(watchCount) + ' 只高亮</div></div>' +
       '<div class="risk-card calendar"><div class="rc-label">财经日历</div><div class="rc-value">' + fmtInt(calendar.length) + '<small>项</small></div>' +
       '<div class="rc-sub">解禁 / 新股 / 重要事件</div></div>';
 
-    // 标签筛选
+    // 风险公告：同股合并（v2.2）；旧数据回退每公告一行
+    const mergedMode = items.some(function (item) {
+      return item && (item.risk_score != null || item.count != null || Array.isArray(item.titles));
+    });
+    const riskLevelOf = function (item) {
+      const code = item && (item.level_code || item.risk_level);
+      if (code === 'high' || code === '高') return 'high';
+      if (code === 'mid' || code === '中') return 'mid';
+      if (code === 'low' || code === '低') return 'low';
+      return 'mid';
+    };
+    const levelMeta = { high: { label: '高', cls: 'high' }, mid: { label: '中', cls: 'mid' }, low: { label: '低', cls: 'low' } };
+    const levelFilterEl = $('risk-level-filter');
+    if (levelFilterEl) {
+      if (!mergedMode) {
+        levelFilterEl.innerHTML = '';
+        levelFilterEl.hidden = true;
+        state.riskLevel = 'all';
+      } else {
+        levelFilterEl.hidden = false;
+        const levelCounts = { all: items.length, high: 0, mid: 0, low: 0 };
+        items.forEach(function (item) { levelCounts[riskLevelOf(item)] += 1; });
+        if (state.riskLevel !== 'all' && !levelCounts[state.riskLevel]) state.riskLevel = 'all';
+        levelFilterEl.innerHTML = ['all', 'high', 'mid', 'low'].map(function (key) {
+          const label = key === 'all' ? '全部' : levelMeta[key].label + '风险';
+          return '<button type="button" class="risk-level-chip ' + (key === 'all' ? 'all' : levelMeta[key].cls) + (state.riskLevel === key ? ' active' : '') + '" data-level="' + key + '">' +
+            label + '<span class="cnt">' + fmtInt(levelCounts[key]) + '</span></button>';
+        }).join('');
+        Array.prototype.forEach.call(levelFilterEl.querySelectorAll('.risk-level-chip'), function (chip) {
+          chip.addEventListener('click', function () {
+            state.riskLevel = chip.dataset.level || 'all';
+            renderRisk();
+          });
+        });
+      }
+    }
+
+    // 标签筛选（合并后 risk_tags / 旧格式 risk_tags）
     const tagCount = {};
     items.forEach(function (item) {
       (Array.isArray(item.risk_tags) ? item.risk_tags : []).forEach(function (tag) {
@@ -3802,7 +3908,7 @@
     if (tagFilter) {
       tagFilter.innerHTML = '<button type="button" class="risk-tag-chip' + (state.riskTag === 'all' ? ' active' : '') + '" data-tag="all">全部</button>' +
         tags.map(function (tag) {
-          return '<button type="button" class="risk-tag-chip' + (state.riskTag === tag ? ' active' : '') + '" data-tag="' + esc(tag) + '" title="' + esc(tag + ' · ' + tagCount[tag] + ' 条') + '">' + esc(tag) + '</button>';
+          return '<button type="button" class="risk-tag-chip' + (state.riskTag === tag ? ' active' : '') + '" data-tag="' + esc(tag) + '" title="' + esc(tag + ' · ' + tagCount[tag] + ' 只') + '">' + esc(tag) + '</button>';
         }).join('');
       Array.prototype.forEach.call(tagFilter.querySelectorAll('.risk-tag-chip'), function (chip) {
         chip.addEventListener('click', function () {
@@ -3811,20 +3917,101 @@
         });
       });
     }
-    const filtered = items.filter(function (item) {
+
+    let filtered = items.filter(function (item) {
+      if (mergedMode && state.riskLevel !== 'all' && riskLevelOf(item) !== state.riskLevel) return false;
       if (state.riskTag === 'all') return true;
       return Array.isArray(item.risk_tags) && item.risk_tags.indexOf(state.riskTag) >= 0;
-    }).sort(function (a, b) {
-      const rank = { high: 0, mid: 1 };
-      const ra = rank[a.risk_level] != null ? rank[a.risk_level] : 2;
-      const rb = rank[b.risk_level] != null ? rank[b.risk_level] : 2;
-      if (ra !== rb) return ra - rb;
-      return String(b.notice_date || '').localeCompare(String(a.notice_date || ''));
     });
-    if (itemsMeta) itemsMeta.textContent = '显示 ' + filtered.length + ' / ' + items.length + ' 条';
+    if (mergedMode) {
+      filtered = filtered.sort(function (a, b) {
+        const sa = toNum(a.risk_score);
+        const sb = toNum(b.risk_score);
+        if (sa != null || sb != null) return (sb == null ? -999 : sb) - (sa == null ? -999 : sa);
+        return 0;
+      });
+      if (itemsMeta) {
+        itemsMeta.textContent = '显示 ' + Math.min(filtered.length, 80) + ' / ' + items.length + ' 只' +
+          (toNum(summary.stocks) != null && toNum(summary.stocks) > items.length ? ' · 共 ' + fmtInt(summary.stocks) + ' 只已合并' : '');
+      }
+    } else {
+      filtered = filtered.sort(function (a, b) {
+        const rank = { high: 0, mid: 1, low: 2 };
+        const ra = rank[a.risk_level] != null ? rank[a.risk_level] : 3;
+        const rb = rank[b.risk_level] != null ? rank[b.risk_level] : 3;
+        if (ra !== rb) return ra - rb;
+        return String(b.notice_date || '').localeCompare(String(a.notice_date || ''));
+      });
+      if (itemsMeta) itemsMeta.textContent = '显示 ' + filtered.length + ' / ' + items.length + ' 条';
+    }
+
     if (!filtered.length) {
-      itemsBody.innerHTML = '<div class="empty-state"><div class="empty-title">该类型下暂无风险公告</div>' +
-        '<div class="empty-sub">切换上方标签或查看全部。</div></div>';
+      itemsBody.innerHTML = '<div class="empty-state"><div class="empty-title">' + (mergedMode ? '该筛选下暂无风险股票' : '该类型下暂无风险公告') + '</div>' +
+        '<div class="empty-sub">切换上方等级/标签筛选或查看全部。</div></div>';
+    } else if (mergedMode) {
+      itemsBody.innerHTML = filtered.slice(0, 80).map(function (item) {
+        const level = riskLevelOf(item);
+        const meta = levelMeta[level];
+        const score = toNum(item.risk_score);
+        const scoreCls = score == null ? '' : score >= 60 ? 'risk-score-high' : score >= 30 ? 'risk-score-mid' : 'risk-score-low';
+        const itemTags = (Array.isArray(item.risk_tags) ? item.risk_tags : []).slice(0, 3);
+        const count = toNum(item.count) != null ? toNum(item.count) : (Array.isArray(item.titles) ? item.titles.length : null);
+        const titles = Array.isArray(item.titles) ? item.titles : [];
+        const dates = Array.isArray(item.dates) ? item.dates : [];
+        const expanded = !!state.riskExpanded[item.code];
+        const titleLines = titles.slice(0, 6).map(function (title, index) {
+          return '<div class="risk-title-line"><span class="rtt-date">' + esc(dates[index] || '') + '</span>' +
+            '<span class="rtt-title" title="' + esc(title || '') + '">' + esc(title || '—') + '</span></div>';
+        }).join('') || '<div class="risk-titles-empty">暂无公告标题</div>';
+        return '<div class="risk-merged risk-lvl-' + level + '" data-code="' + esc(item.code || '') + '" data-level="' + level + '">' +
+          '<div class="risk-merged-head" role="button" tabindex="0" aria-expanded="' + expanded + '" title="点击展开/收起公告标题列表">' +
+          '<span class="risk-score-badge ' + scoreCls + '" title="加权风险指数（0-100）">' + (score == null ? '—' : score.toFixed(1)) + '</span>' +
+          '<span class="risk-level-tag risk-level-' + level + '">' + esc(meta.label) + '</span>' +
+          '<button type="button" class="risk-stock" data-code="' + esc(item.code || '') + '" data-name="' + esc(item.name || '') + '" title="点击在涨停明细中筛选该股">' + esc(item.name || '—') + '</button>' +
+          '<span class="risk-stock-code">' + esc(item.code || '') + '</span>' +
+          (count != null ? '<span class="risk-count-badge" title="合并公告条数">' + fmtInt(count) + ' 条</span>' : '') +
+          '<span class="risk-item-tags risk-merged-tags">' + itemTags.map(function (tag) {
+            return '<span class="risk-item-tag ' + level + '">' + esc(tag) + '</span>';
+          }).join('') + '</span>' +
+          '<span class="risk-latest-title" title="' + esc(item.latest_title || '') + '">' + esc(item.latest_title || '—') + '</span>' +
+          '<span class="risk-latest-date">' + esc(item.latest_date || '') + '</span>' +
+          '<span class="risk-caret">' + (expanded ? '▴' : '▾') + '</span>' +
+          '</div>' +
+          '<div class="risk-titles"' + (expanded ? '' : ' hidden') + '>' + titleLines + '</div>' +
+          '</div>';
+      }).join('');
+      Array.prototype.forEach.call(itemsBody.querySelectorAll('.risk-merged'), function (row) {
+        const head = row.querySelector('.risk-merged-head');
+        const titlesEl = row.querySelector('.risk-titles');
+        const caret = row.querySelector('.risk-caret');
+        const code = row.dataset.code;
+        const toggle = function () {
+          const nextExpanded = titlesEl.hidden;
+          titlesEl.hidden = !nextExpanded;
+          row.classList.toggle('expanded', nextExpanded);
+          if (head) head.setAttribute('aria-expanded', String(nextExpanded));
+          if (caret) caret.textContent = nextExpanded ? '▴' : '▾';
+          state.riskExpanded[code] = nextExpanded;
+        };
+        if (head) {
+          head.addEventListener('click', function (event) {
+            if (event.target && event.target.closest && event.target.closest('.risk-stock')) return;
+            toggle();
+          });
+          head.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              toggle();
+            }
+          });
+        }
+        Array.prototype.forEach.call(row.querySelectorAll('.risk-stock'), function (btn) {
+          btn.addEventListener('click', function (event) {
+            if (event && event.stopPropagation) event.stopPropagation();
+            filterDetailByStock(btn.dataset.code, btn.dataset.name);
+          });
+        });
+      });
     } else {
       itemsBody.innerHTML = filtered.slice(0, 80).map(function (item) {
         const level = item.risk_level === 'high' ? 'high' : 'mid';
@@ -4687,10 +4874,12 @@
     }
   }
 
-  function coreStockChipHTML(stock, profileMap) {
+  function coreStockChipHTML(stock, profileMap, options) {
     const tier = stock.tier || '核心';
     const score = toNum(stock.score);
     const profile = (profileMap && profileMap[stock.code]) || stock;
+    const role = (profile && profile.role) || stock.role || '';
+    const origin = (options && options.showOrigin && stock.origin_theme) ? stock.origin_theme : '';
     const info = coreResilienceInfo(profile);
     const special = coreSpecialTags(Array.isArray(profile.tags) && profile.tags.length ? profile.tags : stock.tags);
     const tags = Array.isArray(stock.tags) ? stock.tags.filter(Boolean) : [];
@@ -4700,10 +4889,12 @@
     if (toNum(stock.amount) != null) metaBits.push(Number(stock.amount).toFixed(2) + '亿');
     if (toNum(stock.pct_chg) != null) metaBits.push(fmtPct(stock.pct_chg));
     const resTitle = coreResilienceTitle(profile);
-    const titleBits = [stock.name || '', stock.code || '', tier, '辨识度 ' + coreScoreText(stock), resTitle].concat(metaBits).concat(tags).filter(Boolean).join(' · ');
+    const titleBits = [stock.name || '', stock.code || '', tier, '辨识度 ' + coreScoreText(stock), role, origin ? ('来源题材 ' + origin) : '', resTitle].concat(metaBits).concat(tags).filter(Boolean).join(' · ');
     return '<button type="button" class="core-stock-chip" data-code="' + esc(stock.code || '') + '" data-name="' + esc(stock.name || '') + '" title="' + esc(titleBits) + '">' +
       '<span class="csc-name">' + esc(stock.name || '—') + '</span>' +
+      (origin ? '<span class="csc-origin" title="来源题材（按涨停原因归位）">← ' + esc(origin) + '</span>' : '') +
       '<span class="csc-tier ' + coreTierClass(tier) + '">' + esc(tier) + '</span>' +
+      (role ? '<span class="csc-role ' + coreRoleClass(role) + '">' + esc(role) + '</span>' : '') +
       '<span class="csc-score">' + (score == null ? '—' : score.toFixed(1)) + '</span>' +
       '<span class="csc-meta">' + esc(metaBits.join(' · ')) + '</span>' +
       (info.resilience != null ? '<span class="csc-res" title="' + esc(resTitle) + '">韧 ' + info.resilience.toFixed(1) + '</span>' : '') +
@@ -4727,11 +4918,107 @@
     if (!fold || !body) return;
     const corePool = state.data && state.data.core_pool;
     const themes = corePool && Array.isArray(corePool.themes) ? corePool.themes : [];
-    if (!corePool || !themes.length) {
+    const groups = corePool && Array.isArray(corePool.family_groups) ? corePool.family_groups : [];
+    if (!corePool || (!themes.length && !groups.length)) {
       fold.hidden = true;
       return;
     }
     fold.hidden = false;
+    const hasFamily = groups.length > 0;
+    let view = state.coreThemesView === 'theme' ? 'theme' : 'family';
+    if (!hasFamily) view = 'theme';
+    state.coreThemesView = view;
+    const switchEl = $('core-view-switch');
+    if (switchEl) {
+      Array.prototype.forEach.call(switchEl.querySelectorAll('.core-view-btn'), function (btn) {
+        const btnView = btn.dataset.view === 'theme' ? 'theme' : 'family';
+        const active = btnView === view;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', String(active));
+        btn.disabled = btnView === 'family' && !hasFamily;
+        btn.hidden = btnView === 'family' && !hasFamily;
+      });
+    }
+    const hintEl = $('core-view-hint');
+    if (hintEl) {
+      hintEl.textContent = view === 'family'
+        ? '按题材族合并、核心股去重，并标注来源题材（origin_theme）'
+        : '按题材细分展示（原视图），可切换回按族合并';
+    }
+    if (view === 'theme' || !hasFamily) {
+      renderCoreThemesByTheme(corePool, themes, body, meta);
+      return;
+    }
+    renderCoreFamilyGroups(corePool, groups, body, meta);
+  }
+
+  function renderCoreFamilyGroups(corePool, groups, body, meta) {
+    const zt = Array.isArray(state.data.zt_detail) ? state.data.zt_detail : [];
+    const profileMap = corePoolProfiles();
+    const totalCore = groups.reduce(function (n, group) { return n + (Array.isArray(group.core) ? group.core.length : 0); }, 0);
+    const edgeTotal = groups.reduce(function (n, group) { return n + (toNum(group.edge_count) || 0); }, 0);
+    const junkTotal = groups.reduce(function (n, group) { return n + (toNum(group.junk_count) || 0); }, 0);
+    if (meta) meta.textContent = groups.length + ' 个题材族 · 合并核心 ' + fmtInt(totalCore) + ' 只 · 过滤边缘 ' + fmtInt(edgeTotal) + ' / 杂毛 ' + fmtInt(junkTotal);
+    body.innerHTML = groups.map(function (group) {
+      const themes = Array.isArray(group.themes) ? group.themes : [];
+      const coreList = Array.isArray(group.core) ? group.core : [];
+      const memberNames = themes.map(function (theme) { return theme.name; });
+      const themeChips = themes.map(function (theme) {
+        return '<span class="cfg-theme-chip" title="' + esc((theme.name || '') + ' · 涨停 ' + fmtInt(theme.limit_up_num) + ' 家 · ' + fmtInt(theme.days) + ' 天') + '">' +
+          '<b>' + esc(theme.name || '—') + '</b><span>' + fmtInt(theme.limit_up_num) + ' 家 · ' + esc(theme.high || '—') + '</span></span>';
+      }).join('');
+      const edgeRows = zt.filter(function (row) {
+        return row && row.core && memberNames.indexOf(row.theme) >= 0 && row.core.tier === '边缘';
+      });
+      const junkRows = zt.filter(function (row) {
+        return row && row.core && memberNames.indexOf(row.theme) >= 0 && row.core.tier === '杂毛';
+      });
+      const edgeCount = toNum(group.edge_count) != null ? toNum(group.edge_count) : edgeRows.length;
+      const junkCount = toNum(group.junk_count) != null ? toNum(group.junk_count) : junkRows.length;
+      const edgeHTML = (edgeRows.length + junkRows.length)
+        ? '<details class="theme-edge-fold"><summary>另有 ' + fmtInt(edgeCount) + ' 只边缘 / ' + fmtInt(junkCount) + ' 只杂毛（点击展开）</summary>' +
+          '<div class="theme-edge-list">' + coreEdgeChipsHTML(edgeRows) + coreEdgeChipsHTML(junkRows) + '</div></details>'
+        : '<div class="theme-edge-note">另有 ' + fmtInt(edgeCount) + ' 只边缘 / ' + fmtInt(junkCount) + ' 只杂毛（已折叠）</div>';
+      const reassigned = Array.isArray(group.reassigned) ? group.reassigned : [];
+      const reassignedHTML = reassigned.length
+        ? '<div class="cfg-reassigned"><span class="cfg-ra-label">归位个股 ' + reassigned.length + '</span>' +
+          reassigned.map(function (item) {
+            const raTier = item.tier || '核心';
+            const titleBits = [
+              item.name || '',
+              (item.from_theme || '—') + ' → ' + (item.to_theme || '—'),
+              '原因 ' + (item.reason || '—'),
+              toNum(item.pct_chg) != null ? '涨幅 ' + fmtPct(item.pct_chg) : '',
+              toNum(item.amount) != null ? '成交额 ' + Number(item.amount).toFixed(2) + '亿' : '',
+              item.role || ''
+            ].filter(Boolean).join(' · ');
+            return '<span class="cfg-ra-chip" title="' + esc(titleBits) + '">' +
+              '<b>' + esc(item.name || '—') + '</b>' +
+              '<span class="cfg-ra-to">→ ' + esc(item.to_theme || '—') + '</span>' +
+              '<span class="cfg-ra-tier ' + coreTierClass(raTier) + '">' + esc(raTier) + '</span>' +
+              '</span>';
+          }).join('') +
+          '</div>'
+        : '';
+      return '<div class="core-family-group" data-family="' + esc(group.family || '') + '">' +
+        '<div class="cfg-head"><span class="cfg-name">' + esc(group.family || '—') + '</span>' +
+        '<span class="cfg-rank">#' + fmtInt(group.rank) + '</span>' +
+        '<span class="cfg-summary">领涨 ' + esc(group.leader_theme || '—') + ' ' + fmtInt(group.limit_up_num) + ' 家 · 最高 ' + esc(group.high || '—') +
+        ' · 活跃 ' + fmtInt(group.days) + ' 天 · 核心 ' + coreList.length + ' / 边缘 ' + fmtInt(edgeCount) + ' / 杂毛 ' + fmtInt(junkCount) + '</span></div>' +
+        '<div class="cfg-themes">' + themeChips + '</div>' +
+        '<div class="cfg-core">' + (coreList.length
+          ? coreList.map(function (stock) { return coreStockChipHTML(stock, profileMap, { showOrigin: true }); }).join('')
+          : '<span class="theme-edge-note">该族无核心股</span>') + '</div>' +
+        reassignedHTML +
+        edgeHTML +
+        '</div>';
+    }).join('');
+    Array.prototype.forEach.call(body.querySelectorAll('.core-stock-chip'), function (chip) {
+      chip.addEventListener('click', function () { filterDetailByStock(chip.dataset.code, chip.dataset.name); });
+    });
+  }
+
+  function renderCoreThemesByTheme(corePool, themes, body, meta) {
     const zt = Array.isArray(state.data.zt_detail) ? state.data.zt_detail : [];
     const mainNames = {};
     themes.forEach(function (theme) { mainNames[theme.name] = true; });
@@ -4830,6 +5117,317 @@
       out[tab.key] = list.filter(function (item) { return item && isCoreTier(item.core_tier); });
     });
     return out;
+  }
+
+  /* ============================================================
+   * 24. v3.2：每日复盘流程（8 步）
+   * ============================================================ */
+  function reviewYi(value) {
+    const num = toNum(value);
+    if (num == null) return '—';
+    const abs = Math.abs(num);
+    if (abs >= 10000) return (num / 10000).toFixed(2) + '万亿';
+    return fmtInt(num) + '亿';
+  }
+
+  function reviewSignedYi(value) {
+    const num = toNum(value);
+    if (num == null) return '—';
+    const text = Math.abs(num) >= 10000 ? (Math.abs(num) / 10000).toFixed(2) + '万亿' : Math.abs(num).toFixed(1) + '亿';
+    return (num > 0 ? '+' : num < 0 ? '-' : '') + text;
+  }
+
+  function reviewRatioText(ratio) {
+    const num = toNum(ratio);
+    if (num == null) return '—';
+    return (num >= 1 ? '+' : '') + ((num - 1) * 100).toFixed(0) + '%';
+  }
+
+  function reviewPctText(value) {
+    const num = toNum(value);
+    if (num == null) return '—';
+    return (num > 0 ? '+' : '') + num.toFixed(2) + '%';
+  }
+
+  function reviewCardHTML(num, title, conclusion, badgeClass, bodyHTML) {
+    return '<section class="review-card" data-step="' + num + '">' +
+      '<header class="review-card-head">' +
+      '<span class="review-num">' + num + '</span>' +
+      '<h3>' + title + '</h3>' +
+      (conclusion ? '<span class="review-badge ' + (badgeClass || '') + '">' + esc(conclusion) + '</span>' : '') +
+      '</header>' +
+      '<div class="review-card-body">' + bodyHTML + '</div>' +
+      '</section>';
+  }
+
+  function reviewZoneClass(code) {
+    if (code === '过热') return 'zone-hot';
+    if (code === '繁荣') return 'zone-boom';
+    if (code === '混沌') return 'zone-chaos';
+    if (code === '枯竭') return 'zone-dry';
+    return '';
+  }
+
+  function renderReview() {
+    const stepsEl = $('review-steps');
+    if (!stepsEl) return;
+    const data = state.data || {};
+    const review = data.review_flow;
+    const dateEl = $('review-date');
+    const summaryEl = $('review-summary');
+    if (!review || typeof review !== 'object') {
+      if (dateEl) dateEl.textContent = '--';
+      if (summaryEl) summaryEl.hidden = true;
+      stepsEl.innerHTML = '<div class="empty-state"><div class="empty-title">暂无复盘数据</div>' +
+        '<div class="empty-sub">该交易日未生成 review_flow，或数据仍在生成中。</div></div>';
+      return;
+    }
+    if (summaryEl) summaryEl.hidden = false;
+    if (dateEl) dateEl.textContent = (review.date || data.date || '') + ' 复盘';
+    const s1 = review.step1_index || {};
+    const s2 = review.step2_amount || {};
+    const s3 = review.step3_zt || {};
+    const s4 = review.step4_breadth || {};
+    const s5 = review.step5_boards || {};
+    const s6 = review.step6_candidates || {};
+    const s7 = review.step7_ladder || {};
+    const s8 = review.step8_watch || {};
+    const zone = s2.zone || {};
+    if (summaryEl) {
+      const textEl = summaryEl.querySelector('.review-summary-text');
+      const parts = [];
+      if (s1.style && s1.style.label) parts.push('风格 ' + s1.style.label);
+      if (zone.code) parts.push('量能 ' + zone.code + (s2.trend ? '（' + s2.trend + '）' : ''));
+      if (s3.zt != null) parts.push('涨停 ' + fmtInt(s3.zt) + (s3.label ? '（' + s3.label + '）' : ''));
+      if (s4.label) parts.push('涨跌分布 ' + s4.label);
+      if (textEl) textEl.textContent = parts.join(' · ') + (s2.crossing ? ' ｜ ' + s2.crossing : '');
+    }
+
+    const cards = [];
+
+    // ① 指数结构与风格
+    const indexItems = Array.isArray(s1.items) ? s1.items : [];
+    const indexRows = indexItems.map(function (item) {
+      const pct = toNum(item.pct);
+      return '<div class="rv-index"><span class="rv-idx-name">' + esc(item.name || item.code || '—') + '</span>' +
+        '<span class="rv-idx-close">' + (toNum(item.close) == null ? '—' : toNum(item.close).toFixed(2)) + '</span>' +
+        '<span class="rv-idx-pct ' + (pct == null ? '' : pct > 0 ? 'up' : pct < 0 ? 'down' : '') + '">' + reviewPctText(item.pct) + '</span></div>';
+    }).join('');
+    const style = s1.style || {};
+    cards.push(reviewCardHTML('①', '指数结构与风格', style.label || '—', 'badge-style',
+      '<div class="rv-index-grid">' + (indexRows || '<span class="rv-muted">暂无指数数据</span>') + '</div>' +
+      (style.detail ? '<div class="rv-note">' + esc(style.detail) + '</div>' : '')));
+
+    // ② 市场量能
+    const ratiosHTML = [
+      { label: '环比昨日', value: s2.ratio_prev },
+      { label: '较5日均', value: s2.ratio5 },
+      { label: '较20日均', value: s2.ratio20 }
+    ].map(function (item) {
+      const ratio = toNum(item.value);
+      const cls = ratio == null ? '' : ratio > 1 ? 'up' : ratio < 1 ? 'down' : '';
+      return '<div class="rv-ratio"><span>' + item.label + '</span><b class="' + cls + '">' + reviewRatioText(item.value) + '</b></div>';
+    }).join('');
+    const trendCls = s2.trend === '放量' ? 'up' : s2.trend === '缩量' ? 'down' : '';
+    cards.push(reviewCardHTML('②', '市场量能', zone.code || '—', reviewZoneClass(zone.code),
+      '<div class="rv-amount-row">' +
+      '<div class="rv-big"><b>' + esc(reviewYi(s2.total_yi)) + '</b><span>两市成交额</span></div>' +
+      '<div class="rv-ratio-grid">' + ratiosHTML + '</div></div>' +
+      '<div class="rv-zone-line"><span class="review-badge ' + reviewZoneClass(zone.code) + '">' + esc(zone.code || '—') + ' · ' + esc(zone.range || '') + '</span>' +
+      '<span class="rv-trend ' + trendCls + '">' + esc(s2.trend || '—') + '</span>' +
+      (zone.desc ? '<span class="rv-note-inline">' + esc(zone.desc) + '</span>' : '') + '</div>' +
+      (s2.crossing ? '<div class="rv-crossing" title="量能区间穿越提示">⚡ ' + esc(s2.crossing) + '</div>' : '')));
+
+    // ③ 涨停温度
+    const ztDelta = toNum(s3.delta_zt);
+    const dtDelta = toNum(s3.delta_dt);
+    const blown = toNum(s3.blown_rate);
+    cards.push(reviewCardHTML('③', '涨停温度', s3.label || '—', 'badge-heat',
+      '<div class="rv-stat-row">' +
+      '<div class="rv-stat"><span class="rv-stat-label">涨停</span><b class="up">' + fmtInt(s3.zt) + '</b>' +
+      '<span class="rv-stat-sub">' + (ztDelta == null ? '—' : (ztDelta > 0 ? '▲ +' : ztDelta < 0 ? '▼ ' : '') + fmtInt(ztDelta)) + '（昨 ' + fmtInt(s3.prev_zt) + '）</span></div>' +
+      '<div class="rv-stat"><span class="rv-stat-label">跌停</span><b class="' + (toNum(s3.dt) > 0 ? 'down' : '') + '">' + fmtInt(s3.dt) + '</b>' +
+      '<span class="rv-stat-sub">' + (dtDelta == null ? '—' : (dtDelta > 0 ? '▲ +' : dtDelta < 0 ? '▼ ' : '') + fmtInt(dtDelta)) + '（昨 ' + fmtInt(s3.prev_dt) + '）</span></div>' +
+      '<div class="rv-stat"><span class="rv-stat-label">炸板率</span><b>' + (blown == null ? '—' : (blown <= 1 ? (blown * 100).toFixed(2) : blown.toFixed(2)) + '%') + '</b>' +
+      '<span class="rv-stat-sub">封板质量参考</span></div>' +
+      '</div>'));
+
+    // ④ 涨跌分布
+    const cur = s4.current || {};
+    const prev = s4.prev || {};
+    const dists = [
+      { label: '涨 >5%', count: cur.up5, ratio: cur.up5_ratio, prevCount: prev.up5, cls: 'up' },
+      { label: '涨 0~5%', count: cur.up0_5, ratio: null, prevCount: prev.up0_5, cls: 'up' },
+      { label: '跌 0~-5%', count: cur.down0_5, ratio: null, prevCount: prev.down0_5, cls: 'down' },
+      { label: '跌 <-5%', count: cur.down5, ratio: cur.dn5_ratio, prevCount: prev.down5, cls: 'down' }
+    ];
+    const distHTML = dists.map(function (item) {
+      const count = toNum(item.count) || 0;
+      const total = toNum(cur.total) || 0;
+      const ratio = toNum(item.ratio) != null ? toNum(item.ratio) : (total ? count / total * 100 : 0);
+      const diff = toNum(item.prevCount) != null ? count - toNum(item.prevCount) : null;
+      return '<div class="rv-dist">' +
+        '<span class="rv-dist-label">' + esc(item.label) + '</span>' +
+        '<div class="rv-dist-bar"><i class="' + item.cls + '" style="width:' + Math.max(1, Math.min(100, ratio)).toFixed(1) + '%"></i></div>' +
+        '<b class="rv-dist-count ' + item.cls + '">' + fmtInt(count) + '<small> 只 · ' + ratio.toFixed(1) + '%</small></b>' +
+        (diff == null ? '' : '<span class="rv-dist-delta ' + (diff > 0 ? 'up' : diff < 0 ? 'down' : '') + '">' + (diff > 0 ? '+' : '') + fmtInt(diff) + ' vs 昨</span>') +
+        '</div>';
+    }).join('');
+    cards.push(reviewCardHTML('④', '涨跌分布', s4.label || '—', 'badge-breadth',
+      '<div class="rv-dist-total">全市场 ' + fmtInt(cur.total) + ' 只（剔北交所）</div>' +
+      '<div class="rv-dist-list">' + distHTML + '</div>'));
+
+    // ⑤ 题材板块与资金
+    const gainChips = (Array.isArray(s5.top_gain) ? s5.top_gain : []).map(function (item) {
+      return '<div class="rv-board-chip" title="' + esc((item.name || '') + ' · 涨幅 ' + reviewPctText(item.change) + ' · 涨停 ' + fmtInt(item.limit_up_num) + ' 家 · ' + (item.high || '') + ' · 活跃 ' + fmtInt(item.days) + ' 天') + '">' +
+        '<span class="rv-board-name">' + esc(item.name || '—') + '</span>' +
+        '<span class="rv-board-change up">' + reviewPctText(item.change) + '</span>' +
+        '<span class="rv-board-meta">涨停 ' + fmtInt(item.limit_up_num) + ' · ' + esc(item.high || '—') + ' · 活跃 ' + fmtInt(item.days) + ' 天</span></div>';
+    }).join('');
+    const lossChips = (Array.isArray(s5.top_loss) ? s5.top_loss : []).map(function (item) {
+      return '<div class="rv-board-chip" title="' + esc((item.name || '') + ' · 涨幅 ' + reviewPctText(item.change) + ' · 涨停 ' + fmtInt(item.limit_up_num) + ' 家') + '">' +
+        '<span class="rv-board-name">' + esc(item.name || '—') + '</span>' +
+        '<span class="rv-board-change ' + (toNum(item.change) > 0 ? 'up' : 'down') + '">' + reviewPctText(item.change) + '</span>' +
+        '<span class="rv-board-meta">涨停 ' + fmtInt(item.limit_up_num) + ' · ' + esc(item.high || '—') + '</span></div>';
+    }).join('');
+    const flowRows = function (list) {
+      return (Array.isArray(list) ? list : []).map(function (item) {
+        const net = toNum(item.main_net_yi);
+        const kindText = item.kind === 'industry' ? '行业' : item.kind === 'concept' ? '概念' : (item.kind || '—');
+        return '<div class="rv-flow-row">' +
+          '<span class="rv-flow-kind">' + esc(kindText) + '</span>' +
+          '<span class="rv-flow-name">' + esc(item.name || '—') + '</span>' +
+          '<span class="rv-flow-pct ' + (toNum(item.pct) > 0 ? 'up' : toNum(item.pct) < 0 ? 'down' : '') + '">' + reviewPctText(item.pct) + '</span>' +
+          '<span class="rv-flow-net ' + (net > 0 ? 'up' : net < 0 ? 'down' : '') + '">' + (net == null ? '—' : (net > 0 ? '+' : '') + net.toFixed(1) + '亿') + '</span></div>';
+      }).join('');
+    };
+    const continuityChips = (Array.isArray(s5.continuity) ? s5.continuity : []).map(function (item) {
+      return '<span class="rv-cont-chip" title="' + esc((item.name || '') + ' · ' + (item.continuity || '') + ' · 涨停 ' + fmtInt(item.limit_up_num)) + '">' +
+        esc(item.name || '—') + '<small>' + esc(item.continuity || '') + '</small></span>';
+    }).join('');
+    cards.push(reviewCardHTML('⑤', '题材板块与资金', (s5.top_gain && s5.top_gain[0] ? s5.top_gain[0].name : '—'), 'badge-theme',
+      '<div class="rv-board-cols">' +
+      '<div><h4>涨幅前 10</h4><div class="rv-board-list">' + (gainChips || '<span class="rv-muted">暂无</span>') + '</div></div>' +
+      '<div><h4>涨幅榜后 10（相对弱势）</h4><div class="rv-board-list">' + (lossChips || '<span class="rv-muted">暂无</span>') + '</div></div>' +
+      '</div>' +
+      '<div class="rv-flow-cols">' +
+      '<div><h4>主力净流入前 10</h4><div class="rv-flow-table">' + (flowRows(s5.inflow) || '<span class="rv-muted">暂无</span>') + '</div></div>' +
+      '<div><h4>主力净流出前 10</h4><div class="rv-flow-table">' + (flowRows(s5.outflow) || '<span class="rv-muted">暂无</span>') + '</div></div>' +
+      '</div>' +
+      (continuityChips ? '<div class="rv-cont-row"><h4>题材延续性</h4><div class="rv-cont-chips">' + continuityChips + '</div></div>' : '')));
+
+    // ⑥ 涨停与成交额榜
+    const common = s6.common_industries || {};
+    const commonChips = function (list, cls) {
+      return (Array.isArray(list) ? list : []).map(function (item) {
+        return '<span class="rv-industry-chip ' + cls + '">' + esc(item.industry || '—') + '<small>' + fmtInt(item.count) + '</small></span>';
+      }).join('');
+    };
+    const leaders = (Array.isArray(s6.potential_leaders) ? s6.potential_leaders : []).map(function (item) {
+      return '<div class="rv-leader" title="' + esc((item.name || '') + ' · ' + (item.reason || '')) + '">' +
+        '<div class="rv-leader-head"><b>' + esc(item.name || '—') + '</b><span class="rv-leader-code">' + esc(item.code || '') + '</span>' +
+        '<span class="rv-leader-badge">' + fmtInt(item.consecutive) + '板</span></div>' +
+        '<div class="rv-leader-meta">' + esc(item.industry || '—') + ' · ' + fmtInt(item.amount_yi) + '亿</div>' +
+        '<div class="rv-leader-reason">' + esc(item.reason || '—') +
+        (item.capacity_core ? '<span class="rv-cap-tag">容量核心</span>' : '') + '</div></div>';
+    }).join('');
+    const listRows = function (list, type) {
+      return (Array.isArray(list) ? list : []).map(function (item, index) {
+        if (type === 'zt') {
+          return '<div class="rv-list-row"><span class="rv-list-rank">' + (index + 1) + '</span>' +
+            '<span class="rv-list-name">' + esc(item.name || '—') + '<small>' + esc(item.code || '') + '</small></span>' +
+            '<span class="rv-list-meta">' + fmtInt(item.consecutive) + '板</span>' +
+            '<span class="rv-list-meta">' + fmtInt(item.amount_yi) + '亿</span>' +
+            '<span class="rv-list-industry">' + esc(item.industry || '—') + '</span></div>';
+        }
+        return '<div class="rv-list-row"><span class="rv-list-rank">' + (index + 1) + '</span>' +
+          '<span class="rv-list-name">' + esc(item.name || '—') + '<small>' + esc(item.code || '') + '</small></span>' +
+          '<span class="rv-list-meta ' + (toNum(item.pct) > 0 ? 'up' : toNum(item.pct) < 0 ? 'down' : '') + '">' + reviewPctText(item.pct) + '</span>' +
+          '<span class="rv-list-meta">' + fmtInt(item.amount_yi) + '亿</span>' +
+          '<span class="rv-list-industry">' + esc(item.industry || '—') + ' · 流通 ' + fmtInt(item.float_mktcap_yi) + '亿</span></div>';
+      }).join('');
+    };
+    const ztList = Array.isArray(s6.zt_list) ? s6.zt_list : [];
+    const bigList = Array.isArray(s6.big_amount) ? s6.big_amount : [];
+    const counts = s6.counts || {};
+    const listBlock = function (title, list, type, totalCount) {
+      const first = list.slice(0, 20);
+      const rest = list.slice(20);
+      const totalText = fmtInt(list.length) + (totalCount != null && totalCount > list.length ? '（后台 ' + fmtInt(totalCount) + '）' : '');
+      return '<div class="rv-list-block"><h4>' + title + '（前 20 / 共 ' + totalText + '）</h4>' +
+        '<div class="rv-list-head"><span>#</span><span>股票</span><span>' + (type === 'zt' ? '连板' : '涨幅') + '</span><span>成交额</span><span>行业</span></div>' +
+        '<div class="rv-list-body">' + (listRows(first, type) || '<span class="rv-muted">暂无</span>') + '</div>' +
+        (rest.length ? '<details class="rv-list-more"><summary>展开其余 ' + fmtInt(rest.length) + ' 只</summary>' +
+          '<div class="rv-list-body rv-list-scroll">' + listRows(rest, type) + '</div></details>' : '') +
+        '</div>';
+    };
+    cards.push(reviewCardHTML('⑥', '涨停与成交额榜', '潜在龙头 ' + fmtInt(leaders.length) + ' 只', 'badge-candidate',
+      '<div class="rv-common-row"><span>涨停共性行业</span><div class="rv-industry-chips">' + (commonChips(common.zt, 'zt') || '<span class="rv-muted">暂无</span>') + '</div></div>' +
+      '<div class="rv-common-row"><span>成交额≥20亿共性行业</span><div class="rv-industry-chips">' + (commonChips(common.big_amount, 'big') || '<span class="rv-muted">暂无</span>') + '</div></div>' +
+      '<div class="rv-leader-grid">' + (leaders || '<span class="rv-muted">暂无潜在龙头</span>') + '</div>' +
+      '<div class="rv-list-cols">' + listBlock('涨停榜', ztList, 'zt', counts.zt) + listBlock('成交额榜', bigList, 'big', counts.big_amount) + '</div>'));
+
+    // ⑦ 连板梯队与断板
+    const levels = Array.isArray(s7.levels) ? s7.levels : [];
+    const levelChips = levels.map(function (level) {
+      const names = Array.isArray(level.names) ? level.names : [];
+      const nameText = names.slice(0, 4).join('、') + (names.length > 4 ? ' 等' + names.length + '只' : '');
+      return '<div class="rv-level"><b>' + fmtInt(level.height) + '板</b><span class="rv-level-count">' + fmtInt(level.count) + ' 只</span>' +
+        '<span class="rv-level-names" title="' + esc(names.join('、')) + '">' + esc(nameText || '—') + '</span></div>';
+    }).join('');
+    const broken = Array.isArray(s7.broken) ? s7.broken : [];
+    const brokenRows = broken.map(function (item) {
+      return '<div class="rv-broken-row">' + esc(item.name || '—') + '<small>' + esc(item.code || '') + '</small><span>昨 ' + fmtInt(item.prev_consecutive) + ' 板</span></div>';
+    }).join('');
+    cards.push(reviewCardHTML('⑦', '连板梯队与断板', '最高 ' + fmtInt(s7.max_board) + ' 板', 'badge-ladder',
+      '<div class="rv-ladder-top"><div class="rv-big"><b>' + fmtInt(s7.max_board) + '</b><span>最高连板</span></div>' +
+      '<div class="rv-level-list">' + (levelChips || '<span class="rv-muted">暂无连板</span>') + '</div></div>' +
+      '<div class="rv-broken"><h4>断板股（显示 ' + fmtInt(broken.length) + ' / 共 ' + fmtInt(s7.broken_count) + ' 只）</h4>' +
+      '<div class="rv-broken-list">' + (brokenRows || '<span class="rv-muted">暂无断板</span>') + '</div></div>'));
+
+    // ⑧ 核心观测
+    const idxWatch = (Array.isArray(s8.indices) ? s8.indices : []).map(function (item) {
+      return '<span class="rv-watch-index ' + (toNum(item.pct) > 0 ? 'up' : toNum(item.pct) < 0 ? 'down' : '') + '">' + esc(item.name || '—') + ' ' + reviewPctText(item.pct) + '</span>';
+    }).join('');
+    const groups = s8.groups || {};
+    const groupMeta = [
+      { key: 'cpo', title: 'CPO 三剑客' },
+      { key: 'consume', title: '消费核心' },
+      { key: 'finance', title: '金融核心' },
+      { key: 'bank', title: '银行核心' }
+    ];
+    const groupTables = groupMeta.map(function (group) {
+      const rows = (Array.isArray(groups[group.key]) ? groups[group.key] : []).map(function (item) {
+        return '<div class="rv-group-row"><span class="rv-group-name">' + esc(item.name || '—') + '</span>' +
+          '<span class="' + (toNum(item.pct) > 0 ? 'up' : toNum(item.pct) < 0 ? 'down' : '') + '">' + reviewPctText(item.pct) + '</span>' +
+          '<span class="rv-group-amt">' + fmtInt(item.amount_yi) + '亿</span>' +
+          '<span class="rv-group-pct5 ' + (toNum(item.pct5) > 0 ? 'up' : toNum(item.pct5) < 0 ? 'down' : '') + '">5日 ' + reviewPctText(item.pct5) + '</span></div>';
+      }).join('');
+      return '<div class="rv-group"><h4>' + group.title + '</h4>' + (rows || '<span class="rv-muted">暂无</span>') + '</div>';
+    }).join('');
+    const etfChips = (Array.isArray(s8.etf) ? s8.etf : []).map(function (item) {
+      const label = item.label || '—';
+      const cls = label === '放量' ? 'vol-up' : label === '缩量' ? 'vol-down' : 'vol-flat';
+      return '<div class="rv-etf ' + cls + '" title="' + esc((item.name || '') + ' · 涨跌 ' + reviewPctText(item.pct) + ' · 量比 ' + (toNum(item.vol_ratio) == null ? '—' : Number(item.vol_ratio).toFixed(2)) + ' · ' + label) + '">' +
+        '<span class="rv-etf-name">' + esc(item.name || '—') + '</span>' +
+        '<span class="' + (toNum(item.pct) > 0 ? 'up' : toNum(item.pct) < 0 ? 'down' : '') + '">' + reviewPctText(item.pct) + '</span>' +
+        '<span class="rv-etf-meta">量比 ' + (toNum(item.vol_ratio) == null ? '—' : Number(item.vol_ratio).toFixed(2)) + '</span>' +
+        '<span class="rv-vol-badge">' + esc(label) + '</span></div>';
+    }).join('');
+    const coreRows = (Array.isArray(s8.capacity_core) ? s8.capacity_core : []).map(function (item) {
+      return '<div class="rv-core-row"><span class="rv-core-name">' + esc(item.name || '—') + '<small>' + esc(item.code || '') + '</small></span>' +
+        '<span class="' + (toNum(item.pct) > 0 ? 'up' : toNum(item.pct) < 0 ? 'down' : '') + '">' + reviewPctText(item.pct) + '</span>' +
+        '<span class="rv-core-prior">前序主升 ' + (toNum(item.prior_main_gain) == null ? '—' : '+' + Number(item.prior_main_gain).toFixed(1) + '%') + '</span>' +
+        '<span class="rv-core-state">' + esc(item.state || '—') + '</span></div>';
+    }).join('');
+    const etfUpCount = (Array.isArray(s8.etf) ? s8.etf : []).filter(function (item) { return item.label === '放量'; }).length;
+    cards.push(reviewCardHTML('⑧', '核心观测', '宽基 ETF 放量 ' + etfUpCount + ' / ' + (Array.isArray(s8.etf) ? s8.etf.length : 0), 'badge-watch',
+      '<div class="rv-watch-top"><div class="rv-watch-indices">' + (idxWatch || '<span class="rv-muted">暂无指数</span>') + '</div>' +
+      '<div class="rv-group-grid">' + groupTables + '</div></div>' +
+      '<div class="rv-etf-row"><h4>宽基 ETF 量能</h4><div class="rv-etf-list">' + (etfChips || '<span class="rv-muted">暂无 ETF</span>') + '</div></div>' +
+      '<div class="rv-core-block"><h4>容量核心池</h4><div class="rv-core-list">' + (coreRows || '<span class="rv-muted">暂无</span>') + '</div></div>'));
+
+    stepsEl.innerHTML = cards.join('');
   }
 
   function renderCalendarSection() {
@@ -5018,6 +5616,17 @@
       });
     }
 
+    const coreViewSwitch = $('core-view-switch');
+    if (coreViewSwitch) {
+      coreViewSwitch.addEventListener('click', function (event) {
+        const btn = event.target && event.target.closest ? event.target.closest('.core-view-btn') : null;
+        if (!btn || btn.disabled || !btn.dataset.view) return;
+        state.coreThemesView = btn.dataset.view === 'theme' ? 'theme' : 'family';
+        setUiPref('coreThemesView', state.coreThemesView);
+        renderCoreThemes();
+      });
+    }
+
     const riskBadge = $('risk-badge');
     if (riskBadge) {
       riskBadge.addEventListener('click', function () { activatePage('risk'); });
@@ -5126,7 +5735,7 @@
         }
         return;
       }
-      if (key >= '1' && key <= '8') {
+      if (key >= '1' && key <= '9') {
         event.preventDefault();
         const page = PAGES[Number(key) - 1];
         if (page) {
@@ -5286,6 +5895,7 @@
     state.moreFields = uiPref('moreFields', false) === true;
     state.ratingKind = uiPref('ratingKind', 'theme') === 'industry' ? 'industry' : 'theme';
     state.signalsCoreOnly = uiPref('signalsCoreOnly', true) !== false;
+    state.coreThemesView = uiPref('coreThemesView', 'family') === 'theme' ? 'theme' : 'family';
     const moreToggleEl = $('detail-more-fields');
     if (moreToggleEl) moreToggleEl.checked = state.moreFields;
     const amountFoldEl = $('amount-fold');
