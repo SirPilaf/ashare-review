@@ -1,6 +1,6 @@
 {
  "date": "2026-12-01",
- "generated_at": "2026-12-01T19:53:22",
+ "generated_at": "2026-12-01T23:15:07",
  "data_quality": {
   "kline_stocks": 4868,
   "kline_ratio": 0.9935,
@@ -41,12 +41,13 @@
  },
  "sentiment": {
   "stage": {
-   "code": "ferment",
-   "label": "发酵",
+   "code": "diverge",
+   "label": "分歧",
    "score": 55,
    "reasons": [
     "涨停 65 家，情绪中性偏暖",
-    "1→2 晋级率 8%，接力意愿弱"
+    "1→2 晋级率 8%，接力意愿弱",
+    "高度 5 板仍在，但 1→2 晋级率 8%、炸板率 36%"
    ]
   },
   "breadth": {
@@ -2758,7 +2759,7 @@
    ],
    "ladder_complete": 1,
    "amount": 3942429563.0,
-   "pct_chg": 0.28,
+   "pct_chg": 0.29,
    "leader": {
     "code": "002105",
     "name": "信隆健康",
@@ -10416,7 +10417,7 @@
   "summary": "纳斯达克 +2.31%、道琼斯 +1.18%、富时A50期货 -0.02%、恒生科技 +1.04% → 风险偏好偏暖，关注映射方向：机器人/具身智能、AI算力/半导体、大盘/风险偏好"
  },
  "risk": {
-  "generated_at": "2026-12-01T19:53:20",
+  "generated_at": "2026-12-01T23:15:04",
   "date": "2026-12-01",
   "summary": {
    "high": 1,
@@ -11446,7 +11447,7 @@
  },
  "lhb": null,
  "lhb_stats": {
-  "generated_at": "2026-12-01T19:53:20",
+  "generated_at": "2026-12-01T23:15:04",
   "window_days": 60,
   "date_range": [
    "2026-08-31",
@@ -13312,7 +13313,7 @@
  ],
  "core_pool": {
   "date": "2026-12-01",
-  "generated_at": "2026-12-01T19:53:20",
+  "generated_at": "2026-12-01T23:15:04",
   "summary": {
    "zt": 65,
    "strong": 31,
@@ -18742,7 +18743,7 @@
   ]
  },
  "news": {
-  "generated_at": "2026-12-01T19:53:22",
+  "generated_at": "2026-12-01T23:15:07",
   "items": [
    {
     "time": "2026-12-01 18:14",
@@ -19013,7 +19014,7 @@
   }
  },
  "capacity_core": {
-  "generated_at": "2026-12-01T19:53:21",
+  "generated_at": "2026-12-01T23:15:07",
   "items": [
    {
     "code": "300308",
@@ -19728,7 +19729,7 @@
   "count": 35
  },
  "review_flow": {
-  "generated_at": "2026-12-01T19:53:22",
+  "generated_at": "2026-12-01T23:15:07",
   "date": "2026-12-01",
   "step1_index": {
    "items": [
