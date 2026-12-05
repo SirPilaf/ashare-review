@@ -1,6 +1,6 @@
 {
  "date": "2026-12-04",
- "generated_at": "2026-12-05T20:53:14",
+ "generated_at": "2026-12-05T20:58:05",
  "data_quality": {
   "kline_stocks": 4868,
   "kline_ratio": 0.9935,
@@ -21,11 +21,11 @@
    "行业归属：涨停池 hybk（东财行业，优先）+ industry_map（新浪行业，2994 只）兜底；无行业归属的信号题材闸为灰色",
    "本快照源未含 主力净流入/多日涨幅（pct_5d~60d）字段：amount_rank.main_inflow 为 null、位置闸的阶段涨幅由日K历史自行计算，属数据源边界",
    "题材口径：概念题材来自腾讯概念（真题材 727 个，剔除风格桶/宽泛桶）；题材闸 = 题材涨停数 + 相对全市场中位涨幅（当日中位 -4.13%）；当日涨停股题材归属 35/37 只覆盖；题材热力榜 20 条",
-   "同花顺/财联社口径：涨停原因、涨停类型、是否反包、连板描述取自同花顺涨停池（24 个交易日）；炸板率为同花顺真实炸板池（24 个交易日），缺失日回退日K重建；人气榜/飙升榜为最近一次抓取快照；财联社快讯取最近 20 条（151 条入库）",
+   "同花顺/财联社口径：涨停原因、涨停类型、是否反包、连板描述取自同花顺涨停池（24 个交易日）；炸板率为同花顺真实炸板池（24 个交易日），缺失日回退日K重建；人气榜/飙升榜为最近一次抓取快照；财联社快讯取最近 20 条（153 条入库）",
    "归因口径 v1.3：行业=同花顺行业优先（sectors.source=ths-industry，涨停股行业覆盖 37/37）；题材=同花顺官方涨停板块统计优先（themes 20 条：ths-block 20 / ths-concept 0 / tencent-concept 0）；涨停股板块归因 ths_block 覆盖 30/37、ths_concepts 覆盖 30/37；themes[].member_count 为同花顺概念成分口径（成分抓取不完整，仅供参考）",
    "题材评分 v1.4：强度 = 涨停家数×3 + 连板家数×1.5 + 梯队完整度×1 + 活跃天数×0.6 + 板块涨幅×0.5；环比 delta = 与上一交易日同板块强度差（新晋题材 delta=null，is_new=true）；题材族按关键词词典归类（大主题→细分分支）；事件标签规则：并购重组/控制权变更/摘帽ST修复/业绩/订单中标/涨价/政策催化/回购增持/新股次新（同花顺涨停原因+财联社快讯文本匹配）。当日最强主题 = 华为概念（强度 64.9，Δ-62.3）；题材族 8 个、轮动候选 3 个、事件池 7 类（A/B 级快讯 15 条）",
-   "隔夜映射 v1.5：外围行情 12 个（美股指数/半导体/特斯拉/富时A50/黄金/原油/离岸人民币）+ 映射 5 条（美股与半导体阈值、特斯拉→机器人链、A50/港股→风险偏好；2026-12-05T20:43:25）；风险雷达：公告风险规则（high=立案/监管函件/退市/重大风险；mid=异常波动/减持/解禁/质押/诉讼/业绩预警/终止），扫描范围=当日涨停+信号候选 43 只，items≤80（高风险股票 0 / 中风险股票 2，公告 7 条）；解禁数据来自东财 RPT_LIFT_STAGE（32 条，关注池 0 条）；财经日历当前仅含解禁（宏观日历暂无数据源）；涨停股关联最新风险公告 5/37 只",
-   "龙虎榜/财经日历 v1.6：龙虎榜来自东财 RPT_DAILYBILLBOARD_DETAILS：76 只上榜，净买合计 1,779,650,357 元；机构 448,609,119 / 游资 45,010,263，前五营业部明细按买卖两侧去重，涨停股上榜 18 只；游资识别用营业部关键词表（可扩展），拉萨席位归为 quant/散户（不计游资）；财经日历共 77 条（解禁 73 / 新股 4 / 关注池财报预约 0；宏观数据日历暂无稳定免费接口，新股/解禁时间以交易所公告为准）",
+   "隔夜映射 v1.5：外围行情 12 个（美股指数/半导体/特斯拉/富时A50/黄金/原油/离岸人民币）+ 映射 5 条（美股与半导体阈值、特斯拉→机器人链、A50/港股→风险偏好；2026-12-05T20:57:22）；风险雷达：公告风险规则（high=立案/监管函件/退市/重大风险；mid=异常波动/减持/解禁/质押/诉讼/业绩预警/终止），扫描范围=当日涨停+信号候选 43 只，items≤80（高风险股票 9 / 中风险股票 1，公告 49 条）；解禁数据来自东财 RPT_LIFT_STAGE（76 条，关注池 1 条）；财经日历当前仅含解禁（宏观日历暂无数据源）；涨停股关联最新风险公告 22/37 只",
+   "龙虎榜/财经日历 v1.6：龙虎榜来自东财 RPT_DAILYBILLBOARD_DETAILS：76 只上榜，净买合计 1,779,650,357 元；机构 448,609,119 / 游资 45,010,263，前五营业部明细按买卖两侧去重，涨停股上榜 18 只；游资识别用营业部关键词表（可扩展），拉萨席位归为 quant/散户（不计游资）；财经日历共 121 条（解禁 117 / 新股 4 / 关注池财报预约 0；宏观数据日历暂无稳定免费接口，新股/解禁时间以交易所公告为准）",
    "席位胜率 v1.7：只统计龙虎榜**买入侧**席位（跟买视角），样本=(date,code) 出现次数；次日胜率 = 买入后次日涨幅>0 的比例（后 3/5 日为对应平均涨幅）；游资标签来自营业部关键词表（启发式）；最小样本 5，窗口 60 个交易日（2026-09-04 ~ 2026-12-04）；样本（上榜天数 60 / 席位样本 7425 行 / 席位 553 个 / 达标 132 个）；按类型 5 类、胜率榜 30 条、知名游资 4 条；历史席位明细来自 scripts/backfill_lhb.py 回补（样本仍在增长，小样本胜率会波动）",
    "辨识度核心池 v1.8（减法）：候选池=当日涨停+近10日曾涨停且今日强势(≥3%)或今日≥7%且近15日板块成员；评分维度=连板高度/题材地位/资金聚焦/封板质量/历史龙头/成交额绝对值/市场记忆；主线题材=涨停家数≥5，每题材核心≤5（core_per_theme），市场级核心≤12；tier 定义：龙头(题材第1+连板/资金领先) / 核心(题材内前几) / 边缘(有辨识度但不强) / 杂毛(过滤对象)；当日：涨停 37 + 强势 23 → 主线题材 17 个、市场核心 12 只（龙头 10 / 核心 26 / 边缘 20 / 杂毛 4）；涨停明细关联核心 37/37 只，信号中龙头/核心 2/9 条；前端「只看核心」默认开启",
    "弱市韧性/冰点领先 v1.9（核心机制修正）：缩量弱市（黑夜）投机资金向核心聚拢抱团 → 核心更抗跌、冰点反转先走出来；放量强市（白天）核心最亮、涨幅最大。韧性分 0-12 已并入核心池总分；weak_alpha=近20日市场下跌日（上证跌≥0.3%）中个股相对指数的平均超额（%），reversal_lead=市场20日低点出现在近10日时个股自低点相对指数的超额（%）；weak_alpha≥0.3 自动加「弱市抗跌」、reversal_lead≥2 加「冰点领涨」；验证（6,848 段主升浪）：弱市同期核心超额 +1.52% vs 其余 -0.16%；冰点反转周核心 +2.20% vs -0.27%（胜率 55.9% vs 42.7%）；放量强市 +1.82% vs -0.32%、市场上涨周 +2.21% vs -0.28%。当日市场核心中 12 只带韧性分；涨停明细中「弱市抗跌」21 只、「冰点领涨」32 只",
@@ -5712,7 +5712,18 @@
     "days": 2
    },
    "events": [],
-   "risk": null,
+   "risk": {
+    "level": "high",
+    "level_text": "高",
+    "risk_score": 66.8,
+    "tags": [
+     "重大风险",
+     "异常波动"
+    ],
+    "title": "大唐电信:大唐电信科技股份有限公司股票交易风险提示公告",
+    "date": "2026-12-05",
+    "count": 2
+   },
    "lhb": null,
    "core": {
     "score": 59.0,
@@ -5777,7 +5788,18 @@
     "days": 3
    },
    "events": [],
-   "risk": null,
+   "risk": {
+    "level": "high",
+    "level_text": "高",
+    "risk_score": 73.4,
+    "tags": [
+     "重大风险",
+     "异常波动"
+    ],
+    "title": "格尔软件:格尔软件股份有限公司股票交易风险提示公告",
+    "date": "2026-12-04",
+    "count": 3
+   },
    "lhb": null,
    "core": {
     "score": 69.0,
@@ -5838,7 +5860,18 @@
     "days": 14
    },
    "events": [],
-   "risk": null,
+   "risk": {
+    "level": "low",
+    "level_text": "低",
+    "risk_score": 21.7,
+    "tags": [
+     "诉讼仲裁",
+     "异常波动"
+    ],
+    "title": "华映科技:股票交易异常波动公告",
+    "date": "2026-12-04",
+    "count": 2
+   },
    "lhb": {
     "net_amt": 42025191.11,
     "inst_net": 0.0,
@@ -5911,15 +5944,17 @@
    },
    "events": [],
    "risk": {
-    "level": "low",
-    "level_text": "低",
-    "risk_score": 12.5,
+    "level": "high",
+    "level_text": "高",
+    "risk_score": 88.0,
     "tags": [
-     "质押冻结"
+     "监管函件",
+     "质押冻结",
+     "异常波动"
     ],
-    "title": "神州信息:关于公司控股股东进行股票补充质押的公告",
-    "date": "2026-11-28",
-    "count": 1
+    "title": "神州信息:关于神州数码信息服务集团股份有限公司申请向特定对象发行股票的审核问询函之回复(修订稿)",
+    "date": "2026-12-02",
+    "count": 5
    },
    "lhb": {
     "net_amt": 107392443.81,
@@ -5993,7 +6028,17 @@
    "events": [
     "控制权变更"
    ],
-   "risk": null,
+   "risk": {
+    "level": "low",
+    "level_text": "低",
+    "risk_score": 11.3,
+    "tags": [
+     "异常波动"
+    ],
+    "title": "江南化工:关于股票交易异常波动的公告",
+    "date": "2026-12-05",
+    "count": 1
+   },
    "lhb": {
     "net_amt": 257422570.62,
     "inst_net": -39545855.4,
@@ -6067,7 +6112,17 @@
     "days": 3
    },
    "events": [],
-   "risk": null,
+   "risk": {
+    "level": "low",
+    "level_text": "低",
+    "risk_score": 11.3,
+    "tags": [
+     "异常波动"
+    ],
+    "title": "电科网安:股票交易异常波动公告",
+    "date": "2026-12-05",
+    "count": 1
+   },
    "lhb": {
     "net_amt": 194044298.92,
     "inst_net": 6969696.0,
@@ -6136,7 +6191,17 @@
    "events": [
     "回购增持"
    ],
-   "risk": null,
+   "risk": {
+    "level": "low",
+    "level_text": "低",
+    "risk_score": 11.3,
+    "tags": [
+     "异常波动"
+    ],
+    "title": "博菲电气:股票交易异常波动公告",
+    "date": "2026-12-05",
+    "count": 1
+   },
    "lhb": null,
    "core": {
     "score": 74.0,
@@ -6200,7 +6265,18 @@
     "days": 14
    },
    "events": [],
-   "risk": null,
+   "risk": {
+    "level": "high",
+    "level_text": "高",
+    "risk_score": 73.4,
+    "tags": [
+     "重大风险",
+     "异常波动"
+    ],
+    "title": "三未信安:关于股票交易风险提示的公告",
+    "date": "2026-12-04",
+    "count": 3
+   },
    "lhb": {
     "net_amt": -215721377.14,
     "inst_net": 0.0,
@@ -6265,7 +6341,18 @@
    ],
    "ths_block": null,
    "events": [],
-   "risk": null,
+   "risk": {
+    "level": "low",
+    "level_text": "低",
+    "risk_score": 23.9,
+    "tags": [
+     "质押冻结",
+     "异常波动"
+    ],
+    "title": "金浦钛业:关于公司股票交易异常波动的公告",
+    "date": "2026-12-05",
+    "count": 2
+   },
    "lhb": {
     "net_amt": 39812468.08,
     "inst_net": 12707328.0,
@@ -6319,7 +6406,7 @@
    "theme": "数字经济",
    "theme_zt_count": 10,
    "theme_rel_pct": 16.13,
-   "reason": "核聚变+核氢储+乙烯塔交付+甘肃国资",
+   "reason": "核聚变+化工装备+甘肃国资",
    "limit_up_type": "换手板",
    "ths_high_days": "2天2板",
    "is_again_limit": 1,
@@ -6337,7 +6424,18 @@
     "days": 2
    },
    "events": [],
-   "risk": null,
+   "risk": {
+    "level": "high",
+    "level_text": "高",
+    "risk_score": 69.4,
+    "tags": [
+     "监管函件",
+     "异常波动"
+    ],
+    "title": "兰石重装:兰石集团关于对《兰石重装关于股票交易异常波动的问询函》的回函",
+    "date": "2026-12-05",
+    "count": 3
+   },
    "lhb": null,
    "core": {
     "score": 60.0,
@@ -6656,7 +6754,17 @@
     "days": 3
    },
    "events": [],
-   "risk": null,
+   "risk": {
+    "level": "low",
+    "level_text": "低",
+    "risk_score": 22.8,
+    "tags": [
+     "异常波动"
+    ],
+    "title": "信雅达:信雅达科技股份有限公司股票交易异常波动公告",
+    "date": "2026-12-05",
+    "count": 2
+   },
    "lhb": null,
    "core": {
     "score": 40.0,
@@ -6716,17 +6824,18 @@
    "ths_block": null,
    "events": [],
    "risk": {
-    "level": "mid",
-    "level_text": "中",
-    "risk_score": 53.4,
+    "level": "high",
+    "level_text": "高",
+    "risk_score": 92.2,
     "tags": [
      "重大风险",
+     "监管函件",
      "诉讼仲裁",
      "异常波动"
     ],
-    "title": "东方海洋:股票交易异常波动暨风险提示公告",
-    "date": "2026-11-24",
-    "count": 2
+    "title": "深交所:东方海洋_监管函",
+    "date": "2026-12-04",
+    "count": 4
    },
    "lhb": {
     "net_amt": 275226861.0,
@@ -6949,7 +7058,17 @@
    "events": [
     "并购重组"
    ],
-   "risk": null,
+   "risk": {
+    "level": "low",
+    "level_text": "低",
+    "risk_score": 11.3,
+    "tags": [
+     "异常波动"
+    ],
+    "title": "中电鑫龙:关于公司股价异常波动的公告",
+    "date": "2026-12-01",
+    "count": 1
+   },
    "lhb": null,
    "core": {
     "score": 64.0,
@@ -7015,7 +7134,19 @@
     "days": 3
    },
    "events": [],
-   "risk": null,
+   "risk": {
+    "level": "high",
+    "level_text": "高",
+    "risk_score": 68.2,
+    "tags": [
+     "重大风险",
+     "诉讼仲裁",
+     "异常波动"
+    ],
+    "title": "兴图新科:关于股票交易异常波动暨风险提示公告",
+    "date": "2026-12-05",
+    "count": 2
+   },
    "lhb": null,
    "core": {
     "score": 32.0,
@@ -7079,7 +7210,17 @@
    "events": [
     "并购重组"
    ],
-   "risk": null,
+   "risk": {
+    "level": "low",
+    "level_text": "低",
+    "risk_score": 11.3,
+    "tags": [
+     "异常波动"
+    ],
+    "title": "山东威达:关于股票交易异常波动的公告",
+    "date": "2026-12-05",
+    "count": 1
+   },
    "lhb": {
     "net_amt": 209830012.63,
     "inst_net": -17931603.1,
@@ -7220,15 +7361,16 @@
    },
    "events": [],
    "risk": {
-    "level": "low",
-    "level_text": "低",
-    "risk_score": 9.5,
+    "level": "high",
+    "level_text": "高",
+    "risk_score": 72.7,
     "tags": [
+     "重大风险",
      "异常波动"
     ],
-    "title": "华胜天成:股票交易异常波动公告",
-    "date": "2026-11-28",
-    "count": 1
+    "title": "华胜天成:关于股票交易风险提示公告",
+    "date": "2026-12-01",
+    "count": 3
    },
    "lhb": {
     "net_amt": 259059803.5,
@@ -7619,7 +7761,17 @@
    ],
    "ths_block": null,
    "events": [],
-   "risk": null,
+   "risk": {
+    "level": "low",
+    "level_text": "低",
+    "risk_score": 7.7,
+    "tags": [
+     "异常波动"
+    ],
+    "title": "万向德农:万向德农股份公司股票交易异常波动公告",
+    "date": "2026-11-25",
+    "count": 1
+   },
    "lhb": {
     "net_amt": 168452738.0,
     "inst_net": 0.0,
@@ -7824,7 +7976,18 @@
     "days": 3
    },
    "events": [],
-   "risk": null,
+   "risk": {
+    "level": "high",
+    "level_text": "高",
+    "risk_score": 75.7,
+    "tags": [
+     "监管函件",
+     "异常波动"
+    ],
+    "title": "四川长虹:关于四川长虹股票异常波动询证函的回复",
+    "date": "2026-12-05",
+    "count": 4
+   },
    "lhb": {
     "net_amt": 43834214.97,
     "inst_net": 0.0,
@@ -7899,7 +8062,17 @@
    "events": [
     "摘帽ST修复"
    ],
-   "risk": null,
+   "risk": {
+    "level": "low",
+    "level_text": "低",
+    "risk_score": 11.3,
+    "tags": [
+     "异常波动"
+    ],
+    "title": "创意信息:关于股票交易异常波动的公告",
+    "date": "2026-12-04",
+    "count": 1
+   },
    "lhb": {
     "net_amt": 163880196.5,
     "inst_net": 0.0,
@@ -8035,7 +8208,17 @@
     "days": 7
    },
    "events": [],
-   "risk": null,
+   "risk": {
+    "level": "low",
+    "level_text": "低",
+    "risk_score": 11.3,
+    "tags": [
+     "异常波动"
+    ],
+    "title": "张江高科:股票交易异常波动公告",
+    "date": "2026-12-05",
+    "count": 1
+   },
    "lhb": {
     "net_amt": 162457009.5,
     "inst_net": 277901851.4,
@@ -8174,13 +8357,13 @@
    "risk": {
     "level": "low",
     "level_text": "低",
-    "risk_score": 7.7,
+    "risk_score": 29.4,
     "tags": [
      "异常波动"
     ],
     "title": "华升股份:华升股份股票交易异常波动公告",
-    "date": "2026-11-20",
-    "count": 1
+    "date": "2026-12-04",
+    "count": 3
    },
    "lhb": null,
    "core": {
@@ -8332,6 +8515,11 @@
    "stocks": [],
    "news": [
     {
+     "time": "2026-12-05 20:54",
+     "level": "C",
+     "brief": "【广发证券：预计2027年饮料行业全面提价概率较低】财联社12月5日电，广发证券研报认为，当前饮料行业需求偏弱、渠道竞争激烈，主流大单品经过此前多轮价格带升级，进一步提高终端零售价的空间有限。预计2027年行业全面提价概率较低，企业或更多通过产品结构升级、局部出厂价调整、采购及供应链优化、减促等方式对冲。成本传导取决于需求与竞争格局，优选成长确定性较强、具备成本消化能力的龙头，兼顾低预期及高股息防御价值公司。"
+    },
+    {
      "time": "2026-12-05 18:41",
      "level": "C",
      "brief": "【华泰证券：景气线索更为均衡 建议以超跌反弹思路布局】财联社12月5日电，华泰证券研报指出，11月全行业景气指数回落，大类板块中，上游资源、中游材料、必选消费景气改善程度居前。行业层面，景气线索更为均衡，内需、出海、涨价、AI链各有结构性亮点。配置上，短期尾部风险缓解，建议以超跌反弹思路布局，同时适度保持均衡：（1）科技内部优先关注半导体、PCB、光互连，挖掘前期“错杀”机会；（2）非科技关注小金属（稀土）、建材、创新药/CRO、白酒、 通用自动化、电力设备等；（3）适度降低前期拥挤度已较高的部分红利方向，乳品等仍可关注。主题方面，关注网络安全、物理AI、卫星等。定量层面，11月模型关注非金属"
@@ -8367,7 +8555,7 @@
   }
  ],
  "overnight": {
-  "generated_at": "2026-12-05T20:43:25",
+  "generated_at": "2026-12-05T20:57:22",
   "quotes": [
    {
     "key": "usDJI",
@@ -8506,40 +8694,241 @@
   "summary": "纳斯达克 -2.37%、道琼斯 -0.77%、富时A50期货 +0.36%、恒生科技 -1.38% → 外围分化，映射方向分化：AI算力/半导体、机器人/具身智能、黄金/贵金属"
  },
  "risk": {
-  "generated_at": "2026-12-05T20:53:11",
+  "generated_at": "2026-12-05T20:58:03",
   "date": "2026-12-04",
   "summary": {
-   "high": 0,
-   "mid": 2,
-   "low": 3,
-   "stocks": 5,
-   "items": 7,
-   "unlock_count": 32,
-   "unlock_watch_count": 0,
+   "high": 9,
+   "mid": 1,
+   "low": 13,
+   "stocks": 23,
+   "items": 49,
+   "unlock_count": 76,
+   "unlock_watch_count": 1,
    "universe": 43
   },
   "items": [
    {
     "code": "002086",
     "name": "东方海洋",
-    "risk_score": 53.4,
-    "risk_level": "中",
-    "level_code": "mid",
+    "risk_score": 92.2,
+    "risk_level": "高",
+    "level_code": "high",
+    "risk_tags": [
+     "重大风险",
+     "监管函件",
+     "诉讼仲裁",
+     "异常波动"
+    ],
+    "count": 4,
+    "latest_title": "深交所:东方海洋_监管函",
+    "latest_date": "2026-12-04",
+    "titles": [
+     "深交所:东方海洋_监管函",
+     "东方海洋:股票交易异常波动暨风险提示公告",
+     "东方海洋:股票交易异常波动暨风险提示公告",
+     "东方海洋:关于重大诉讼的公告"
+    ],
+    "dates": [
+     "2026-12-04",
+     "2026-12-02",
+     "2026-11-24",
+     "2026-11-26"
+    ]
+   },
+   {
+    "code": "000555",
+    "name": "神州信息",
+    "risk_score": 88.0,
+    "risk_level": "高",
+    "level_code": "high",
+    "risk_tags": [
+     "监管函件",
+     "质押冻结",
+     "异常波动"
+    ],
+    "count": 5,
+    "latest_title": "神州信息:关于神州数码信息服务集团股份有限公司申请向特定对象发行股票的审核问询函之回复(修订稿)",
+    "latest_date": "2026-12-02",
+    "titles": [
+     "神州信息:关于神州数码信息服务集团股份有限公司申请向特定对象发行股票的审核问询函之回复(修订稿)",
+     "神州信息:关于2026年度向特定对象发行股票的审核问询函回复及募集说明书(修订稿)等申请文件更新的提示性公告",
+     "神州信息:信永中和会计师事务所(特殊普通合伙)关于神州数码信息服务集团股份有限公司申请向特定对象发行股票的审核问询函的回复(修订稿)",
+     "神州信息:股票交易异常波动公告",
+     "神州信息:关于公司控股股东进行股票补充质押的公告"
+    ],
+    "dates": [
+     "2026-12-02",
+     "2026-12-02",
+     "2026-12-02",
+     "2026-12-05",
+     "2026-11-28"
+    ]
+   },
+   {
+    "code": "600839",
+    "name": "四川长虹",
+    "risk_score": 75.7,
+    "risk_level": "高",
+    "level_code": "high",
+    "risk_tags": [
+     "监管函件",
+     "异常波动"
+    ],
+    "count": 4,
+    "latest_title": "四川长虹:关于四川长虹股票异常波动询证函的回复",
+    "latest_date": "2026-12-05",
+    "titles": [
+     "四川长虹:关于四川长虹股票异常波动询证函的回复",
+     "四川长虹:关于四川长虹股票异常波动询证函的回复",
+     "四川长虹:四川长虹股票交易异常波动公告",
+     "四川长虹:四川长虹股票交易异常波动公告"
+    ],
+    "dates": [
+     "2026-12-05",
+     "2026-12-01",
+     "2026-12-05",
+     "2026-12-01"
+    ]
+   },
+   {
+    "code": "603232",
+    "name": "格尔软件",
+    "risk_score": 73.4,
+    "risk_level": "高",
+    "level_code": "high",
+    "risk_tags": [
+     "重大风险",
+     "异常波动"
+    ],
+    "count": 3,
+    "latest_title": "格尔软件:格尔软件股份有限公司股票交易风险提示公告",
+    "latest_date": "2026-12-04",
+    "titles": [
+     "格尔软件:格尔软件股份有限公司股票交易风险提示公告",
+     "格尔软件:格尔软件股份有限公司股票交易异常波动公告",
+     "格尔软件:格尔软件股份有限公司股票交易异常波动公告"
+    ],
+    "dates": [
+     "2026-12-04",
+     "2026-12-05",
+     "2026-12-03"
+    ]
+   },
+   {
+    "code": "688489",
+    "name": "三未信安",
+    "risk_score": 73.4,
+    "risk_level": "高",
+    "level_code": "high",
+    "risk_tags": [
+     "重大风险",
+     "异常波动"
+    ],
+    "count": 3,
+    "latest_title": "三未信安:关于股票交易风险提示的公告",
+    "latest_date": "2026-12-04",
+    "titles": [
+     "三未信安:关于股票交易风险提示的公告",
+     "三未信安:关于股票交易严重异常波动的公告",
+     "三未信安:关于股票交易异常波动的公告"
+    ],
+    "dates": [
+     "2026-12-04",
+     "2026-12-05",
+     "2026-12-02"
+    ]
+   },
+   {
+    "code": "600410",
+    "name": "华胜天成",
+    "risk_score": 72.7,
+    "risk_level": "高",
+    "level_code": "high",
+    "risk_tags": [
+     "重大风险",
+     "异常波动"
+    ],
+    "count": 3,
+    "latest_title": "华胜天成:关于股票交易风险提示公告",
+    "latest_date": "2026-12-01",
+    "titles": [
+     "华胜天成:关于股票交易风险提示公告",
+     "华胜天成:股票交易异常波动公告",
+     "华胜天成:股票交易异常波动公告"
+    ],
+    "dates": [
+     "2026-12-01",
+     "2026-12-03",
+     "2026-11-28"
+    ]
+   },
+   {
+    "code": "603169",
+    "name": "兰石重装",
+    "risk_score": 69.4,
+    "risk_level": "高",
+    "level_code": "high",
+    "risk_tags": [
+     "监管函件",
+     "异常波动"
+    ],
+    "count": 3,
+    "latest_title": "兰石重装:兰石集团关于对《兰石重装关于股票交易异常波动的问询函》的回函",
+    "latest_date": "2026-12-05",
+    "titles": [
+     "兰石重装:兰石集团关于对《兰石重装关于股票交易异常波动的问询函》的回函",
+     "兰石重装:甘肃国投关于《兰石重装股票交易异常波动问询函》的回函",
+     "兰石重装:兰石重装股票交易异常波动公告"
+    ],
+    "dates": [
+     "2026-12-05",
+     "2026-12-05",
+     "2026-12-05"
+    ]
+   },
+   {
+    "code": "688081",
+    "name": "兴图新科",
+    "risk_score": 68.2,
+    "risk_level": "高",
+    "level_code": "high",
     "risk_tags": [
      "重大风险",
      "诉讼仲裁",
      "异常波动"
     ],
     "count": 2,
-    "latest_title": "东方海洋:股票交易异常波动暨风险提示公告",
-    "latest_date": "2026-11-24",
+    "latest_title": "兴图新科:关于股票交易异常波动暨风险提示公告",
+    "latest_date": "2026-12-05",
     "titles": [
-     "东方海洋:股票交易异常波动暨风险提示公告",
-     "东方海洋:关于重大诉讼的公告"
+     "兴图新科:关于股票交易异常波动暨风险提示公告",
+     "兴图新科:关于诉讼进展的公告"
     ],
     "dates": [
-     "2026-11-24",
-     "2026-11-26"
+     "2026-12-05",
+     "2026-12-03"
+    ]
+   },
+   {
+    "code": "600198",
+    "name": "大唐电信",
+    "risk_score": 66.8,
+    "risk_level": "高",
+    "level_code": "high",
+    "risk_tags": [
+     "重大风险",
+     "异常波动"
+    ],
+    "count": 2,
+    "latest_title": "大唐电信:大唐电信科技股份有限公司股票交易风险提示公告",
+    "latest_date": "2026-12-05",
+    "titles": [
+     "大唐电信:大唐电信科技股份有限公司股票交易风险提示公告",
+     "大唐电信:大唐电信科技股份有限公司股票交易异常波动公告"
+    ],
+    "dates": [
+     "2026-12-05",
+     "2026-12-04"
     ]
    },
    {
@@ -8565,46 +8954,248 @@
     ]
    },
    {
-    "code": "000555",
-    "name": "神州信息",
-    "risk_score": 12.5,
+    "code": "600156",
+    "name": "华升股份",
+    "risk_score": 29.4,
     "risk_level": "低",
     "level_code": "low",
     "risk_tags": [
-     "质押冻结"
+     "异常波动"
     ],
-    "count": 1,
-    "latest_title": "神州信息:关于公司控股股东进行股票补充质押的公告",
-    "latest_date": "2026-11-28",
+    "count": 3,
+    "latest_title": "华升股份:华升股份股票交易异常波动公告",
+    "latest_date": "2026-12-04",
     "titles": [
-     "神州信息:关于公司控股股东进行股票补充质押的公告"
+     "华升股份:华升股份股票交易异常波动公告",
+     "华升股份:华升股份股票交易异常波动公告",
+     "华升股份:华升股份股票交易异常波动公告"
     ],
     "dates": [
+     "2026-12-04",
+     "2026-11-28",
+     "2026-11-20"
+    ]
+   },
+   {
+    "code": "000545",
+    "name": "金浦钛业",
+    "risk_score": 23.9,
+    "risk_level": "低",
+    "level_code": "low",
+    "risk_tags": [
+     "质押冻结",
+     "异常波动"
+    ],
+    "count": 2,
+    "latest_title": "金浦钛业:关于公司股票交易异常波动的公告",
+    "latest_date": "2026-12-05",
+    "titles": [
+     "金浦钛业:关于公司股票交易异常波动的公告",
+     "金浦钛业:关于公司控股股东所持公司股份被轮候冻结的公告"
+    ],
+    "dates": [
+     "2026-12-05",
      "2026-11-28"
     ]
    },
    {
-    "code": "600410",
-    "name": "华胜天成",
-    "risk_score": 9.5,
+    "code": "600571",
+    "name": "信雅达",
+    "risk_score": 22.8,
+    "risk_level": "低",
+    "level_code": "low",
+    "risk_tags": [
+     "异常波动"
+    ],
+    "count": 2,
+    "latest_title": "信雅达:信雅达科技股份有限公司股票交易异常波动公告",
+    "latest_date": "2026-12-05",
+    "titles": [
+     "信雅达:信雅达科技股份有限公司股票交易异常波动公告",
+     "信雅达:关于信雅达科技股份有限公司股票交易异常波动征询函的复函"
+    ],
+    "dates": [
+     "2026-12-05",
+     "2026-12-05"
+    ]
+   },
+   {
+    "code": "000536",
+    "name": "华映科技",
+    "risk_score": 21.7,
+    "risk_level": "低",
+    "level_code": "low",
+    "risk_tags": [
+     "诉讼仲裁",
+     "异常波动"
+    ],
+    "count": 2,
+    "latest_title": "华映科技:股票交易异常波动公告",
+    "latest_date": "2026-12-04",
+    "titles": [
+     "华映科技:股票交易异常波动公告",
+     "华映科技:关于诉讼进展暨收到《执行裁定书》的公告"
+    ],
+    "dates": [
+     "2026-12-04",
+     "2026-11-26"
+    ]
+   },
+   {
+    "code": "002298",
+    "name": "中电鑫龙",
+    "risk_score": 11.3,
     "risk_level": "低",
     "level_code": "low",
     "risk_tags": [
      "异常波动"
     ],
     "count": 1,
-    "latest_title": "华胜天成:股票交易异常波动公告",
-    "latest_date": "2026-11-28",
+    "latest_title": "中电鑫龙:关于公司股价异常波动的公告",
+    "latest_date": "2026-12-01",
     "titles": [
-     "华胜天成:股票交易异常波动公告"
+     "中电鑫龙:关于公司股价异常波动的公告"
     ],
     "dates": [
-     "2026-11-28"
+     "2026-12-01"
     ]
    },
    {
-    "code": "600156",
-    "name": "华升股份",
+    "code": "300366",
+    "name": "创意信息",
+    "risk_score": 11.3,
+    "risk_level": "低",
+    "level_code": "low",
+    "risk_tags": [
+     "异常波动"
+    ],
+    "count": 1,
+    "latest_title": "创意信息:关于股票交易异常波动的公告",
+    "latest_date": "2026-12-04",
+    "titles": [
+     "创意信息:关于股票交易异常波动的公告"
+    ],
+    "dates": [
+     "2026-12-04"
+    ]
+   },
+   {
+    "code": "001255",
+    "name": "博菲电气",
+    "risk_score": 11.3,
+    "risk_level": "低",
+    "level_code": "low",
+    "risk_tags": [
+     "异常波动"
+    ],
+    "count": 1,
+    "latest_title": "博菲电气:股票交易异常波动公告",
+    "latest_date": "2026-12-05",
+    "titles": [
+     "博菲电气:股票交易异常波动公告"
+    ],
+    "dates": [
+     "2026-12-05"
+    ]
+   },
+   {
+    "code": "002026",
+    "name": "山东威达",
+    "risk_score": 11.3,
+    "risk_level": "低",
+    "level_code": "low",
+    "risk_tags": [
+     "异常波动"
+    ],
+    "count": 1,
+    "latest_title": "山东威达:关于股票交易异常波动的公告",
+    "latest_date": "2026-12-05",
+    "titles": [
+     "山东威达:关于股票交易异常波动的公告"
+    ],
+    "dates": [
+     "2026-12-05"
+    ]
+   },
+   {
+    "code": "002226",
+    "name": "江南化工",
+    "risk_score": 11.3,
+    "risk_level": "低",
+    "level_code": "low",
+    "risk_tags": [
+     "异常波动"
+    ],
+    "count": 1,
+    "latest_title": "江南化工:关于股票交易异常波动的公告",
+    "latest_date": "2026-12-05",
+    "titles": [
+     "江南化工:关于股票交易异常波动的公告"
+    ],
+    "dates": [
+     "2026-12-05"
+    ]
+   },
+   {
+    "code": "002268",
+    "name": "电科网安",
+    "risk_score": 11.3,
+    "risk_level": "低",
+    "level_code": "low",
+    "risk_tags": [
+     "异常波动"
+    ],
+    "count": 1,
+    "latest_title": "电科网安:股票交易异常波动公告",
+    "latest_date": "2026-12-05",
+    "titles": [
+     "电科网安:股票交易异常波动公告"
+    ],
+    "dates": [
+     "2026-12-05"
+    ]
+   },
+   {
+    "code": "600895",
+    "name": "张江高科",
+    "risk_score": 11.3,
+    "risk_level": "低",
+    "level_code": "low",
+    "risk_tags": [
+     "异常波动"
+    ],
+    "count": 1,
+    "latest_title": "张江高科:股票交易异常波动公告",
+    "latest_date": "2026-12-05",
+    "titles": [
+     "张江高科:股票交易异常波动公告"
+    ],
+    "dates": [
+     "2026-12-05"
+    ]
+   },
+   {
+    "code": "603233",
+    "name": "大参林",
+    "risk_score": 9.5,
+    "risk_level": "低",
+    "level_code": "low",
+    "risk_tags": [
+     "终止中止"
+    ],
+    "count": 1,
+    "latest_title": "大参林:大参林医药集团股份有限公司关于2020年员工持股计划出售完毕暨终止的公告",
+    "latest_date": "2026-12-05",
+    "titles": [
+     "大参林:大参林医药集团股份有限公司关于2020年员工持股计划出售完毕暨终止的公告"
+    ],
+    "dates": [
+     "2026-12-05"
+    ]
+   },
+   {
+    "code": "600371",
+    "name": "万向德农",
     "risk_score": 7.7,
     "risk_level": "低",
     "level_code": "low",
@@ -8612,25 +9203,55 @@
      "异常波动"
     ],
     "count": 1,
-    "latest_title": "华升股份:华升股份股票交易异常波动公告",
-    "latest_date": "2026-11-20",
+    "latest_title": "万向德农:万向德农股份公司股票交易异常波动公告",
+    "latest_date": "2026-11-25",
     "titles": [
-     "华升股份:华升股份股票交易异常波动公告"
+     "万向德农:万向德农股份公司股票交易异常波动公告"
     ],
     "dates": [
-     "2026-11-20"
+     "2026-11-25"
     ]
    }
   ],
   "unlocks": [
    {
-    "code": "002393",
-    "name": "力生制药",
+    "code": "000697",
+    "name": "炼石航空",
     "free_date": "2026-12-04",
-    "shares_wan": 13.5274,
-    "market_cap_wan": 154.21,
-    "ratio": 0.000451,
+    "shares_wan": 10000.0,
+    "market_cap_wan": 90800.0,
+    "ratio": 0.109252,
+    "shares_type": "其他类型",
+    "in_watch": false
+   },
+   {
+    "code": "000913",
+    "name": "钱江摩托",
+    "free_date": "2026-12-04",
+    "shares_wan": 276.05,
+    "market_cap_wan": 2835.03,
+    "ratio": 0.00528,
     "shares_type": "股权激励限售股份",
+    "in_watch": false
+   },
+   {
+    "code": "920924",
+    "name": "广脉科技",
+    "free_date": "2026-12-04",
+    "shares_wan": 14.375,
+    "market_cap_wan": 214.91,
+    "ratio": 0.002193,
+    "shares_type": "股权激励限售股份",
+    "in_watch": false
+   },
+   {
+    "code": "000010",
+    "name": "*ST美丽",
+    "free_date": "2026-12-04",
+    "shares_wan": 188.7224,
+    "market_cap_wan": 171.74,
+    "ratio": 0.00198,
+    "shares_type": "定向增发机构配售股份",
     "in_watch": false
    },
    {
@@ -8638,7 +9259,7 @@
     "name": "摩尔线程",
     "free_date": "2026-12-07",
     "shares_wan": 18590.6357,
-    "market_cap_wan": 5670143.89,
+    "market_cap_wan": 5067249.57,
     "ratio": 3.319756,
     "shares_type": "首发原股东限售股份,首发战略配售股份",
     "in_watch": false
@@ -8648,7 +9269,7 @@
     "name": "天玛智控",
     "free_date": "2026-12-07",
     "shares_wan": 24480.0,
-    "market_cap_wan": 309182.4,
+    "market_cap_wan": 323870.4,
     "ratio": 1.300744,
     "shares_type": "追加承诺限售股份上市流通",
     "in_watch": false
@@ -8658,9 +9279,19 @@
     "name": "西山科技",
     "free_date": "2026-12-07",
     "shares_wan": 3532.4653,
-    "market_cap_wan": 104772.92,
+    "market_cap_wan": 108446.68,
     "ratio": 1.093015,
     "shares_type": "追加承诺限售股份上市流通",
+    "in_watch": false
+   },
+   {
+    "code": "920035",
+    "name": "精创电气",
+    "free_date": "2026-12-07",
+    "shares_wan": 1036.6125,
+    "market_cap_wan": 20182.85,
+    "ratio": 0.658719,
+    "shares_type": "公开发行原股东限售股份,公开发行战略配售股份",
     "in_watch": false
    },
    {
@@ -8668,7 +9299,7 @@
     "name": "艾森股份",
     "free_date": "2026-12-07",
     "shares_wan": 4444.8617,
-    "market_cap_wan": 213086.67,
+    "market_cap_wan": 231177.26,
     "ratio": 0.568474,
     "shares_type": "首发原股东限售股份",
     "in_watch": false
@@ -8677,9 +9308,9 @@
     "code": "301323",
     "name": "新莱福",
     "free_date": "2026-12-07",
-    "shares_wan": 3695.6227,
-    "market_cap_wan": 188550.67,
-    "ratio": 0.539014,
+    "shares_wan": 3791.5727,
+    "market_cap_wan": 194090.61,
+    "ratio": 0.55428,
     "shares_type": "追加承诺限售股份上市流通",
     "in_watch": false
    },
@@ -8688,7 +9319,7 @@
     "name": "佳驰科技",
     "free_date": "2026-12-07",
     "shares_wan": 160.04,
-    "market_cap_wan": 5225.31,
+    "market_cap_wan": 5145.29,
     "ratio": 0.011212,
     "shares_type": "首发战略配售股份",
     "in_watch": false
@@ -8697,9 +9328,9 @@
     "code": "605077",
     "name": "华康股份",
     "free_date": "2026-12-07",
-    "shares_wan": 319.8,
-    "market_cap_wan": 2817.44,
-    "ratio": 0.01067,
+    "shares_wan": 297.96,
+    "market_cap_wan": 2639.93,
+    "ratio": 0.009942,
     "shares_type": "股权激励限售股份",
     "in_watch": false
    },
@@ -8708,7 +9339,7 @@
     "name": "东亚药业",
     "free_date": "2026-12-07",
     "shares_wan": 106.8051,
-    "market_cap_wan": 1707.81,
+    "market_cap_wan": 1702.47,
     "ratio": 0.009398,
     "shares_type": "股权激励限售股份",
     "in_watch": false
@@ -8718,7 +9349,7 @@
     "name": "新澳股份",
     "free_date": "2026-12-07",
     "shares_wan": 730.392,
-    "market_cap_wan": 4491.91,
+    "market_cap_wan": 4623.38,
     "ratio": 0.007753,
     "shares_type": "股权激励限售股份",
     "in_watch": false
@@ -8728,7 +9359,7 @@
     "name": "康比特",
     "free_date": "2026-12-07",
     "shares_wan": 31.8,
-    "market_cap_wan": 263.94,
+    "market_cap_wan": 260.76,
     "ratio": 0.002747,
     "shares_type": "股权激励限售股份",
     "in_watch": false
@@ -8737,9 +9368,9 @@
     "code": "002824",
     "name": "和胜股份",
     "free_date": "2026-12-07",
-    "shares_wan": 36.588,
-    "market_cap_wan": 578.82,
-    "ratio": 0.001618,
+    "shares_wan": 35.1192,
+    "market_cap_wan": 542.59,
+    "ratio": 0.001553,
     "shares_type": "股权激励限售股份",
     "in_watch": false
    },
@@ -8748,8 +9379,18 @@
     "name": "万通液压",
     "free_date": "2026-12-07",
     "shares_wan": 7.5,
-    "market_cap_wan": 161.7,
+    "market_cap_wan": 156.97,
     "ratio": 0.00115,
+    "shares_type": "股权激励限售股份",
+    "in_watch": false
+   },
+   {
+    "code": "603900",
+    "name": "莱绅通灵",
+    "free_date": "2026-12-07",
+    "shares_wan": 18.0,
+    "market_cap_wan": 86.94,
+    "ratio": 0.000525,
     "shares_type": "股权激励限售股份",
     "in_watch": false
    },
@@ -8758,7 +9399,7 @@
     "name": "中远通",
     "free_date": "2026-12-08",
     "shares_wan": 21052.6316,
-    "market_cap_wan": 288000.0,
+    "market_cap_wan": 295789.47,
     "ratio": 3.0,
     "shares_type": "首发原股东限售股份",
     "in_watch": false
@@ -8768,19 +9409,9 @@
     "name": "双元科技",
     "free_date": "2026-12-08",
     "shares_wan": 4999.2533,
-    "market_cap_wan": 274958.93,
+    "market_cap_wan": 287157.11,
     "ratio": 1.407464,
     "shares_type": "追加承诺限售股份上市流通",
-    "in_watch": false
-   },
-   {
-    "code": "300404",
-    "name": "博济医药",
-    "free_date": "2026-12-08",
-    "shares_wan": 1175.9601,
-    "market_cap_wan": 11759.6,
-    "ratio": 0.041187,
-    "shares_type": "定向增发机构配售股份",
     "in_watch": false
    },
    {
@@ -8794,11 +9425,21 @@
     "in_watch": false
    },
    {
+    "code": "002575",
+    "name": "群兴玩具",
+    "free_date": "2026-12-08",
+    "shares_wan": 719.7,
+    "market_cap_wan": 3008.35,
+    "ratio": 0.012317,
+    "shares_type": "股权激励限售股份",
+    "in_watch": false
+   },
+   {
     "code": "000670",
     "name": "盈方微",
     "free_date": "2026-12-08",
     "shares_wan": 982.4,
-    "market_cap_wan": 5894.4,
+    "market_cap_wan": 6179.3,
     "ratio": 0.011837,
     "shares_type": "股权激励限售股份",
     "in_watch": false
@@ -8808,18 +9449,38 @@
     "name": "利通电子",
     "free_date": "2026-12-08",
     "shares_wan": 16.8,
-    "market_cap_wan": 1047.48,
-    "ratio": 0.000466,
+    "market_cap_wan": 1095.36,
+    "ratio": 0.000464,
     "shares_type": "股权激励限售股份",
+    "in_watch": false
+   },
+   {
+    "code": "300404",
+    "name": "博济医药",
+    "free_date": "2026-12-08",
+    "shares_wan": 0.0,
+    "market_cap_wan": 0.0,
+    "ratio": 0.0,
+    "shares_type": "定向增发机构配售股份",
+    "in_watch": false
+   },
+   {
+    "code": "301353",
+    "name": "普莱得",
+    "free_date": "2026-12-09",
+    "shares_wan": 5637.3647,
+    "market_cap_wan": 88675.75,
+    "ratio": 1.380798,
+    "shares_type": "追加承诺限售股份上市流通",
     "in_watch": false
    },
    {
     "code": "301383",
     "name": "天键股份",
     "free_date": "2026-12-09",
-    "shares_wan": 7383.6,
-    "market_cap_wan": 163989.76,
-    "ratio": 1.045625,
+    "shares_wan": 4333.98,
+    "market_cap_wan": 93787.33,
+    "ratio": 0.613755,
     "shares_type": "首发原股东限售股份,追加承诺限售股份上市流通",
     "in_watch": false
    },
@@ -8828,9 +9489,19 @@
     "name": "高特电子",
     "free_date": "2026-12-09",
     "shares_wan": 530.003,
-    "market_cap_wan": 9174.35,
+    "market_cap_wan": 9222.05,
     "ratio": 0.064723,
     "shares_type": "首发机构配售股份",
+    "in_watch": false
+   },
+   {
+    "code": "920178",
+    "name": "锐翔智能",
+    "free_date": "2026-12-09",
+    "shares_wan": 50.0,
+    "market_cap_wan": 3294.5,
+    "ratio": 0.025967,
+    "shares_type": "公开发行战略配售股份",
     "in_watch": false
    },
    {
@@ -8838,8 +9509,18 @@
     "name": "凯龙股份",
     "free_date": "2026-12-09",
     "shares_wan": 289.969,
-    "market_cap_wan": 1931.19,
+    "market_cap_wan": 2000.79,
     "ratio": 0.006287,
+    "shares_type": "股权激励限售股份",
+    "in_watch": false
+   },
+   {
+    "code": "600186",
+    "name": "莲花控股",
+    "free_date": "2026-12-09",
+    "shares_wan": 214.035,
+    "market_cap_wan": 2187.44,
+    "ratio": 0.001196,
     "shares_type": "股权激励限售股份",
     "in_watch": false
    },
@@ -8848,7 +9529,7 @@
     "name": "百奥赛图",
     "free_date": "2026-12-10",
     "shares_wan": 20236.8462,
-    "market_cap_wan": 1355666.33,
+    "market_cap_wan": 1295158.16,
     "ratio": 5.241688,
     "shares_type": "首发原股东限售股份,首发战略配售股份",
     "in_watch": false
@@ -8858,7 +9539,7 @@
     "name": "正邦科技",
     "free_date": "2026-12-10",
     "shares_wan": 140000.0,
-    "market_cap_wan": 410200.0,
+    "market_cap_wan": 407400.0,
     "ratio": 0.179762,
     "shares_type": "其他类型",
     "in_watch": false
@@ -8868,7 +9549,7 @@
     "name": "电投产融",
     "free_date": "2026-12-10",
     "shares_wan": 94339.6226,
-    "market_cap_wan": 485849.06,
+    "market_cap_wan": 484905.66,
     "ratio": 0.175241,
     "shares_type": "定向增发机构配售股份",
     "in_watch": false
@@ -8878,7 +9559,7 @@
     "name": "冀衡医药",
     "free_date": "2026-12-10",
     "shares_wan": 4000.0,
-    "market_cap_wan": 12520.0,
+    "market_cap_wan": 12600.0,
     "ratio": 0.076347,
     "shares_type": "其他类型",
     "in_watch": false
@@ -8888,7 +9569,7 @@
     "name": "兴通股份",
     "free_date": "2026-12-10",
     "shares_wan": 350.8403,
-    "market_cap_wan": 4652.14,
+    "market_cap_wan": 4620.57,
     "ratio": 0.010913,
     "shares_type": "定向增发机构配售股份",
     "in_watch": false
@@ -8898,7 +9579,7 @@
     "name": "龙旗科技",
     "free_date": "2026-12-10",
     "shares_wan": 28.5,
-    "market_cap_wan": 963.3,
+    "market_cap_wan": 905.73,
     "ratio": 0.001066,
     "shares_type": "股权激励限售股份",
     "in_watch": false
@@ -8908,9 +9589,19 @@
     "name": "祥生医疗",
     "free_date": "2026-12-10",
     "shares_wan": 7.5,
-    "market_cap_wan": 171.38,
+    "market_cap_wan": 171.45,
     "ratio": 0.00067,
     "shares_type": "股权激励限售股份",
+    "in_watch": false
+   },
+   {
+    "code": "920225",
+    "name": "利通科技",
+    "free_date": "2026-12-10",
+    "shares_wan": 3.51,
+    "market_cap_wan": 39.87,
+    "ratio": 0.000424,
+    "shares_type": "公开发行原股东限售股份",
     "in_watch": false
    },
    {
@@ -8918,7 +9609,7 @@
     "name": "依米康",
     "free_date": "2026-12-11",
     "shares_wan": 1793.7706,
-    "market_cap_wan": 18852.53,
+    "market_cap_wan": 19085.72,
     "ratio": 0.047948,
     "shares_type": "定向增发机构配售股份",
     "in_watch": false
@@ -8928,7 +9619,7 @@
     "name": "金戈新材",
     "free_date": "2026-12-11",
     "shares_wan": 118.1345,
-    "market_cap_wan": 3219.17,
+    "market_cap_wan": 2858.85,
     "ratio": 0.031069,
     "shares_type": "公开发行战略配售股份",
     "in_watch": false
@@ -8938,19 +9629,391 @@
     "name": "魅视科技",
     "free_date": "2026-12-11",
     "shares_wan": 171.605,
-    "market_cap_wan": 4852.99,
+    "market_cap_wan": 4803.22,
     "ratio": 0.023268,
     "shares_type": "股权激励限售股份",
     "in_watch": false
+   },
+   {
+    "code": "301459",
+    "name": "丰茂股份",
+    "free_date": "2026-12-14",
+    "shares_wan": 7800.0,
+    "market_cap_wan": 240708.0,
+    "ratio": 2.988621,
+    "shares_type": "首发原股东限售股份",
+    "in_watch": false
+   },
+   {
+    "code": "301287",
+    "name": "康力源",
+    "free_date": "2026-12-14",
+    "shares_wan": 4903.64,
+    "market_cap_wan": 160447.1,
+    "ratio": 2.879185,
+    "shares_type": "追加承诺限售股份上市流通",
+    "in_watch": false
+   },
+   {
+    "code": "001239",
+    "name": "永达股份",
+    "free_date": "2026-12-14",
+    "shares_wan": 12600.0,
+    "market_cap_wan": 139986.0,
+    "ratio": 1.105263,
+    "shares_type": "首发原股东限售股份",
+    "in_watch": false
+   },
+   {
+    "code": "600165",
+    "name": "宁科生物",
+    "free_date": "2026-12-14",
+    "shares_wan": 52582.7272,
+    "market_cap_wan": 144076.67,
+    "ratio": 0.717448,
+    "shares_type": "其他类型",
+    "in_watch": false
+   },
+   {
+    "code": "301355",
+    "name": "南王科技",
+    "free_date": "2026-12-14",
+    "shares_wan": 5336.25,
+    "market_cap_wan": 48132.97,
+    "ratio": 0.376554,
+    "shares_type": "追加承诺限售股份上市流通",
+    "in_watch": false
+   },
+   {
+    "code": "002458",
+    "name": "益生股份",
+    "free_date": "2026-12-14",
+    "shares_wan": 5607.0449,
+    "market_cap_wan": 36838.28,
+    "ratio": 0.058021,
+    "shares_type": "定向增发机构配售股份",
+    "in_watch": false
+   },
+   {
+    "code": "603382",
+    "name": "海阳科技",
+    "free_date": "2026-12-14",
+    "shares_wan": 453.129,
+    "market_cap_wan": 6506.93,
+    "ratio": 0.039237,
+    "shares_type": "首发战略配售股份",
+    "in_watch": false
+   },
+   {
+    "code": "688605",
+    "name": "先锋精科",
+    "free_date": "2026-12-14",
+    "shares_wan": 252.975,
+    "market_cap_wan": 16653.34,
+    "ratio": 0.023348,
+    "shares_type": "首发战略配售股份",
+    "in_watch": false
+   },
+   {
+    "code": "688629",
+    "name": "华丰科技",
+    "free_date": "2026-12-14",
+    "shares_wan": 726.2135,
+    "market_cap_wan": 106898.63,
+    "ratio": 0.015753,
+    "shares_type": "定向增发机构配售股份",
+    "in_watch": false
+   },
+   {
+    "code": "603778",
+    "name": "国晟科技",
+    "free_date": "2026-12-14",
+    "shares_wan": 413.5493,
+    "market_cap_wan": 2109.1,
+    "ratio": 0.006433,
+    "shares_type": "股权激励限售股份",
+    "in_watch": false
+   },
+   {
+    "code": "603307",
+    "name": "扬州金泉",
+    "free_date": "2026-12-14",
+    "shares_wan": 38.1495,
+    "market_cap_wan": 771.76,
+    "ratio": 0.003927,
+    "shares_type": "股权激励限售股份",
+    "in_watch": false
+   },
+   {
+    "code": "301232",
+    "name": "飞沃科技",
+    "free_date": "2026-12-15",
+    "shares_wan": 4269.3114,
+    "market_cap_wan": 215856.38,
+    "ratio": 0.680744,
+    "shares_type": "首发原股东限售股份,追加承诺限售股份上市流通",
+    "in_watch": false
+   },
+   {
+    "code": "603991",
+    "name": "领先股份",
+    "free_date": "2026-12-15",
+    "shares_wan": 4612.0325,
+    "market_cap_wan": 522543.28,
+    "ratio": 0.515101,
+    "shares_type": "定向增发机构配售股份",
+    "in_watch": false
+   },
+   {
+    "code": "600345",
+    "name": "长江通信",
+    "free_date": "2026-12-15",
+    "shares_wan": 6654.7289,
+    "market_cap_wan": 237440.73,
+    "ratio": 0.314556,
+    "shares_type": "定向增发机构配售股份",
+    "in_watch": false
+   },
+   {
+    "code": "301488",
+    "name": "豪恩汽电",
+    "free_date": "2026-12-15",
+    "shares_wan": 941.2698,
+    "market_cap_wan": 86879.2,
+    "ratio": 0.224943,
+    "shares_type": "定向增发机构配售股份",
+    "in_watch": false
+   },
+   {
+    "code": "300995",
+    "name": "奇德新材",
+    "free_date": "2026-12-15",
+    "shares_wan": 796.4089,
+    "market_cap_wan": 15593.69,
+    "ratio": 0.130681,
+    "shares_type": "定向增发机构配售股份",
+    "in_watch": false
+   },
+   {
+    "code": "300446",
+    "name": "航天智造",
+    "free_date": "2026-12-15",
+    "shares_wan": 854.7008,
+    "market_cap_wan": 9153.85,
+    "ratio": 0.01022,
+    "shares_type": "定向增发机构配售股份",
+    "in_watch": false
+   },
+   {
+    "code": "000810",
+    "name": "创维数字",
+    "free_date": "2026-12-15",
+    "shares_wan": 258.0,
+    "market_cap_wan": 2425.2,
+    "ratio": 0.002307,
+    "shares_type": "股权激励限售股份",
+    "in_watch": false
+   },
+   {
+    "code": "600406",
+    "name": "国电南瑞",
+    "free_date": "2026-12-15",
+    "shares_wan": 18.0,
+    "market_cap_wan": 443.16,
+    "ratio": 2.2e-05,
+    "shares_type": "股权激励限售股份",
+    "in_watch": false
+   },
+   {
+    "code": "688790",
+    "name": "昂瑞微",
+    "free_date": "2026-12-16",
+    "shares_wan": 5302.9594,
+    "market_cap_wan": 349995.32,
+    "ratio": 2.663955,
+    "shares_type": "首发原股东限售股份,首发战略配售股份",
+    "in_watch": false
+   },
+   {
+    "code": "301225",
+    "name": "恒勃股份",
+    "free_date": "2026-12-16",
+    "shares_wan": 9969.4,
+    "market_cap_wan": 665955.92,
+    "ratio": 2.27705,
+    "shares_type": "首发原股东限售股份,追加承诺限售股份上市流通",
+    "in_watch": false
+   },
+   {
+    "code": "002281",
+    "name": "光迅科技",
+    "free_date": "2026-12-16",
+    "shares_wan": 1295.1358,
+    "market_cap_wan": 145055.21,
+    "ratio": 0.016477,
+    "shares_type": "定向增发机构配售股份",
+    "in_watch": false
+   },
+   {
+    "code": "001255",
+    "name": "博菲电气",
+    "free_date": "2026-12-16",
+    "shares_wan": 33.6,
+    "market_cap_wan": 857.14,
+    "ratio": 0.004352,
+    "shares_type": "股权激励限售股份",
+    "in_watch": true
+   },
+   {
+    "code": "920309",
+    "name": "菊乐股份",
+    "free_date": "2026-12-17",
+    "shares_wan": 2293.2621,
+    "market_cap_wan": 77970.91,
+    "ratio": 2.294621,
+    "shares_type": "公开发行原股东限售股份",
+    "in_watch": false
+   },
+   {
+    "code": "601328",
+    "name": "交通银行",
+    "free_date": "2026-12-17",
+    "shares_wan": 1317842.4446,
+    "market_cap_wan": 11807868.3,
+    "ratio": 0.505454,
+    "shares_type": "其他类型",
+    "in_watch": false
+   },
+   {
+    "code": "688802",
+    "name": "沐曦股份",
+    "free_date": "2026-12-17",
+    "shares_wan": 1091.9241,
+    "market_cap_wan": 432401.94,
+    "ratio": 0.336033,
+    "shares_type": "首发原股东限售股份,首发战略配售股份",
+    "in_watch": false
+   },
+   {
+    "code": "000599",
+    "name": "青岛双星",
+    "free_date": "2026-12-17",
+    "shares_wan": 16304.3477,
+    "market_cap_wan": 55597.83,
+    "ratio": 0.199627,
+    "shares_type": "定向增发机构配售股份",
+    "in_watch": false
+   },
+   {
+    "code": "600889",
+    "name": "*ST京化",
+    "free_date": "2026-12-17",
+    "shares_wan": 2207.7921,
+    "market_cap_wan": 24396.1,
+    "ratio": 0.060265,
+    "shares_type": "定向增发机构配售股份",
+    "in_watch": false
+   },
+   {
+    "code": "301109",
+    "name": "军信股份",
+    "free_date": "2026-12-17",
+    "shares_wan": 1641.9677,
+    "market_cap_wan": 24760.87,
+    "ratio": 0.026301,
+    "shares_type": "定向增发机构配售股份",
+    "in_watch": false
+   },
+   {
+    "code": "002200",
+    "name": "交投生态",
+    "free_date": "2026-12-18",
+    "shares_wan": 3150.0,
+    "market_cap_wan": 16096.5,
+    "ratio": 0.160939,
+    "shares_type": "其他类型",
+    "in_watch": false
+   },
+   {
+    "code": "001325",
+    "name": "元创股份",
+    "free_date": "2026-12-18",
+    "shares_wan": 280.0,
+    "market_cap_wan": 9416.4,
+    "ratio": 0.142857,
+    "shares_type": "首发原股东限售股份",
+    "in_watch": false
+   },
+   {
+    "code": "002011",
+    "name": "盾安环境",
+    "free_date": "2026-12-18",
+    "shares_wan": 403.0,
+    "market_cap_wan": 5045.56,
+    "ratio": 0.003796,
+    "shares_type": "股权激励限售股份",
+    "in_watch": false
+   },
+   {
+    "code": "603321",
+    "name": "梅轮电梯",
+    "free_date": "2026-12-18",
+    "shares_wan": 112.125,
+    "market_cap_wan": 613.32,
+    "ratio": 0.003254,
+    "shares_type": "股权激励限售股份",
+    "in_watch": false
+   },
+   {
+    "code": "688012",
+    "name": "中微公司",
+    "free_date": "2026-12-18",
+    "shares_wan": 51.5643,
+    "market_cap_wan": 14489.57,
+    "ratio": 0.000547,
+    "shares_type": "定向增发机构配售股份",
+    "in_watch": false
    }
   ],
-  "unlock_watch": [],
+  "unlock_watch": [
+   {
+    "code": "001255",
+    "name": "博菲电气",
+    "free_date": "2026-12-16",
+    "shares_wan": 33.6,
+    "market_cap_wan": 857.14,
+    "ratio": 0.004352,
+    "shares_type": "股权激励限售股份",
+    "in_watch": true
+   }
+  ],
   "calendar": [
    {
     "date": "2026-12-04",
     "kind": "unlock",
-    "title": "力生制药 解禁 13.53 万股（占股本 0.05%）",
+    "title": "炼石航空 解禁 10,000.00 万股（占股本 10.93%）",
+    "detail": "其他类型；不在关注池",
+    "importance": "high"
+   },
+   {
+    "date": "2026-12-04",
+    "kind": "unlock",
+    "title": "钱江摩托 解禁 276.05 万股（占股本 0.53%）",
     "detail": "股权激励限售股份；不在关注池",
+    "importance": "mid"
+   },
+   {
+    "date": "2026-12-04",
+    "kind": "unlock",
+    "title": "广脉科技 解禁 14.38 万股（占股本 0.22%）",
+    "detail": "股权激励限售股份；不在关注池",
+    "importance": "mid"
+   },
+   {
+    "date": "2026-12-04",
+    "kind": "unlock",
+    "title": "*ST美丽 解禁 188.72 万股（占股本 0.20%）",
+    "detail": "定向增发机构配售股份；不在关注池",
     "importance": "mid"
    },
    {
@@ -8977,6 +10040,13 @@
    {
     "date": "2026-12-07",
     "kind": "unlock",
+    "title": "精创电气 解禁 1,036.61 万股（占股本 65.87%）",
+    "detail": "公开发行原股东限售股份,公开发行战略配售股份；不在关注池",
+    "importance": "high"
+   },
+   {
+    "date": "2026-12-07",
+    "kind": "unlock",
     "title": "艾森股份 解禁 4,444.86 万股（占股本 56.85%）",
     "detail": "首发原股东限售股份；不在关注池",
     "importance": "high"
@@ -8984,7 +10054,7 @@
    {
     "date": "2026-12-07",
     "kind": "unlock",
-    "title": "新莱福 解禁 3,695.62 万股（占股本 53.90%）",
+    "title": "新莱福 解禁 3,791.57 万股（占股本 55.43%）",
     "detail": "追加承诺限售股份上市流通；不在关注池",
     "importance": "high"
    },
@@ -8998,9 +10068,9 @@
    {
     "date": "2026-12-07",
     "kind": "unlock",
-    "title": "华康股份 解禁 319.80 万股（占股本 1.07%）",
+    "title": "华康股份 解禁 297.96 万股（占股本 0.99%）",
     "detail": "股权激励限售股份；不在关注池",
-    "importance": "high"
+    "importance": "mid"
    },
    {
     "date": "2026-12-07",
@@ -9026,7 +10096,7 @@
    {
     "date": "2026-12-07",
     "kind": "unlock",
-    "title": "和胜股份 解禁 36.59 万股（占股本 0.16%）",
+    "title": "和胜股份 解禁 35.12 万股（占股本 0.16%）",
     "detail": "股权激励限售股份；不在关注池",
     "importance": "mid"
    },
@@ -9034,6 +10104,13 @@
     "date": "2026-12-07",
     "kind": "unlock",
     "title": "万通液压 解禁 7.50 万股（占股本 0.11%）",
+    "detail": "股权激励限售股份；不在关注池",
+    "importance": "mid"
+   },
+   {
+    "date": "2026-12-07",
+    "kind": "unlock",
+    "title": "莱绅通灵 解禁 18.00 万股（占股本 0.05%）",
     "detail": "股权激励限售股份；不在关注池",
     "importance": "mid"
    },
@@ -9054,14 +10131,14 @@
    {
     "date": "2026-12-08",
     "kind": "unlock",
-    "title": "博济医药 解禁 1,175.96 万股（占股本 4.12%）",
-    "detail": "定向增发机构配售股份；不在关注池",
+    "title": "蓝丰生化 解禁 1,001.50 万股（占股本 3.40%）",
+    "detail": "股权激励限售股份；不在关注池",
     "importance": "high"
    },
    {
     "date": "2026-12-08",
     "kind": "unlock",
-    "title": "蓝丰生化 解禁 1,001.50 万股（占股本 3.40%）",
+    "title": "群兴玩具 解禁 719.70 万股（占股本 1.23%）",
     "detail": "股权激励限售股份；不在关注池",
     "importance": "high"
    },
@@ -9080,9 +10157,23 @@
     "importance": "mid"
    },
    {
+    "date": "2026-12-08",
+    "kind": "unlock",
+    "title": "博济医药 解禁 0.00 万股（占股本 0.00%）",
+    "detail": "定向增发机构配售股份；不在关注池",
+    "importance": "mid"
+   },
+   {
     "date": "2026-12-09",
     "kind": "unlock",
-    "title": "天键股份 解禁 7,383.60 万股（占股本 104.56%）",
+    "title": "普莱得 解禁 5,637.36 万股（占股本 138.08%）",
+    "detail": "追加承诺限售股份上市流通；不在关注池",
+    "importance": "high"
+   },
+   {
+    "date": "2026-12-09",
+    "kind": "unlock",
+    "title": "天键股份 解禁 4,333.98 万股（占股本 61.38%）",
     "detail": "首发原股东限售股份,追加承诺限售股份上市流通；不在关注池",
     "importance": "high"
    },
@@ -9096,7 +10187,21 @@
    {
     "date": "2026-12-09",
     "kind": "unlock",
+    "title": "锐翔智能 解禁 50.00 万股（占股本 2.60%）",
+    "detail": "公开发行战略配售股份；不在关注池",
+    "importance": "high"
+   },
+   {
+    "date": "2026-12-09",
+    "kind": "unlock",
     "title": "凯龙股份 解禁 289.97 万股（占股本 0.63%）",
+    "detail": "股权激励限售股份；不在关注池",
+    "importance": "mid"
+   },
+   {
+    "date": "2026-12-09",
+    "kind": "unlock",
+    "title": "莲花控股 解禁 214.03 万股（占股本 0.12%）",
     "detail": "股权激励限售股份；不在关注池",
     "importance": "mid"
    },
@@ -9150,6 +10255,13 @@
     "importance": "mid"
    },
    {
+    "date": "2026-12-10",
+    "kind": "unlock",
+    "title": "利通科技 解禁 3.51 万股（占股本 0.04%）",
+    "detail": "公开发行原股东限售股份；不在关注池",
+    "importance": "mid"
+   },
+   {
     "date": "2026-12-11",
     "kind": "unlock",
     "title": "依米康 解禁 1,793.77 万股（占股本 4.79%）",
@@ -9169,12 +10281,250 @@
     "title": "魅视科技 解禁 171.60 万股（占股本 2.33%）",
     "detail": "股权激励限售股份；不在关注池",
     "importance": "high"
+   },
+   {
+    "date": "2026-12-14",
+    "kind": "unlock",
+    "title": "丰茂股份 解禁 7,800.00 万股（占股本 298.86%）",
+    "detail": "首发原股东限售股份；不在关注池",
+    "importance": "high"
+   },
+   {
+    "date": "2026-12-14",
+    "kind": "unlock",
+    "title": "康力源 解禁 4,903.64 万股（占股本 287.92%）",
+    "detail": "追加承诺限售股份上市流通；不在关注池",
+    "importance": "high"
+   },
+   {
+    "date": "2026-12-14",
+    "kind": "unlock",
+    "title": "永达股份 解禁 12,600.00 万股（占股本 110.53%）",
+    "detail": "首发原股东限售股份；不在关注池",
+    "importance": "high"
+   },
+   {
+    "date": "2026-12-14",
+    "kind": "unlock",
+    "title": "宁科生物 解禁 52,582.73 万股（占股本 71.74%）",
+    "detail": "其他类型；不在关注池",
+    "importance": "high"
+   },
+   {
+    "date": "2026-12-14",
+    "kind": "unlock",
+    "title": "南王科技 解禁 5,336.25 万股（占股本 37.66%）",
+    "detail": "追加承诺限售股份上市流通；不在关注池",
+    "importance": "high"
+   },
+   {
+    "date": "2026-12-14",
+    "kind": "unlock",
+    "title": "益生股份 解禁 5,607.04 万股（占股本 5.80%）",
+    "detail": "定向增发机构配售股份；不在关注池",
+    "importance": "high"
+   },
+   {
+    "date": "2026-12-14",
+    "kind": "unlock",
+    "title": "海阳科技 解禁 453.13 万股（占股本 3.92%）",
+    "detail": "首发战略配售股份；不在关注池",
+    "importance": "high"
+   },
+   {
+    "date": "2026-12-14",
+    "kind": "unlock",
+    "title": "先锋精科 解禁 252.97 万股（占股本 2.33%）",
+    "detail": "首发战略配售股份；不在关注池",
+    "importance": "high"
+   },
+   {
+    "date": "2026-12-14",
+    "kind": "unlock",
+    "title": "华丰科技 解禁 726.21 万股（占股本 1.58%）",
+    "detail": "定向增发机构配售股份；不在关注池",
+    "importance": "high"
+   },
+   {
+    "date": "2026-12-14",
+    "kind": "unlock",
+    "title": "国晟科技 解禁 413.55 万股（占股本 0.64%）",
+    "detail": "股权激励限售股份；不在关注池",
+    "importance": "mid"
+   },
+   {
+    "date": "2026-12-14",
+    "kind": "unlock",
+    "title": "扬州金泉 解禁 38.15 万股（占股本 0.39%）",
+    "detail": "股权激励限售股份；不在关注池",
+    "importance": "mid"
+   },
+   {
+    "date": "2026-12-15",
+    "kind": "unlock",
+    "title": "飞沃科技 解禁 4,269.31 万股（占股本 68.07%）",
+    "detail": "首发原股东限售股份,追加承诺限售股份上市流通；不在关注池",
+    "importance": "high"
+   },
+   {
+    "date": "2026-12-15",
+    "kind": "unlock",
+    "title": "领先股份 解禁 4,612.03 万股（占股本 51.51%）",
+    "detail": "定向增发机构配售股份；不在关注池",
+    "importance": "high"
+   },
+   {
+    "date": "2026-12-15",
+    "kind": "unlock",
+    "title": "长江通信 解禁 6,654.73 万股（占股本 31.46%）",
+    "detail": "定向增发机构配售股份；不在关注池",
+    "importance": "high"
+   },
+   {
+    "date": "2026-12-15",
+    "kind": "unlock",
+    "title": "豪恩汽电 解禁 941.27 万股（占股本 22.49%）",
+    "detail": "定向增发机构配售股份；不在关注池",
+    "importance": "high"
+   },
+   {
+    "date": "2026-12-15",
+    "kind": "unlock",
+    "title": "奇德新材 解禁 796.41 万股（占股本 13.07%）",
+    "detail": "定向增发机构配售股份；不在关注池",
+    "importance": "high"
+   },
+   {
+    "date": "2026-12-15",
+    "kind": "unlock",
+    "title": "航天智造 解禁 854.70 万股（占股本 1.02%）",
+    "detail": "定向增发机构配售股份；不在关注池",
+    "importance": "high"
+   },
+   {
+    "date": "2026-12-15",
+    "kind": "unlock",
+    "title": "创维数字 解禁 258.00 万股（占股本 0.23%）",
+    "detail": "股权激励限售股份；不在关注池",
+    "importance": "mid"
+   },
+   {
+    "date": "2026-12-15",
+    "kind": "unlock",
+    "title": "国电南瑞 解禁 18.00 万股（占股本 0.00%）",
+    "detail": "股权激励限售股份；不在关注池",
+    "importance": "mid"
+   },
+   {
+    "date": "2026-12-16",
+    "kind": "unlock",
+    "title": "昂瑞微 解禁 5,302.96 万股（占股本 266.40%）",
+    "detail": "首发原股东限售股份,首发战略配售股份；不在关注池",
+    "importance": "high"
+   },
+   {
+    "date": "2026-12-16",
+    "kind": "unlock",
+    "title": "恒勃股份 解禁 9,969.40 万股（占股本 227.71%）",
+    "detail": "首发原股东限售股份,追加承诺限售股份上市流通；不在关注池",
+    "importance": "high"
+   },
+   {
+    "date": "2026-12-16",
+    "kind": "unlock",
+    "title": "光迅科技 解禁 1,295.14 万股（占股本 1.65%）",
+    "detail": "定向增发机构配售股份；不在关注池",
+    "importance": "high"
+   },
+   {
+    "date": "2026-12-16",
+    "kind": "unlock",
+    "title": "博菲电气 解禁 33.60 万股（占股本 0.44%）",
+    "detail": "股权激励限售股份；在关注池内",
+    "importance": "high"
+   },
+   {
+    "date": "2026-12-17",
+    "kind": "unlock",
+    "title": "菊乐股份 解禁 2,293.26 万股（占股本 229.46%）",
+    "detail": "公开发行原股东限售股份；不在关注池",
+    "importance": "high"
+   },
+   {
+    "date": "2026-12-17",
+    "kind": "unlock",
+    "title": "交通银行 解禁 1,317,842.44 万股（占股本 50.55%）",
+    "detail": "其他类型；不在关注池",
+    "importance": "high"
+   },
+   {
+    "date": "2026-12-17",
+    "kind": "unlock",
+    "title": "沐曦股份 解禁 1,091.92 万股（占股本 33.60%）",
+    "detail": "首发原股东限售股份,首发战略配售股份；不在关注池",
+    "importance": "high"
+   },
+   {
+    "date": "2026-12-17",
+    "kind": "unlock",
+    "title": "青岛双星 解禁 16,304.35 万股（占股本 19.96%）",
+    "detail": "定向增发机构配售股份；不在关注池",
+    "importance": "high"
+   },
+   {
+    "date": "2026-12-17",
+    "kind": "unlock",
+    "title": "*ST京化 解禁 2,207.79 万股（占股本 6.03%）",
+    "detail": "定向增发机构配售股份；不在关注池",
+    "importance": "high"
+   },
+   {
+    "date": "2026-12-17",
+    "kind": "unlock",
+    "title": "军信股份 解禁 1,641.97 万股（占股本 2.63%）",
+    "detail": "定向增发机构配售股份；不在关注池",
+    "importance": "high"
+   },
+   {
+    "date": "2026-12-18",
+    "kind": "unlock",
+    "title": "交投生态 解禁 3,150.00 万股（占股本 16.09%）",
+    "detail": "其他类型；不在关注池",
+    "importance": "high"
+   },
+   {
+    "date": "2026-12-18",
+    "kind": "unlock",
+    "title": "元创股份 解禁 280.00 万股（占股本 14.29%）",
+    "detail": "首发原股东限售股份；不在关注池",
+    "importance": "high"
+   },
+   {
+    "date": "2026-12-18",
+    "kind": "unlock",
+    "title": "盾安环境 解禁 403.00 万股（占股本 0.38%）",
+    "detail": "股权激励限售股份；不在关注池",
+    "importance": "mid"
+   },
+   {
+    "date": "2026-12-18",
+    "kind": "unlock",
+    "title": "梅轮电梯 解禁 112.12 万股（占股本 0.33%）",
+    "detail": "股权激励限售股份；不在关注池",
+    "importance": "mid"
+   },
+   {
+    "date": "2026-12-18",
+    "kind": "unlock",
+    "title": "中微公司 解禁 51.56 万股（占股本 0.05%）",
+    "detail": "定向增发机构配售股份；不在关注池",
+    "importance": "mid"
    }
   ]
  },
  "lhb": {
   "date": "2026-12-04",
-  "generated_at": "2026-12-05T20:52:19",
+  "generated_at": "2026-12-05T20:57:41",
   "summary": {
    "count": 76,
    "net_buy_total": 1779650357.43,
@@ -13138,7 +14488,7 @@
   ]
  },
  "lhb_stats": {
-  "generated_at": "2026-12-05T20:53:11",
+  "generated_at": "2026-12-05T20:58:03",
   "window_days": 60,
   "date_range": [
    "2026-09-04",
@@ -14540,10 +15890,40 @@
   {
    "date": "2026-12-04",
    "kind": "unlock",
-   "code": "002393",
-   "name": "力生制药",
-   "title": "力生制药 解禁 14 万股（占股本 0.05%）",
+   "code": "000697",
+   "name": "炼石航空",
+   "title": "炼石航空 解禁 10000 万股（占股本 10.93%）",
+   "detail": "其他类型",
+   "importance": "high",
+   "past": false
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "unlock",
+   "code": "000913",
+   "name": "钱江摩托",
+   "title": "钱江摩托 解禁 276 万股（占股本 0.53%）",
    "detail": "股权激励限售股份",
+   "importance": "mid",
+   "past": false
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "unlock",
+   "code": "920924",
+   "name": "广脉科技",
+   "title": "广脉科技 解禁 14 万股（占股本 0.22%）",
+   "detail": "股权激励限售股份",
+   "importance": "mid",
+   "past": false
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "unlock",
+   "code": "000010",
+   "name": "*ST美丽",
+   "title": "*ST美丽 解禁 189 万股（占股本 0.20%）",
+   "detail": "定向增发机构配售股份",
    "importance": "mid",
    "past": false
   },
@@ -14582,7 +15962,7 @@
    "kind": "unlock",
    "code": "301323",
    "name": "新莱福",
-   "title": "新莱福 解禁 3696 万股（占股本 53.90%）",
+   "title": "新莱福 解禁 3792 万股（占股本 55.43%）",
    "detail": "追加承诺限售股份上市流通",
    "importance": "high",
    "past": false
@@ -14600,6 +15980,16 @@
   {
    "date": "2026-12-07",
    "kind": "unlock",
+   "code": "920035",
+   "name": "精创电气",
+   "title": "精创电气 解禁 1037 万股（占股本 65.87%）",
+   "detail": "公开发行原股东限售股份,公开发行战略配售股份",
+   "importance": "high",
+   "past": false
+  },
+  {
+   "date": "2026-12-07",
+   "kind": "unlock",
    "code": "688708",
    "name": "佳驰科技",
    "title": "佳驰科技 解禁 160 万股（占股本 1.12%）",
@@ -14610,19 +16000,19 @@
   {
    "date": "2026-12-07",
    "kind": "unlock",
-   "code": "605077",
-   "name": "华康股份",
-   "title": "华康股份 解禁 320 万股（占股本 1.07%）",
+   "code": "603889",
+   "name": "新澳股份",
+   "title": "新澳股份 解禁 730 万股（占股本 0.78%）",
    "detail": "股权激励限售股份",
-   "importance": "high",
+   "importance": "mid",
    "past": false
   },
   {
    "date": "2026-12-07",
    "kind": "unlock",
-   "code": "603889",
-   "name": "新澳股份",
-   "title": "新澳股份 解禁 730 万股（占股本 0.78%）",
+   "code": "605077",
+   "name": "华康股份",
+   "title": "华康股份 解禁 298 万股（占股本 0.99%）",
    "detail": "股权激励限售股份",
    "importance": "mid",
    "past": false
@@ -14642,7 +16032,7 @@
    "kind": "unlock",
    "code": "002824",
    "name": "和胜股份",
-   "title": "和胜股份 解禁 37 万股（占股本 0.16%）",
+   "title": "和胜股份 解禁 35 万股（占股本 0.16%）",
    "detail": "股权激励限售股份",
    "importance": "mid",
    "past": false
@@ -14663,6 +16053,16 @@
    "code": "920839",
    "name": "万通液压",
    "title": "万通液压 解禁 8 万股（占股本 0.12%）",
+   "detail": "股权激励限售股份",
+   "importance": "mid",
+   "past": false
+  },
+  {
+   "date": "2026-12-07",
+   "kind": "unlock",
+   "code": "603900",
+   "name": "莱绅通灵",
+   "title": "莱绅通灵 解禁 18 万股（占股本 0.05%）",
    "detail": "股权激励限售股份",
    "importance": "mid",
    "past": false
@@ -14690,16 +16090,6 @@
   {
    "date": "2026-12-08",
    "kind": "unlock",
-   "code": "300404",
-   "name": "博济医药",
-   "title": "博济医药 解禁 1176 万股（占股本 4.12%）",
-   "detail": "定向增发机构配售股份",
-   "importance": "high",
-   "past": false
-  },
-  {
-   "date": "2026-12-08",
-   "kind": "unlock",
    "code": "000670",
    "name": "盈方微",
    "title": "盈方微 解禁 982 万股（占股本 1.18%）",
@@ -14720,6 +16110,16 @@
   {
    "date": "2026-12-08",
    "kind": "unlock",
+   "code": "002575",
+   "name": "群兴玩具",
+   "title": "群兴玩具 解禁 720 万股（占股本 1.23%）",
+   "detail": "股权激励限售股份",
+   "importance": "high",
+   "past": false
+  },
+  {
+   "date": "2026-12-08",
+   "kind": "unlock",
    "code": "603629",
    "name": "利通电子",
    "title": "利通电子 解禁 17 万股（占股本 0.05%）",
@@ -14728,12 +16128,32 @@
    "past": false
   },
   {
+   "date": "2026-12-08",
+   "kind": "unlock",
+   "code": "300404",
+   "name": "博济医药",
+   "title": "博济医药 解禁 0 万股（占股本 0.00%）",
+   "detail": "定向增发机构配售股份",
+   "importance": "mid",
+   "past": false
+  },
+  {
    "date": "2026-12-09",
    "kind": "unlock",
    "code": "301383",
    "name": "天键股份",
-   "title": "天键股份 解禁 7384 万股（占股本 104.56%）",
+   "title": "天键股份 解禁 4334 万股（占股本 61.38%）",
    "detail": "首发原股东限售股份,追加承诺限售股份上市流通",
+   "importance": "high",
+   "past": false
+  },
+  {
+   "date": "2026-12-09",
+   "kind": "unlock",
+   "code": "301353",
+   "name": "普莱得",
+   "title": "普莱得 解禁 5637 万股（占股本 138.08%）",
+   "detail": "追加承诺限售股份上市流通",
    "importance": "high",
    "past": false
   },
@@ -14745,6 +16165,26 @@
    "title": "高特电子 解禁 530 万股（占股本 6.47%）",
    "detail": "首发机构配售股份",
    "importance": "high",
+   "past": false
+  },
+  {
+   "date": "2026-12-09",
+   "kind": "unlock",
+   "code": "920178",
+   "name": "锐翔智能",
+   "title": "锐翔智能 解禁 50 万股（占股本 2.60%）",
+   "detail": "公开发行战略配售股份",
+   "importance": "high",
+   "past": false
+  },
+  {
+   "date": "2026-12-09",
+   "kind": "unlock",
+   "code": "600186",
+   "name": "莲花控股",
+   "title": "莲花控股 解禁 214 万股（占股本 0.12%）",
+   "detail": "股权激励限售股份",
+   "importance": "mid",
    "past": false
   },
   {
@@ -14838,6 +16278,16 @@
    "past": false
   },
   {
+   "date": "2026-12-10",
+   "kind": "unlock",
+   "code": "920225",
+   "name": "利通科技",
+   "title": "利通科技 解禁 4 万股（占股本 0.04%）",
+   "detail": "公开发行原股东限售股份",
+   "importance": "mid",
+   "past": false
+  },
+  {
    "date": "2026-12-11",
    "kind": "unlock",
    "code": "300249",
@@ -14866,11 +16316,351 @@
    "detail": "公开发行战略配售股份",
    "importance": "high",
    "past": false
+  },
+  {
+   "date": "2026-12-14",
+   "kind": "unlock",
+   "code": "301459",
+   "name": "丰茂股份",
+   "title": "丰茂股份 解禁 7800 万股（占股本 298.86%）",
+   "detail": "首发原股东限售股份",
+   "importance": "high",
+   "past": false
+  },
+  {
+   "date": "2026-12-14",
+   "kind": "unlock",
+   "code": "301287",
+   "name": "康力源",
+   "title": "康力源 解禁 4904 万股（占股本 287.92%）",
+   "detail": "追加承诺限售股份上市流通",
+   "importance": "high",
+   "past": false
+  },
+  {
+   "date": "2026-12-14",
+   "kind": "unlock",
+   "code": "600165",
+   "name": "宁科生物",
+   "title": "宁科生物 解禁 52583 万股（占股本 71.74%）",
+   "detail": "其他类型",
+   "importance": "high",
+   "past": false
+  },
+  {
+   "date": "2026-12-14",
+   "kind": "unlock",
+   "code": "001239",
+   "name": "永达股份",
+   "title": "永达股份 解禁 12600 万股（占股本 110.53%）",
+   "detail": "首发原股东限售股份",
+   "importance": "high",
+   "past": false
+  },
+  {
+   "date": "2026-12-14",
+   "kind": "unlock",
+   "code": "688629",
+   "name": "华丰科技",
+   "title": "华丰科技 解禁 726 万股（占股本 1.58%）",
+   "detail": "定向增发机构配售股份",
+   "importance": "high",
+   "past": false
+  },
+  {
+   "date": "2026-12-14",
+   "kind": "unlock",
+   "code": "301355",
+   "name": "南王科技",
+   "title": "南王科技 解禁 5336 万股（占股本 37.66%）",
+   "detail": "追加承诺限售股份上市流通",
+   "importance": "high",
+   "past": false
+  },
+  {
+   "date": "2026-12-14",
+   "kind": "unlock",
+   "code": "002458",
+   "name": "益生股份",
+   "title": "益生股份 解禁 5607 万股（占股本 5.80%）",
+   "detail": "定向增发机构配售股份",
+   "importance": "high",
+   "past": false
+  },
+  {
+   "date": "2026-12-14",
+   "kind": "unlock",
+   "code": "688605",
+   "name": "先锋精科",
+   "title": "先锋精科 解禁 253 万股（占股本 2.33%）",
+   "detail": "首发战略配售股份",
+   "importance": "high",
+   "past": false
+  },
+  {
+   "date": "2026-12-14",
+   "kind": "unlock",
+   "code": "603382",
+   "name": "海阳科技",
+   "title": "海阳科技 解禁 453 万股（占股本 3.92%）",
+   "detail": "首发战略配售股份",
+   "importance": "high",
+   "past": false
+  },
+  {
+   "date": "2026-12-14",
+   "kind": "unlock",
+   "code": "603778",
+   "name": "国晟科技",
+   "title": "国晟科技 解禁 414 万股（占股本 0.64%）",
+   "detail": "股权激励限售股份",
+   "importance": "mid",
+   "past": false
+  },
+  {
+   "date": "2026-12-14",
+   "kind": "unlock",
+   "code": "603307",
+   "name": "扬州金泉",
+   "title": "扬州金泉 解禁 38 万股（占股本 0.39%）",
+   "detail": "股权激励限售股份",
+   "importance": "mid",
+   "past": false
+  },
+  {
+   "date": "2026-12-15",
+   "kind": "unlock",
+   "code": "603991",
+   "name": "领先股份",
+   "title": "领先股份 解禁 4612 万股（占股本 51.51%）",
+   "detail": "定向增发机构配售股份",
+   "importance": "high",
+   "past": false
+  },
+  {
+   "date": "2026-12-15",
+   "kind": "unlock",
+   "code": "600345",
+   "name": "长江通信",
+   "title": "长江通信 解禁 6655 万股（占股本 31.46%）",
+   "detail": "定向增发机构配售股份",
+   "importance": "high",
+   "past": false
+  },
+  {
+   "date": "2026-12-15",
+   "kind": "unlock",
+   "code": "301232",
+   "name": "飞沃科技",
+   "title": "飞沃科技 解禁 4269 万股（占股本 68.07%）",
+   "detail": "首发原股东限售股份,追加承诺限售股份上市流通",
+   "importance": "high",
+   "past": false
+  },
+  {
+   "date": "2026-12-15",
+   "kind": "unlock",
+   "code": "301488",
+   "name": "豪恩汽电",
+   "title": "豪恩汽电 解禁 941 万股（占股本 22.49%）",
+   "detail": "定向增发机构配售股份",
+   "importance": "high",
+   "past": false
+  },
+  {
+   "date": "2026-12-15",
+   "kind": "unlock",
+   "code": "300995",
+   "name": "奇德新材",
+   "title": "奇德新材 解禁 796 万股（占股本 13.07%）",
+   "detail": "定向增发机构配售股份",
+   "importance": "high",
+   "past": false
+  },
+  {
+   "date": "2026-12-15",
+   "kind": "unlock",
+   "code": "300446",
+   "name": "航天智造",
+   "title": "航天智造 解禁 855 万股（占股本 1.02%）",
+   "detail": "定向增发机构配售股份",
+   "importance": "high",
+   "past": false
+  },
+  {
+   "date": "2026-12-15",
+   "kind": "unlock",
+   "code": "000810",
+   "name": "创维数字",
+   "title": "创维数字 解禁 258 万股（占股本 0.23%）",
+   "detail": "股权激励限售股份",
+   "importance": "mid",
+   "past": false
+  },
+  {
+   "date": "2026-12-15",
+   "kind": "unlock",
+   "code": "600406",
+   "name": "国电南瑞",
+   "title": "国电南瑞 解禁 18 万股（占股本 0.00%）",
+   "detail": "股权激励限售股份",
+   "importance": "mid",
+   "past": false
+  },
+  {
+   "date": "2026-12-16",
+   "kind": "unlock",
+   "code": "301225",
+   "name": "恒勃股份",
+   "title": "恒勃股份 解禁 9969 万股（占股本 227.71%）",
+   "detail": "首发原股东限售股份,追加承诺限售股份上市流通",
+   "importance": "high",
+   "past": false
+  },
+  {
+   "date": "2026-12-16",
+   "kind": "unlock",
+   "code": "688790",
+   "name": "昂瑞微",
+   "title": "昂瑞微 解禁 5303 万股（占股本 266.40%）",
+   "detail": "首发原股东限售股份,首发战略配售股份",
+   "importance": "high",
+   "past": false
+  },
+  {
+   "date": "2026-12-16",
+   "kind": "unlock",
+   "code": "002281",
+   "name": "光迅科技",
+   "title": "光迅科技 解禁 1295 万股（占股本 1.65%）",
+   "detail": "定向增发机构配售股份",
+   "importance": "high",
+   "past": false
+  },
+  {
+   "date": "2026-12-16",
+   "kind": "unlock",
+   "code": "001255",
+   "name": "博菲电气",
+   "title": "博菲电气 解禁 34 万股（占股本 0.44%）",
+   "detail": "股权激励限售股份；在关注池",
+   "importance": "high",
+   "past": false
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "unlock",
+   "code": "601328",
+   "name": "交通银行",
+   "title": "交通银行 解禁 1317842 万股（占股本 50.55%）",
+   "detail": "其他类型",
+   "importance": "high",
+   "past": false
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "unlock",
+   "code": "688802",
+   "name": "沐曦股份",
+   "title": "沐曦股份 解禁 1092 万股（占股本 33.60%）",
+   "detail": "首发原股东限售股份,首发战略配售股份",
+   "importance": "high",
+   "past": false
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "unlock",
+   "code": "920309",
+   "name": "菊乐股份",
+   "title": "菊乐股份 解禁 2293 万股（占股本 229.46%）",
+   "detail": "公开发行原股东限售股份",
+   "importance": "high",
+   "past": false
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "unlock",
+   "code": "000599",
+   "name": "青岛双星",
+   "title": "青岛双星 解禁 16304 万股（占股本 19.96%）",
+   "detail": "定向增发机构配售股份",
+   "importance": "high",
+   "past": false
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "unlock",
+   "code": "301109",
+   "name": "军信股份",
+   "title": "军信股份 解禁 1642 万股（占股本 2.63%）",
+   "detail": "定向增发机构配售股份",
+   "importance": "high",
+   "past": false
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "unlock",
+   "code": "600889",
+   "name": "*ST京化",
+   "title": "*ST京化 解禁 2208 万股（占股本 6.03%）",
+   "detail": "定向增发机构配售股份",
+   "importance": "high",
+   "past": false
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "unlock",
+   "code": "002200",
+   "name": "交投生态",
+   "title": "交投生态 解禁 3150 万股（占股本 16.09%）",
+   "detail": "其他类型",
+   "importance": "high",
+   "past": false
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "unlock",
+   "code": "001325",
+   "name": "元创股份",
+   "title": "元创股份 解禁 280 万股（占股本 14.29%）",
+   "detail": "首发原股东限售股份",
+   "importance": "high",
+   "past": false
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "unlock",
+   "code": "688012",
+   "name": "中微公司",
+   "title": "中微公司 解禁 52 万股（占股本 0.05%）",
+   "detail": "定向增发机构配售股份",
+   "importance": "mid",
+   "past": false
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "unlock",
+   "code": "002011",
+   "name": "盾安环境",
+   "title": "盾安环境 解禁 403 万股（占股本 0.38%）",
+   "detail": "股权激励限售股份",
+   "importance": "mid",
+   "past": false
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "unlock",
+   "code": "603321",
+   "name": "梅轮电梯",
+   "title": "梅轮电梯 解禁 112 万股（占股本 0.33%）",
+   "detail": "股权激励限售股份",
+   "importance": "mid",
+   "past": false
   }
  ],
  "core_pool": {
   "date": "2026-12-04",
-  "generated_at": "2026-12-05T20:53:12",
+  "generated_at": "2026-12-05T20:58:03",
   "summary": {
    "zt": 37,
    "strong": 23,
@@ -18488,7 +20278,7 @@
   ]
  },
  "hot_rank": {
-  "generated_at": "2026-12-05T20:42:00",
+  "generated_at": "2026-12-05T20:56:00",
   "day": [
    {
     "rank": 1,
@@ -18736,7 +20526,7 @@
     "rank": 1,
     "code": "600839",
     "name": "四川长虹",
-    "hot": 230552,
+    "hot": 241446,
     "pct": 9.97,
     "reason": "1、据2025年8月12日互动易，四川华鲲振宇智能科技有限责任公司不是本公司合并报表范围的子公司。公司旗下联营企业四川申万宏源长虹股权投资基金合伙企业（有限合伙）持有华鲲振宇2%股权。 2、据2026年11月30日人民财讯报道，宇树科技创始…",
     "tags": [
@@ -18748,7 +20538,7 @@
     "rank": 2,
     "code": "600410",
     "name": "华胜天成",
-    "hot": 218794,
+    "hot": 225818,
     "pct": 10.0,
     "reason": "1、据2026年12月1日股票交易风险提示公告，公司关注到部分媒体对公司与华为合作相关事项关注度较高，主要合作模式为根据项目建设及运营需要采购华为软硬件产品，前三季度向华为直接采购智算服务器产品金额不足1000万元，向华为供货金额不足100…",
     "tags": [
@@ -18760,7 +20550,7 @@
     "rank": 3,
     "code": "000158",
     "name": "常山北明",
-    "hot": 191587,
+    "hot": 198939,
     "pct": 8.18,
     "reason": null,
     "tags": [
@@ -18772,7 +20562,7 @@
     "rank": 4,
     "code": "000066",
     "name": "中国长城",
-    "hot": 143727,
+    "hot": 147601,
     "pct": 10.02,
     "reason": "1、国产CPU领域领军企业飞腾公司是中国长城的参股企业，公司持有飞腾公司28.035%股份。 2、据2026年11月26日互动易，公司计算产业相关产品可为太空算力建设提供算力基础，特种计算业务相关产品亦可提供算力基础；据2026年11月25…",
     "tags": [
@@ -18784,7 +20574,7 @@
     "rank": 5,
     "code": "002242",
     "name": "九阳股份",
-    "hot": 130356,
+    "hot": 133041,
     "pct": -3.76,
     "reason": null,
     "tags": [
@@ -18796,7 +20586,7 @@
     "rank": 6,
     "code": "002086",
     "name": "东方海洋",
-    "hot": 120448,
+    "hot": 120903,
     "pct": 10.09,
     "reason": "1、据2026年11月17日互动易，公司主营业务分为海洋板块和大健康板块，海洋板块涵盖养殖、加工等业务，公司基本面未发生重大变化。 2、据2026年8月26日半年报，公司大健康事业部在免疫技术平台、质谱技术平台、分子技术平台及第三方医学检验…",
     "tags": [
@@ -18806,21 +20596,9 @@
    },
    {
     "rank": 7,
-    "code": "603232",
-    "name": "格尔软件",
-    "hot": 115328,
-    "pct": 9.99,
-    "reason": "行业原因： 1、12月3日，亚马逊、Anthropic、苹果、Cloudflare、谷歌、微软、OpenAI、甲骨文联合发布声明，支持美国政府关于加快向美国国家标准与技术研究院（NIST）后量子密码标准迁移的指引，呼吁尽快完成迁移。 2、隔…",
-    "tags": [
-     "华为鲲鹏",
-     "数据安全"
-    ]
-   },
-   {
-    "rank": 8,
     "code": "000536",
     "name": "华映科技",
-    "hot": 110167,
+    "hot": 114294,
     "pct": 9.97,
     "reason": "1、据2026年4月28日年报，公司主要从事显示面板、显示模组研发生产销售，加速向车载显示屏、工业控制屏及中尺寸显示屏等高毛利产品转型。 2、据2023年9月1日互动易，公司已加入华为供应商体系。 3、据2026年11月26日公告，公司收到…",
     "tags": [
@@ -18829,10 +20607,22 @@
     ]
    },
    {
+    "rank": 8,
+    "code": "603232",
+    "name": "格尔软件",
+    "hot": 113898,
+    "pct": 9.99,
+    "reason": "行业原因： 1、12月3日，亚马逊、Anthropic、苹果、Cloudflare、谷歌、微软、OpenAI、甲骨文联合发布声明，支持美国政府关于加快向美国国家标准与技术研究院（NIST）后量子密码标准迁移的指引，呼吁尽快完成迁移。 2、隔…",
+    "tags": [
+     "华为鲲鹏",
+     "数据安全"
+    ]
+   },
+   {
     "rank": 9,
     "code": "002261",
     "name": "拓维信息",
-    "hot": 107705,
+    "hot": 109611,
     "pct": 4.79,
     "reason": null,
     "tags": [
@@ -18844,7 +20634,7 @@
     "rank": 10,
     "code": "002642",
     "name": "荣联科技",
-    "hot": 102794,
+    "hot": 108136,
     "pct": 9.29,
     "reason": null,
     "tags": [
@@ -18856,7 +20646,7 @@
     "rank": 11,
     "code": "002226",
     "name": "江南化工",
-    "hot": 72898,
+    "hot": 75890,
     "pct": 10.03,
     "reason": "1、据2026年12月3日公告，兵器工业集团将北方特种能源集团有限公司持有的公司21.74%股份管理职责托管予中国特种化工集团负责，后续将通过无偿划转方式将公司21.74%股份转让至中国特化集团，中国特化集团将成为公司控股股东、实际控制人。…",
     "tags": [
@@ -18868,7 +20658,7 @@
     "rank": 12,
     "code": "000555",
     "name": "神州信息",
-    "hot": 69837,
+    "hot": 72183,
     "pct": 9.97,
     "reason": "行业原因： 1、12月3日，亚马逊、Anthropic、苹果、Cloudflare、谷歌、微软、OpenAI、甲骨文联合发布声明，支持美国政府关于加快向美国国家标准与技术研究院（NIST）后量子密码标准迁移的指引，呼吁尽快完成迁移。 2、隔…",
     "tags": [
@@ -18880,7 +20670,7 @@
     "rank": 13,
     "code": "600198",
     "name": "大唐电信",
-    "hot": 68787,
+    "hot": 72153,
     "pct": 10.03,
     "reason": "行业原因： 1、12月3日，亚马逊、Anthropic、苹果、Cloudflare、谷歌、微软、OpenAI、甲骨文联合发布声明，支持美国政府关于加快向美国国家标准与技术研究院（NIST）后量子密码标准迁移的指引，呼吁尽快完成迁移。 2、隔…",
     "tags": [
@@ -18892,7 +20682,7 @@
     "rank": 14,
     "code": "002131",
     "name": "利欧股份",
-    "hot": 67763,
+    "hot": 70235,
     "pct": 4.32,
     "reason": null,
     "tags": [
@@ -18904,7 +20694,7 @@
     "rank": 15,
     "code": "002197",
     "name": "证通电子",
-    "hot": 63584,
+    "hot": 65515,
     "pct": 4.01,
     "reason": null,
     "tags": [
@@ -18916,7 +20706,7 @@
     "rank": 16,
     "code": "000521",
     "name": "长虹美菱",
-    "hot": 61704,
+    "hot": 64911,
     "pct": 10.09,
     "reason": "行业原因： 1、12月3日，亚马逊、Anthropic、苹果、Cloudflare、谷歌、微软、OpenAI、甲骨文联合发布声明，支持美国政府关于加快向美国国家标准与技术研究院（NIST）后量子密码标准迁移的指引，呼吁尽快完成迁移。 2、隔…",
     "tags": [
@@ -18928,7 +20718,7 @@
     "rank": 17,
     "code": "000034",
     "name": "神州数码",
-    "hot": 61131,
+    "hot": 64020,
     "pct": 1.34,
     "reason": null,
     "tags": [
@@ -18940,7 +20730,7 @@
     "rank": 18,
     "code": "002685",
     "name": "华东重机",
-    "hot": 59102,
+    "hot": 61367,
     "pct": 2.13,
     "reason": null,
     "tags": [
@@ -18952,7 +20742,7 @@
     "rank": 19,
     "code": "002579",
     "name": "中京电子",
-    "hot": 58288,
+    "hot": 58796,
     "pct": -9.99,
     "reason": "1、据同花顺iFinD数据，截至2026年12月4日，中京电子此前20个交易日累计上涨63.79%，今年以来累计上涨53.78%，前期累计涨幅较大，高位承压回调。 2、据同花顺iFinD数据，12月4日存储芯片板块走势分化，板块指数+0.7…",
     "tags": [
@@ -18964,7 +20754,7 @@
     "rank": 20,
     "code": "600156",
     "name": "华升股份",
-    "hot": 55371,
+    "hot": 56411,
     "pct": 10.0,
     "reason": "1、据2026年12月1日公告，公司收到上交所恢复审核发行股份及支付现金购买资产并募集配套资金暨关联交易通知，拟购买易信科技97.40%股份，标的主营绿色智算中心建设运营及算力租赁服务。 2、据2026年12月1日公告，本次交易为兴湘集团和…",
     "tags": [
@@ -18976,9 +20766,45 @@
   "skyrocket": [
    {
     "rank": 1,
+    "code": "000066",
+    "name": "中国长城",
+    "hot": 2456,
+    "pct": 10.02,
+    "reason": "1、国产CPU领域领军企业飞腾公司是中国长城的参股企业，公司持有飞腾公司28.035%股份。 2、据2026年11月26日互动易，公司计算产业相关产品可为太空算力建设提供算力基础，特种计算业务相关产品亦可提供算力基础；据2026年11月25…",
+    "tags": [
+     "东数西算(算力)",
+     "AI PC"
+    ]
+   },
+   {
+    "rank": 2,
+    "code": "600839",
+    "name": "四川长虹",
+    "hot": 2334,
+    "pct": 9.97,
+    "reason": "1、据2025年8月12日互动易，四川华鲲振宇智能科技有限责任公司不是本公司合并报表范围的子公司。公司旗下联营企业四川申万宏源长虹股权投资基金合伙企业（有限合伙）持有华鲲振宇2%股权。 2、据2026年11月30日人民财讯报道，宇树科技创始…",
+    "tags": [
+     "华为欧拉",
+     "财税数字化"
+    ]
+   },
+   {
+    "rank": 3,
+    "code": "002197",
+    "name": "证通电子",
+    "hot": 1744,
+    "pct": 4.01,
+    "reason": null,
+    "tags": [
+     "数字水印",
+     "网络安全"
+    ]
+   },
+   {
+    "rank": 4,
     "code": "002086",
     "name": "东方海洋",
-    "hot": 2475,
+    "hot": 1722,
     "pct": 10.09,
     "reason": "1、据2026年11月17日互动易，公司主营业务分为海洋板块和大健康板块，海洋板块涵盖养殖、加工等业务，公司基本面未发生重大变化。 2、据2026年8月26日半年报，公司大健康事业部在免疫技术平台、质谱技术平台、分子技术平台及第三方医学检验…",
     "tags": [
@@ -18987,22 +20813,34 @@
     ]
    },
    {
-    "rank": 2,
-    "code": "000536",
-    "name": "华映科技",
-    "hot": 2358,
-    "pct": 9.97,
-    "reason": "1、据2026年4月28日年报，公司主要从事显示面板、显示模组研发生产销售，加速向车载显示屏、工业控制屏及中尺寸显示屏等高毛利产品转型。 2、据2023年9月1日互动易，公司已加入华为供应商体系。 3、据2026年11月26日公告，公司收到…",
+    "rank": 5,
+    "code": "002261",
+    "name": "拓维信息",
+    "hot": 1719,
+    "pct": 4.79,
+    "reason": null,
     "tags": [
-     "华为概念",
-     "福建自贸区"
+     "华为昇腾",
+     "华为欧拉"
     ]
    },
    {
-    "rank": 3,
+    "rank": 6,
+    "code": "000158",
+    "name": "常山北明",
+    "hot": 1660,
+    "pct": 8.18,
+    "reason": null,
+    "tags": [
+     "华为昇腾",
+     "华为盘古"
+    ]
+   },
+   {
+    "rank": 7,
     "code": "603232",
     "name": "格尔软件",
-    "hot": 2230,
+    "hot": 1518,
     "pct": 9.99,
     "reason": "行业原因： 1、12月3日，亚马逊、Anthropic、苹果、Cloudflare、谷歌、微软、OpenAI、甲骨文联合发布声明，支持美国政府关于加快向美国国家标准与技术研究院（NIST）后量子密码标准迁移的指引，呼吁尽快完成迁移。 2、隔…",
     "tags": [
@@ -19011,94 +20849,62 @@
     ]
    },
    {
-    "rank": 4,
-    "code": "600895",
-    "name": "张江高科",
-    "hot": 1765,
-    "pct": 10.01,
-    "reason": "1、据2026年11月2日互动易，公司通过子公司张江浩成仍持有上海微电子公司股权。 2、据2026年11月2日互动易，公司聚焦集成电路主赛道，以上海集成电路设计产业园为核心，重点攻坚硅光等未来产业赛道，持续补链延链强链。 3、据2026年1…",
-    "tags": [
-     "光刻机",
-     "芯片概念"
-    ]
-   },
-   {
-    "rank": 5,
-    "code": "688489",
-    "name": "三未信安",
-    "hot": 1334,
-    "pct": 20.0,
-    "reason": "行业原因： 1、12月3日，亚马逊、Anthropic、苹果、Cloudflare、谷歌、微软、OpenAI、甲骨文联合发布声明，支持美国政府关于加快向美国国家标准与技术研究院（NIST）后量子密码标准迁移的指引，呼吁尽快完成迁移。 2、隔…",
-    "tags": [
-     "数据安全",
-     "华为鲲鹏"
-    ]
-   },
-   {
-    "rank": 6,
-    "code": "000521",
-    "name": "长虹美菱",
-    "hot": 1196,
-    "pct": 10.09,
-    "reason": "行业原因： 1、12月3日，亚马逊、Anthropic、苹果、Cloudflare、谷歌、微软、OpenAI、甲骨文联合发布声明，支持美国政府关于加快向美国国家标准与技术研究院（NIST）后量子密码标准迁移的指引，呼吁尽快完成迁移。 2、隔…",
-    "tags": [
-     "高股息精选",
-     "冷链物流"
-    ]
-   },
-   {
-    "rank": 7,
-    "code": "000995",
-    "name": "皇台酒业",
-    "hot": 1088,
-    "pct": 5.55,
-    "reason": null,
-    "tags": [
-     "白酒概念",
-     "乡村振兴"
-    ]
-   },
-   {
     "rank": 8,
-    "code": "000034",
-    "name": "神州数码",
-    "hot": 1031,
-    "pct": 1.34,
-    "reason": null,
+    "code": "002148",
+    "name": "北纬科技",
+    "hot": 1408,
+    "pct": -10.01,
+    "reason": "1、据同花顺iFinD数据，截至12月4日10时36分，机器人概念板块涨跌幅为-1.01%，北纬科技下跌7.91%，克来机电、盛景微触及跌停，中京电子、中威电子、百傲化学等跟跌，板块内近28只个股跌超5%。 2、据2026年11月25日公告…",
     "tags": [
-     "华为昇腾",
-     "网络安全"
+     "手机游戏",
+     "网络游戏"
     ]
    },
    {
     "rank": 9,
-    "code": "002685",
-    "name": "华东重机",
-    "hot": 1005,
-    "pct": 2.13,
-    "reason": null,
+    "code": "600410",
+    "name": "华胜天成",
+    "hot": 1405,
+    "pct": 10.0,
+    "reason": "1、据2026年12月1日股票交易风险提示公告，公司关注到部分媒体对公司与华为合作相关事项关注度较高，主要合作模式为根据项目建设及运营需要采购华为软硬件产品，前三季度向华为直接采购智算服务器产品金额不足1000万元，向华为供货金额不足100…",
     "tags": [
-     "新型工业化",
-     "传感器"
+     "华为鲲鹏",
+     "网络安全"
     ]
    },
    {
     "rank": 10,
-    "code": "000525",
-    "name": "红太阳",
-    "hot": 916,
-    "pct": -8.07,
+    "code": "002642",
+    "name": "荣联科技",
+    "hot": 1194,
+    "pct": 9.29,
     "reason": null,
     "tags": [
-     "草甘膦",
-     "农村电商"
+     "华为鲲鹏",
+     "华为昇腾"
     ]
    }
   ]
  },
  "news": {
-  "generated_at": "2026-12-05T20:53:13",
+  "generated_at": "2026-12-05T20:58:05",
   "items": [
+   {
+    "time": "2026-12-05 20:54",
+    "level": "C",
+    "brief": "【广发证券：预计2027年饮料行业全面提价概率较低】财联社12月5日电，广发证券研报认为，当前饮料行业需求偏弱、渠道竞争激烈，主流大单品经过此前多轮价格带升级，进一步提高终端零售价的空间有限。预计2027年行业全面提价概率较低，企业或更多通过产品结构升级、局部出厂价调整、采购及供应链优化、减促等方式对冲。成本传导取决于需求与竞争格局，优选成长确定性较强、具备成本消化能力的龙头，兼顾低预期及高股息防御价值公司。",
+    "subjects": [
+     "券商策略"
+    ],
+    "stocks": []
+   },
+   {
+    "time": "2026-12-05 20:46",
+    "level": "C",
+    "brief": "我国学者在量子纠错领域取得关键突破，机构称随着我国量子计算进入快速发展阶段，有望重塑现有的计算体系，这家公司实现了跨厂商量子计算硬件资源的透明接入与智能调度，另一家可以提供超导量子计算用超低温超导的连接器。",
+    "subjects": [],
+    "stocks": []
+   },
    {
     "time": "2026-12-05 20:24",
     "level": "C",
@@ -19263,26 +21069,6 @@
     "subjects": [
      "人工智能",
      "网络安全"
-    ],
-    "stocks": []
-   },
-   {
-    "time": "2026-12-05 18:00",
-    "level": "C",
-    "brief": "【YouTube停发纯AI音乐订阅分成 以保护真人音乐人】财联社12月5日电，谷歌旗下视频平台YouTube将停止为完全由AI生成的音乐发放订阅分成，以此保护音乐人收益，抵御海量粗制滥造内容的冲击。YouTube唱片音乐业务全球负责人瓦利德・迪亚布在接受采访时表示：“我们发现平台涌入了大量粗制滥造的音乐作品，这类内容正在瓜分市场份额，挤占真人音乐人的收入。”此举标志着音乐行业为管控AI带来的冲击，迈出力度显著升级的一步。",
-    "subjects": [
-     "美股动态",
-     "人工智能"
-    ],
-    "stocks": []
-   },
-   {
-    "time": "2026-12-05 17:45",
-    "level": "C",
-    "brief": "【有11个省区市262个气象站打破打平12月最热纪录】财联社12月5日电，截至5日中午12时，已经有11个省区市262个气象站打破打平12月最热纪录，主要城市中武汉、合肥、南京、长沙、南昌、上海全部刷新12月最热纪录，安徽、湖北两省还是首次在12月出现30℃。值得一提的是，长沙国家站最高29.6℃，已经把今年之前的12月最热纪录拔高了5.4℃，武汉、合肥、南京破纪录幅度也都达到惊人的4℃。",
-    "subjects": [
-     "湖北",
-     "天气变化"
     ],
     "stocks": []
    }
@@ -19494,7 +21280,7 @@
   }
  },
  "capacity_core": {
-  "generated_at": "2026-12-05T20:53:13",
+  "generated_at": "2026-12-05T20:58:05",
   "items": [
    {
     "code": "300308",
@@ -20229,7 +22015,7 @@
   "count": 36
  },
  "review_flow": {
-  "generated_at": "2026-12-05T20:53:14",
+  "generated_at": "2026-12-05T20:58:05",
   "date": "2026-12-04",
   "step1_index": {
    "items": [
