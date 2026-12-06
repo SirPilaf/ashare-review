@@ -1363,11 +1363,15 @@
       const title = s.label + '（' + s.code + '）' + (STAGE_DESC[s.code] ? '：' + STAGE_DESC[s.code].split('：')[1] : '');
       return '<div class="temp-seg ' + cls + '" style="--seg:' + s.color + '" title="' + esc(title) + '"><span>' + s.label + '</span></div>';
     }).join('');
-    if (score != null) {
+    // 游标位置：按「当前阶段」在 6 档中的位置居中，而不是按温度分（阶段是周期序列，温度分与之非线性对应）
+    if (activeIdx >= 0) {
+      const markerLeft = ((activeIdx + 0.5) / STAGES.length) * 100;
+      barHTML += '<div class="temp-marker" style="left:' + markerLeft.toFixed(2) + '%" title="当前所处阶段：' + esc(STAGES[activeIdx].label) + '"></div>';
+    } else if (score != null) {
       barHTML += '<div class="temp-marker" style="left:' + clamp(score, 0, 100) + '%"></div>';
     }
     bar.innerHTML = barHTML;
-    bar.title = '情绪温度 6 档：冰点 → 启动 → 发酵 → 高潮 → 分歧 → 退潮；白色游标为情绪温度 ' + (score == null ? '—' : Math.round(score));
+    bar.title = '情绪温度 6 档：冰点 → 启动 → 发酵 → 高潮 → 分歧 → 退潮；白色游标指示当前阶段位置；右侧数字为情绪温度分（0-100，独立参考）' + (score == null ? '' : '：' + Math.round(score));
 
     const reasons = Array.isArray(stage.reasons) ? stage.reasons.filter(Boolean) : [];
     const reasonsEl = $('stage-reasons');
