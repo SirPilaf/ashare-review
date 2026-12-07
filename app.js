@@ -1184,7 +1184,7 @@
     } catch (apiErr) {
       const rel = target === 'latest' ? 'data/latest.json' : 'data/daily/' + encodeURIComponent(target) + '.json';
       try {
-        const resp2 = await fetch(rel, { cache: 'no-store' });
+        const resp2 = await fetch(rel + (rel.indexOf('?') >= 0 ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' });
         if (!resp2.ok) throw new Error('HTTP ' + resp2.status);
         data = await resp2.json();
         source = 'file';
@@ -2692,9 +2692,25 @@
     const btn = $('refresh-btn');
     if (!btn) return;
     state.refreshApiOk = false;
-    btn.disabled = true;
-    btn.classList.add('is-unavailable');
-    btn.title = reason;
+    btn.disabled = false;
+    btn.classList.remove('is-unavailable');
+    btn.classList.add('is-static');
+    btn.textContent = '⟳ 重新加载';
+    btn.title = '当前为静态分享站（无后台刷新）：点击强制拉取最新 data/latest.json';
+    state.refreshStaticReason = reason;
+  }
+
+  async function reloadStaticData() {
+    const btn = $('refresh-btn');
+    if (btn) { btn.disabled = true; btn.textContent = '⟳ 加载中…'; }
+    try {
+      await loadDashboard('latest');
+      toast('success', '已重新加载最新数据（静态站：绕过缓存拉取）');
+    } catch (err) {
+      toast('error', '重新加载失败：' + (err.message || err));
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = '⟳ 重新加载'; }
+    }
   }
 
   function updateRefreshUI(status) {
@@ -5583,7 +5599,9 @@
       renderDetail();
     });
 
-    $('refresh-btn').addEventListener('click', function () { startRefresh(); });
+    $('refresh-btn').addEventListener('click', function () {
+      if (state.refreshApiOk) { startRefresh(); } else { reloadStaticData(); }
+    });
 
     $('refresh-log-toggle').addEventListener('click', function () {
       state.refreshLogOpen = !state.refreshLogOpen;
