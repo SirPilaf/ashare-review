@@ -1286,6 +1286,7 @@
     safe('题材脉冲', function () { renderThemePulse(); });
     safe('核心池', function () { renderCorePool(); });
     safe('复盘流程', function () { renderReview(); });
+    if (typeof v4AfterRender === 'function') setTimeout(v4AfterRender, 0);
     safe('隔夜映射', function () { renderOvernight(); });
     safe('风险角标', function () { renderRiskBadge(); });
     safe('连板梯队', function () { renderLadder(d.ladder || {}); });
@@ -1871,6 +1872,13 @@
     body.innerHTML = '<div class="signal-list">' + list.map(function (item) {
       return tab.key === 'resonance' ? resonanceCardHTML(item) : signalCardHTML(item, tab);
     }).join('') + '</div>';
+    if (!body.dataset.drawerBound) {
+      body.dataset.drawerBound = '1';
+      body.addEventListener('click', function (event) {
+        const card = event.target && event.target.closest ? event.target.closest('.signal-card') : null;
+        if (card) v4OpenSignalDrawer(card);
+      });
+    }
   }
 
   function signalCardHTML(item, tab) {
@@ -1895,7 +1903,7 @@
     if (item.close != null) subParts.push('收 ' + fmtNum(item.close, 2));
     if (item.pct_chg != null) subParts.push('<span class="' + pctClass(item.pct_chg) + '">' + fmtPct(item.pct_chg) + '</span>');
 
-    return '<article class="signal-card">' +
+    return '<article class="signal-card" data-code="' + esc(item.code || '') + '" data-name="' + esc(item.name || '') + '" data-score="' + (score == null ? '' : score.toFixed(1)) + '" data-kind="' + esc(tab.kind || '信号') + '">' +
       '<div class="sc-head">' +
       '<div class="score-ring" style="--p:' + (score == null ? 0 : clamp(score, 0, 100)) + ';--c:' + ringColor + '"><span>' + (score == null ? '—' : Math.round(score)) + '</span></div>' +
       '<div class="sc-title">' +
@@ -1922,7 +1930,7 @@
       const status = STATUSES.indexOf(levels[key]) >= 0 ? levels[key] : 'gray';
       return '<span class="res-level ' + status + '"><i></i>' + (RES_LABELS[key] || key) + '</span>';
     }).join('');
-    return '<article class="signal-card resonance">' +
+    return '<article class="signal-card resonance" data-code="' + esc(item.code || '') + '" data-name="' + esc(item.name || '') + '" data-score="' + (score == null ? '' : score.toFixed(1)) + '" data-kind="共振">' +
       '<div class="sc-head">' +
       '<div class="score-ring" style="--p:' + (score == null ? 0 : clamp(score, 0, 100)) + ';--c:' + ringColor + '"><span>' + (score == null ? '—' : Math.round(score)) + '</span></div>' +
       '<div class="sc-title">' +
@@ -3294,6 +3302,9 @@
       else tab.removeAttribute('aria-current');
     });
     document.body.dataset.page = target;
+    if (typeof v4SyncNav === 'function') v4SyncNav(target);
+    if (typeof v4ToggleDrawer === 'function') v4ToggleDrawer(false);
+    if (typeof v4AfterRender === 'function') setTimeout(v4AfterRender, 0);
     if (typeof location !== 'undefined' && hashPage() !== target) {
       location.hash = '#/' + target;
     }
@@ -5548,7 +5559,634 @@
   /* ============================================================
    * 23. 事件绑定
    * ============================================================ */
+  /* ============================================================
+   * 25. v4 壳层：侧边分组导航 + 状态条 + 页面头部 + 卡片折叠
+   * ============================================================ */
+  const V4_PAGE_META = {
+    overview: { name: '总览', sub: '情绪节点 · 市场量能 · 主线核心', related: 'review' },
+    review: { name: '复盘', sub: '8 步复盘流程', related: 'overview' },
+    themes: { name: '题材', sub: '题材族 · 核心股', related: 'detail' },
+    events: { name: '事件', sub: '事件驱动 · 涨停归因', related: 'risk' },
+    signals: { name: '信号', sub: '五道闸 · 形态信号', related: 'detail' },
+    detail: { name: '明细', sub: '涨停明细表', related: 'stats' },
+    stats: { name: '统计', sub: '情绪 / 成交额 / 龙虎榜', related: 'risk' },
+    risk: { name: '风险', sub: '风险雷达 · 解禁 · 日历', related: 'detail' },
+    help: { name: '帮助', sub: '功能说明 · 快捷键', related: 'overview' }
+  };
+
+  function v4Data() { return state.data || {}; }
+  function v4Stage() { const s = v4Data().sentiment || {}; return s.stage || {}; }
+  function v4Breadth() {
+    const d = v4Data();
+    const envB = (d.env || {}).breadth || {};
+    const sentB = (d.sentiment || {}).breadth || {};
+    return {
+      zt: envB.zt != null ? envB.zt : (sentB.zt_count != null ? sentB.zt_count : sentB.zt),
+      dt: envB.dt != null ? envB.dt : (sentB.dt_count != null ? sentB.dt_count : sentB.dt),
+      blow_rate: envB.blow_rate != null ? envB.blow_rate : sentB.blow_rate
+    };
+  }
+  function v4ReviewParts() {
+    const rf = v4Data().review_flow || {};
+    const s2 = rf.step2_amount || {};
+    const s5 = rf.step5_boards || {};
+    const top = (Array.isArray(s5.top_gain) ? s5.top_gain : [])[0] || {};
+    return { rf: rf, amount: s2, zone: s2.zone || {}, trend: s2.trend || '', top: top, style: (rf.step1_index || {}).style || {} };
+  }
+  function v4AmountText() {
+    const zone = v4ReviewParts();
+    const num = toNum(zone.amount.total_yi);
+    if (num != null) return (num / 10000).toFixed(2) + '万亿';
+    const total = toNum(v4Breadth().total_amount);
+    if (total != null) return (total / 1e12).toFixed(2) + '万亿';
+    return '--';
+  }
+  function v4Mainline() {
+    const d = v4Data();
+    const fam = (d.families || [])[0] || {};
+    if (fam.leader_theme || fam.name) {
+      return { name: fam.leader_theme || fam.name, count: toNum(fam.leader_zt) };
+    }
+    const top = v4ReviewParts().top || {};
+    return { name: top.name || '--', count: toNum(top.limit_up_num) };
+  }
+  function v4StageValue() {
+    const stage = v4Stage();
+    if (stage.label == null && stage.score == null) return '--';
+    return String(stage.label == null ? '--' : stage.label) + (stage.score != null ? ' · ' + stage.score : '');
+  }
+  function v4ZtDtText() {
+    const b = v4Breadth();
+    return fmtInt(b.zt) + ' / ' + fmtInt(b.dt);
+  }
+  function v4ZoneClass(code) {
+    return code === '过热' ? 'si-zone-hot' : code === '繁荣' ? 'si-zone-boom' : code === '混沌' ? 'si-zone-chaos' : code === '枯竭' ? 'si-zone-dry' : '';
+  }
+
+  function v4Conclusion(page) {
+    const d = v4Data();
+    const b = v4Breadth();
+    const stage = v4Stage();
+    const parts = v4ReviewParts();
+    const mainline = v4Mainline();
+    const maxBoard = toNum((d.ladder || {}).max_boards);
+    const blow = toNum(b.blow_rate);
+    if (page === 'overview') {
+      const trend = parts.trend === '缩量' ? '缩量' : parts.trend === '放量' ? '放量' : '';
+      const style = parts.style.label || '';
+      return '今日：<b>' + esc(trend + style || '结构分化') + ' · 核心抱团</b> — 情绪 ' + esc(String(stage.label || '--')) +
+        (stage.score != null ? ' ' + fmtInt(stage.score) : '') + ' · 涨停 ' + fmtInt(b.zt) + '/跌停 ' + fmtInt(b.dt) +
+        ' · 主线 ' + esc(mainline.name);
+    }
+    if (page === 'review') {
+      return '今日：<b>' + esc(parts.style.label || '结构') + ' · 量能' + esc(parts.zone.code || '--') + '（' + esc(parts.trend || '--') + '）</b>' +
+        ' — 涨停 ' + fmtInt(b.zt) + '（' + esc(String(stage.label || '--')) + '）· 最高 ' + fmtInt(maxBoard) + ' 板 · 主线 ' + esc(mainline.name);
+    }
+    if (page === 'themes') {
+      const groups = ((d.core_pool || {}).family_groups || []).length;
+      const cores = ((d.core_pool || {}).family_groups || []).reduce(function (n, g) { return n + ((g.core || []).length); }, 0);
+      return '主线：<b>' + esc(mainline.name) + (mainline.count != null ? '（' + fmtInt(mainline.count) + ' 家涨停）' : '') + '</b>' +
+        ' — ' + fmtInt(groups) + ' 个题材族 · 合并核心 ' + fmtInt(cores) + ' 只';
+    }
+    if (page === 'signals') {
+      const s = d.signals || {};
+      let total = 0;
+      ['breakout', 'second_wave', 'dip', 'resonance'].forEach(function (k) { total += (s[k] || []).length; });
+      return '五道闸命中 <b>' + fmtInt(total) + ' 条</b> — ' + (state.signalsCoreOnly ? '只看核心（默认）' : '全部信号') + ' · 涨停 ' + fmtInt(b.zt) + ' 只';
+    }
+    if (page === 'detail') {
+      return '涨停 <b>' + fmtInt(b.zt) + ' 只</b> · 跌停 ' + fmtInt(b.dt) + ' · 炸板率 ' + (blow == null ? '--' : (blow * 100).toFixed(2) + '%') +
+        ' · 最高 ' + fmtInt(maxBoard) + ' 板';
+    }
+    if (page === 'stats') {
+      return '两市成交额 <b>' + esc(v4AmountText()) + '</b> · ' + esc(parts.zone.code || '--') + '（' + esc(parts.trend || '--') + '）' +
+        ' · 涨停 ' + fmtInt(b.zt) + '/跌停 ' + fmtInt(b.dt);
+    }
+    if (page === 'risk') {
+      const rs = (d.risk || {}).summary || {};
+      return '风险股票 <b>' + fmtInt(rs.stocks) + ' 只</b> — 高风险 ' + fmtInt(rs.high) + ' / 中风险 ' + fmtInt(rs.mid) +
+        ' · 风险公告 ' + fmtInt(rs.items) + ' 条';
+    }
+    if (page === 'events') {
+      const evs = Array.isArray(d.events) ? d.events : [];
+      const stockCount = evs.reduce(function (n, ev) { return n + ((ev.stocks || []).length); }, 0);
+      return '事件 <b>' + fmtInt(evs.length) + ' 条</b> — 覆盖 ' + fmtInt(stockCount) + ' 只涨停股 · 最强主线 ' + esc(mainline.name);
+    }
+    return '快捷键 <b>1-9</b> 切换 · <b>/</b> 搜索 · <b>R</b> 刷新 · 状态条与卡片均可点击/折叠';
+  }
+
+  function v4StatusRender() {
+    const df = document.createDocumentFragment();
+    const d = v4Data();
+    const stage = v4Stage();
+    const b = v4Breadth();
+    const parts = v4ReviewParts();
+    const mainline = v4Mainline();
+    const maxBoard = toNum((d.ladder || {}).max_boards);
+    const set = function (id, value, sub, cls) {
+      const valEl = $(id);
+      if (valEl) valEl.textContent = value;
+      const item = valEl && valEl.closest('.status-item');
+      if (item) {
+        item.classList.remove('si-up', 'si-down', 'si-zone-hot', 'si-zone-boom', 'si-zone-chaos', 'si-zone-dry');
+        if (cls) item.classList.add(cls);
+        if (sub) {
+          const subEl = item.querySelector('.si-sub');
+          if (subEl) subEl.textContent = sub;
+        }
+      }
+    };
+    // 日期 + 生成时间
+    const dateEl = $('status-date');
+    if (dateEl) dateEl.textContent = d.date || '--';
+    const genEl = $('status-gen');
+    if (genEl) {
+      const gen = String(d.generated_at || '');
+      const m = gen.match(/T(\d{2}:\d{2})/);
+      genEl.textContent = m ? '生成 ' + m[1] : (d.generated_at || '--');
+    }
+    set('status-stage', v4StageValue(), stage.reasons && stage.reasons[0] ? String(stage.reasons[0]).slice(0, 22) : ('情绪节点 · ' + (stage.code || '')));
+    set('status-zt', v4ZtDtText(), '涨停 / 跌停', toNum(b.zt) > toNum(b.dt) ? 'si-up' : 'si-down');
+    set('status-amount', v4AmountText(), (parts.zone.code || '--') + ' · ' + (parts.trend || '--'), v4ZoneClass(parts.zone.code));
+    set('status-maxboard', maxBoard == null ? '--' : fmtInt(maxBoard) + ' 板', '连板梯队');
+    const mainEl = $('status-mainline');
+    if (mainEl) mainEl.textContent = mainline.name;
+    const mainSub = $('status-mainline-sub');
+    if (mainSub) mainSub.textContent = mainline.count != null ? '涨停 ' + fmtInt(mainline.count) + ' 家 · 最强族' : '最强族';
+  }
+
+  function v4SyncNav(page) {
+    const meta = V4_PAGE_META[page] || V4_PAGE_META.overview;
+    Array.prototype.forEach.call(document.querySelectorAll('.rail-item[data-page]'), function (item) {
+      const active = item.dataset.page === page;
+      item.classList.toggle('active', active);
+      if (active) item.setAttribute('aria-current', 'page');
+      else item.removeAttribute('aria-current');
+    });
+    const nameEl = $('h-current-name');
+    if (nameEl) nameEl.textContent = meta.name;
+    const subEl = $('h-current-sub');
+    if (subEl) subEl.textContent = meta.sub;
+  }
+
+  function v4EnsurePageHead(page) {
+    const pageEl = document.getElementById('page-' + page);
+    if (!pageEl) return null;
+    const meta = V4_PAGE_META[page] || { name: page, sub: '', related: 'overview' };
+    let head = pageEl.querySelector(':scope > .page-head');
+    if (!head) {
+      head = document.createElement('div');
+      head.className = 'page-head';
+      head.innerHTML = '<div><h2>' + esc(meta.name) + '</h2><p></p></div>';
+      pageEl.insertBefore(head, pageEl.firstChild);
+    }
+    const titleEl = head.querySelector('h2');
+    if (titleEl) titleEl.textContent = meta.name;
+    const p = head.querySelector('p');
+    if (p && !p.querySelector('.page-conclusion')) {
+      const conclusion = document.createElement('span');
+      conclusion.className = 'page-conclusion';
+      p.appendChild(conclusion);
+    }
+    let actions = head.querySelector('.page-actions');
+    if (!actions) {
+      actions = document.createElement('div');
+      actions.className = 'page-actions';
+      actions.innerHTML = '<button type="button" class="pa-btn" data-v4-act="expand">展开全部</button>' +
+        '<button type="button" class="pa-btn" data-v4-act="collapse">收起全部</button>' +
+        '<a class="pa-btn pa-link" href="#/' + esc(meta.related) + '">相关跳转 →</a>';
+      head.appendChild(actions);
+    }
+    return head;
+  }
+
+  function v4UpdatePageHeads() {
+    Object.keys(V4_PAGE_META).forEach(function (page) {
+      const head = v4EnsurePageHead(page);
+      if (!head) return;
+      const conc = head.querySelector('.page-conclusion');
+      if (conc) conc.innerHTML = safeHTML(v4Conclusion(page));
+    });
+  }
+
+  function safeHTML(html) { return html; }
+
+  function v4PanelDefaultCollapsed(card) {
+    if (!card) return false;
+    if (card.dataset.page === 'overview' || (card.closest && card.closest('.page') && card.closest('.page').dataset.page === 'overview')) {
+      const keep = { 'ov-market': 1, 'panel-theme-pulse': 1, 'panel-core': 1 };
+      if (card.classList.contains('ov-market') || card.classList.contains('ov-pulse')) return false;
+      if (card.id && keep[card.id]) return false;
+      return true;
+    }
+    return false;
+  }
+
+  function v4CardKey(card, page, index) {
+    if (card.id) return 'panel:' + card.id;
+    if (card.classList.contains('review-card')) return 'review:' + (card.dataset.stepIndex || index);
+    return 'panel:' + page + ':' + index;
+  }
+
+  function v4SetCollapsed(card, key, collapsed, btn) {
+    state.v4Collapsed[key] = collapsed;
+    card.classList.toggle('v4-collapsed', collapsed);
+    if (btn) {
+      btn.textContent = collapsed ? '展开 ▾' : '收起 ▴';
+      btn.setAttribute('aria-expanded', String(!collapsed));
+    }
+  }
+
+  function v4AddPanelToggles() {
+    Array.prototype.forEach.call(document.querySelectorAll('.page .panel:not(.panel-fold), .page .review-card, .page .event-card'), function (card, index) {
+      const pageEl = card.closest('.page');
+      const page = pageEl ? pageEl.dataset.page : 'overview';
+      let head = card.querySelector(':scope > .panel-head') || card.querySelector(':scope > .review-card-head') || card.querySelector(':scope > .event-card-head');
+      if (!head) return;
+      let body = card.querySelector(':scope > .panel-body') || card.querySelector(':scope > .ov-core-body');
+      if (!body && card.classList.contains('event-card')) body = card;
+      if (!body) {
+        const kids = Array.prototype.slice.call(card.children);
+        body = kids.filter(function (el) { return el !== head && !el.classList.contains('panel-head'); })[0] || null;
+      }
+      if (!body) return;
+      if (!body.id) body.id = 'v4-body-' + page + '-' + index;
+      let btn = head.querySelector('.v4-toggle');
+      if (!btn) {
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'v4-toggle';
+        btn.setAttribute('aria-controls', body.id);
+        head.appendChild(btn);
+        btn.addEventListener('click', function (event) {
+          event.stopPropagation();
+          const key = btn.dataset.key;
+          v4SetCollapsed(card, key, !card.classList.contains('v4-collapsed'), btn);
+        });
+      }
+      const key = v4CardKey(card, page, index);
+      btn.dataset.key = key;
+      const defaultCollapsed = card.classList.contains('review-card')
+        ? Number(card.dataset.stepIndex || 99) > 3
+        : v4PanelDefaultCollapsed(card);
+      const collapsed = state.v4Collapsed[key] !== undefined ? !!state.v4Collapsed[key] : defaultCollapsed;
+      if (card.classList.contains('review-card') && !card.querySelector('.rv-collapsed-hint')) {
+        const hint = document.createElement('div');
+        hint.className = 'rv-collapsed-hint';
+        hint.textContent = '已收起 · 展开查看第 ' + (Number(card.dataset.stepIndex || 0) || '') + ' 步完整内容';
+        card.appendChild(hint);
+      }
+      v4SetCollapsed(card, key, collapsed, btn);
+    });
+  }
+
+  function v4AddFamilyToggles() {
+    Array.prototype.forEach.call(document.querySelectorAll('#core-themes-body .core-family-group'), function (card) {
+      const head = card.querySelector('.cfg-head');
+      if (!head) return;
+      const family = card.dataset.family || ('family-' + Math.random().toString(36).slice(2, 7));
+      const key = 'family:' + family;
+      let btn = head.querySelector('.cfg-toggle');
+      if (!btn) {
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cfg-toggle';
+        head.appendChild(btn);
+        btn.addEventListener('click', function (event) {
+          event.stopPropagation();
+          const collapsed = !card.classList.contains('family-collapsed');
+          state.v4Collapsed[key] = collapsed;
+          card.classList.toggle('family-collapsed', collapsed);
+          btn.textContent = collapsed ? '展开全部 ▾' : '收起 ▴';
+        });
+      }
+      if (!card.querySelector('.cfg-collapsed-note')) {
+        const note = document.createElement('div');
+        note.className = 'cfg-collapsed-note';
+        note.textContent = '已收起 · 显示前 3 只核心股，点击展开全部核心 / 归位个股 / 边缘杂毛；点击股票名可跳明细';
+        card.appendChild(note);
+      }
+      const collapsed = state.v4Collapsed[key] !== undefined ? !!state.v4Collapsed[key] : true;
+      state.v4Collapsed[key] = collapsed;
+      card.classList.toggle('family-collapsed', collapsed);
+      btn.textContent = collapsed ? '展开全部 ▾' : '收起 ▴';
+    });
+  }
+
+  function v4MoreButton(kind, page, count, all) {
+    return '<div class="v4-more-row"><button type="button" class="v4-more-btn" data-v4-more="' + esc(kind) + '" data-v4-page="' + esc(page) + '" data-count="' + count + '">' +
+      (all ? '收起（前 ' + (kind === 'risk' ? 5 : kind === 'events' ? 5 : 10) + ' 条）' : '显示全部 (' + fmtInt(count) + ')') + '</button></div>';
+  }
+
+  function v4ApplyListLimit(selector, kind, page, limit, key) {
+    const nodes = Array.prototype.slice.call(document.querySelectorAll(selector));
+    if (!nodes.length) return;
+    const all = !!state.v4Collapsed[key];
+    nodes.forEach(function (el, i) { el.hidden = !all && i >= limit; });
+    const container = nodes[0].parentNode;
+    if (!container) return;
+    let row = container.querySelector(':scope > .v4-more-row[data-v4-more="' + kind + '"]');
+    if (!row) {
+      container.insertAdjacentHTML('beforeend', v4MoreButton(kind, page, nodes.length, all));
+      row = container.querySelector(':scope > .v4-more-row[data-v4-more="' + kind + '"]');
+    } else {
+      row.outerHTML = v4MoreButton(kind, page, nodes.length, all);
+    }
+  }
+
+  function v4LimitTables() {
+    Array.prototype.forEach.call(document.querySelectorAll('.page.active table'), function (table, ti) {
+      const tbody = table.querySelector('tbody');
+      if (!tbody) return;
+      const rows = Array.prototype.slice.call(tbody.querySelectorAll(':scope > tr'));
+      if (rows.length <= 5) return;
+      const pageEl = table.closest('.page');
+      const page = pageEl ? pageEl.dataset.page : 'detail';
+      const key = 'table:' + page + ':' + ti;
+      const all = !!state.v4Collapsed[key];
+      rows.forEach(function (tr, i) { tr.hidden = !all && i >= 5; });
+      const wrap = table.parentNode;
+      let row = wrap.querySelector(':scope > .v4-more-row[data-v4-more="table"]');
+      if (!row) {
+        wrap.insertAdjacentHTML('beforeend', v4MoreButton('table', page, rows.length, all));
+      } else {
+        row.outerHTML = v4MoreButton('table', page, rows.length, all);
+      }
+    });
+  }
+
+  function v4AddFootLinks() {
+    const links = {
+      'panel-ladder': { href: '#/detail', label: '查看全部连板梯队 →' },
+      'panel-broken': { href: '#/detail', label: '查看断板明细 →' },
+      'panel-core': { href: '#/themes', label: '查看全部题材核心 →' },
+      'panel-theme-pulse': { href: '#/themes', label: '查看题材页 →' },
+      'panel-rank': { href: '#/detail', label: '查看全部涨停明细 →' },
+      'panel-risk-items': { href: '#/detail', label: '按股票查看明细 →' },
+      'panel-backtest': { href: '#/signals', label: '查看信号页 →' },
+      'panel-hotrank': { href: '#/detail', label: '查看涨停明细 →' },
+      'panel-news': { href: '#/events', label: '查看事件页 →' }
+    };
+    Object.keys(links).forEach(function (id) {
+      const card = document.getElementById(id);
+      if (!card) return;
+      const pageEl = card.closest('.page');
+      const page = pageEl ? pageEl.dataset.page : '';
+      // 信号页自身的信号面板不加「查看全部信号」
+      if (page === 'signals' && id === 'panel-signals') return;
+      if (card.querySelector(':scope > .v4-foot-more')) return;
+      const foot = document.createElement('div');
+      foot.className = 'v4-foot-more';
+      foot.innerHTML = '<a href="' + links[id].href + '">' + links[id].label + '</a>';
+      card.appendChild(foot);
+    });
+    const ovSignals = document.querySelector('#page-overview .panel-signals');
+    if (ovSignals && !ovSignals.querySelector(':scope > .v4-foot-more')) {
+      const foot = document.createElement('div');
+      foot.className = 'v4-foot-more';
+      foot.innerHTML = '<a href="#/signals">查看全部信号 →</a>';
+      ovSignals.appendChild(foot);
+    }
+  }
+
+  function v4ReviewStepNav() {
+    const pageEl = document.getElementById('page-review');
+    const stepsEl = document.getElementById('review-steps');
+    if (!pageEl || !stepsEl) return;
+    const cards = Array.prototype.slice.call(stepsEl.querySelectorAll('.review-card'));
+    if (!cards.length) return;
+    cards.forEach(function (card, i) {
+      card.dataset.stepIndex = String(i + 1);
+      card.id = 'review-step-' + (i + 1);
+      card.classList.add('review-step-anchor');
+    });
+    let nav = pageEl.querySelector('.review-stepnav');
+    if (!nav) {
+      nav = document.createElement('div');
+      nav.className = 'review-stepnav';
+      nav.id = 'review-stepnav';
+      nav.setAttribute('role', 'tablist');
+      nav.setAttribute('aria-label', '复盘步骤导航');
+      const names = ['指数结构', '市场量能', '涨停温度', '涨跌分布', '题材资金', '候选榜单', '连板梯队', '核心观测'];
+      nav.innerHTML = names.map(function (name, i) {
+        return '<button type="button" class="rsn-btn" data-step="' + (i + 1) + '" role="tab">' +
+          '<span class="rsn-num">' + ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧'][i] + '</span>' + esc(name) + '</button>';
+      }).join('');
+      const head = pageEl.querySelector(':scope > .page-head');
+      if (head && head.nextSibling) pageEl.insertBefore(nav, head.nextSibling);
+      else pageEl.appendChild(nav);
+      nav.addEventListener('click', function (event) {
+        const btn = event.target && event.target.closest ? event.target.closest('.rsn-btn') : null;
+        if (!btn) return;
+        v4JumpStep(Number(btn.dataset.step));
+      });
+      if (!state.v4SpyBound) {
+        state.v4SpyBound = true;
+        window.addEventListener('scroll', v4StepSpy, { passive: true });
+      }
+    }
+    v4StepSpy();
+    v4UpdatePageHeads();
+  }
+
+  function v4JumpStep(step) {
+    const card = document.getElementById('review-step-' + step);
+    if (!card) return;
+    // 展开目标步骤
+    const toggle = card.querySelector('.v4-toggle');
+    const key = toggle && toggle.dataset.key;
+    if (toggle && key && state.v4Collapsed[key] !== false) v4SetCollapsed(card, key, false, toggle);
+    try { card.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) { card.scrollIntoView(); }
+    card.classList.add('review-flash');
+    setTimeout(function () { card.classList.remove('review-flash'); }, 900);
+    v4SetActiveStep(step);
+  }
+
+  function v4StepSpy() {
+    const pageEl = document.getElementById('page-review');
+    if (!pageEl || !pageEl.classList.contains('active')) return;
+    const cards = Array.prototype.slice.call(document.querySelectorAll('#review-steps .review-card'));
+    if (!cards.length) return;
+    let current = 1;
+    const top = 70;
+    cards.forEach(function (card, i) {
+      const rect = card.getBoundingClientRect();
+      if (rect.top <= top + 10) current = i + 1;
+    });
+    v4SetActiveStep(current);
+  }
+
+  function v4SetActiveStep(step) {
+    Array.prototype.forEach.call(document.querySelectorAll('#review-stepnav .rsn-btn'), function (btn) {
+      btn.classList.toggle('active', Number(btn.dataset.step) === step);
+      if (Number(btn.dataset.step) === step) btn.setAttribute('aria-selected', 'true');
+      else btn.removeAttribute('aria-selected');
+    });
+  }
+
+  function v4ToggleAll(page, expand) {
+    const pageEl = document.getElementById('page-' + page);
+    if (!pageEl) return;
+    Array.prototype.forEach.call(pageEl.querySelectorAll('.v4-toggle'), function (btn) {
+      const card = btn.closest('.panel, .review-card');
+      if (!card || !btn.dataset.key) return;
+      v4SetCollapsed(card, btn.dataset.key, !expand, btn);
+    });
+    Array.prototype.forEach.call(pageEl.querySelectorAll('.cfg-toggle'), function (btn) {
+      const card = btn.closest('.core-family-group');
+      if (!card) return;
+      const family = card.dataset.family || 'family';
+      state.v4Collapsed['family:' + family] = !expand;
+      card.classList.toggle('family-collapsed', !expand);
+      btn.textContent = expand ? '收起 ▴' : '展开全部 ▾';
+    });
+  }
+
+  function v4MoreHandler(btn) {
+    const kind = btn.dataset.v4More;
+    const page = btn.dataset.v4Page || (state.activePage || 'overview');
+    if (kind === 'signals') {
+      state.v4Collapsed.signalsList = !state.v4Collapsed.signalsList;
+    } else if (kind === 'events') {
+      state.v4Collapsed.eventsList = !state.v4Collapsed.eventsList;
+    } else if (kind === 'risk') {
+      state.v4Collapsed.riskList = !state.v4Collapsed.riskList;
+    } else if (kind === 'table') {
+      const key = 'table:' + page + ':0';
+      state.v4Collapsed[key] = !state.v4Collapsed[key];
+    }
+    v4AfterRender();
+  }
+
+  function v4AfterRender() {
+    if (!state.data) return;
+    v4StatusRender();
+    v4UpdatePageHeads();
+    v4ReviewStepNav();
+    v4AddPanelToggles();
+    v4AddFamilyToggles();
+    v4AddFootLinks();
+    v4LimitTables();
+    v4ApplyListLimit('#signals-body .signal-list > .signal-card, #signals-body .signal-list > .resonance-card', 'signals', 'signals', 10, 'signalsList');
+    v4ApplyListLimit('#events-body > .event-card', 'events', 'events', 5, 'eventsList');
+    v4ApplyListLimit('#risk-items-body > .risk-merged', 'risk', 'risk', 5, 'riskList');
+    v4SyncNav(state.activePage || 'overview');
+  }
+
+  function v4ToggleDrawer(open) {
+    const rail = $('side-rail');
+    const overlay = $('side-overlay');
+    const btn = $('nav-toggle');
+    if (!rail) return;
+    rail.classList.toggle('open', !!open);
+    if (overlay) overlay.hidden = !open;
+    if (btn) btn.setAttribute('aria-expanded', String(!!open));
+  }
+
+  function v4OpenSignalDrawer(card) {
+    const drawer = $('detail-drawer');
+    const backdrop = $('drawer-backdrop');
+    if (!drawer || !backdrop) return;
+    const name = card.dataset.name || ((card.querySelector('.sc-name') || {}).textContent || '').replace(/\s+/g, ' ').trim();
+    const code = card.dataset.code || '';
+    const kind = card.dataset.kind || '信号';
+    const score = card.dataset.score || '';
+    const title = $('drawer-title');
+    if (title) title.textContent = (name || '信号') + (code ? ' · ' + code : '') + ' · ' + kind;
+    const lines = Array.prototype.slice.call(card.querySelectorAll('.gates .gate, .detail-line .detail-i, .res-levels .res-level, .res-text, .sc-sub'))
+      .map(function (el) { return String(el.textContent || '').replace(/\s+/g, ' ').trim(); })
+      .filter(Boolean);
+    const body = $('drawer-body');
+    if (body) {
+      body.innerHTML = '<div class="dw-score"><span>信号评分</span><b>' + esc(score || '—') + '</b><em>' + esc(kind) + '</em></div>' +
+        lines.map(function (line) { return '<div class="dw-line">' + esc(line) + '</div>'; }).join('') +
+        '<div class="dw-hint">信号为盘后扫描结果，仅供复盘参考；点击下方按钮在涨停明细中筛选该股。</div>';
+    }
+    drawer.dataset.code = code;
+    drawer.dataset.name = name;
+    drawer.hidden = false;
+    backdrop.hidden = false;
+    document.body.classList.add('drawer-open');
+    const closeBtn = $('drawer-close');
+    if (closeBtn && closeBtn.focus) closeBtn.focus();
+  }
+
+  function v4CloseSignalDrawer() {
+    const drawer = $('detail-drawer');
+    const backdrop = $('drawer-backdrop');
+    if (drawer) drawer.hidden = true;
+    if (backdrop) backdrop.hidden = true;
+    document.body.classList.remove('drawer-open');
+  }
+
+  function v4InitShell() {
+    if (state.v4Init) return;
+    state.v4Init = true;
+    state.v4Collapsed = state.v4Collapsed || {};
+    const navToggle = $('nav-toggle');
+    if (navToggle) {
+      navToggle.addEventListener('click', function () { v4ToggleDrawer(!document.getElementById('side-rail').classList.contains('open')); });
+    }
+    const overlay = $('side-overlay');
+    if (overlay) overlay.addEventListener('click', function () { v4ToggleDrawer(false); });
+    Array.prototype.forEach.call(document.querySelectorAll('.rail-item[data-page]'), function (item) {
+      item.addEventListener('click', function () { v4ToggleDrawer(false); });
+    });
+    const railRefresh = $('rail-refresh');
+    if (railRefresh) railRefresh.addEventListener('click', function () { v4ToggleDrawer(false); startRefresh(); });
+    window.addEventListener('hashchange', function () { v4ToggleDrawer(false); });
+    const drawerClose = $('drawer-close');
+    if (drawerClose) drawerClose.addEventListener('click', v4CloseSignalDrawer);
+    const drawerBackdrop = $('drawer-backdrop');
+    if (drawerBackdrop) drawerBackdrop.addEventListener('click', v4CloseSignalDrawer);
+    const drawerGoto = $('drawer-goto');
+    if (drawerGoto) drawerGoto.addEventListener('click', function () {
+      const drawer = $('detail-drawer');
+      if (!drawer) return;
+      const code = drawer.dataset.code;
+      const name = drawer.dataset.name;
+      v4CloseSignalDrawer();
+      filterDetailByStock(code, name);
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') { v4CloseSignalDrawer(); }
+    });
+    document.addEventListener('click', function (event) {
+      const more = event.target && event.target.closest ? event.target.closest('[data-v4-more]') : null;
+      if (more) { event.preventDefault(); v4MoreHandler(more); return; }
+      const act = event.target && event.target.closest ? event.target.closest('[data-v4-act]') : null;
+      if (act) {
+        event.preventDefault();
+        v4ToggleAll(state.activePage || 'overview', act.dataset.v4Act === 'expand');
+        return;
+      }
+      const status = event.target && event.target.closest ? event.target.closest('[data-jump]') : null;
+      if (status) {
+        const page = status.dataset.jump || 'overview';
+        activatePage(page);
+        const anchor = status.dataset.anchor;
+        if (anchor) {
+          setTimeout(function () {
+            const target = document.getElementById(anchor);
+            if (target) {
+              const toggle = target.querySelector('.v4-toggle');
+              if (toggle && toggle.dataset.key && state.v4Collapsed[toggle.dataset.key] !== false) v4SetCollapsed(target, toggle.dataset.key, false, toggle);
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          }, 220);
+        }
+        return;
+      }
+      // 任意交互后延迟重算折叠/密度（筛选、切换、渲染后）
+      clearTimeout(state.v4Timer);
+      state.v4Timer = setTimeout(v4AfterRender, 120);
+    });
+    v4StatusRender();
+    v4SyncNav(state.activePage || 'overview');
+  }
+
   function bindEvents() {
+    if (typeof v4InitShell === 'function') v4InitShell();
     $('detail-body').addEventListener('click', function (event) {
       const th = event.target.closest ? event.target.closest('th[data-key]') : null;
       if (!th) return;
