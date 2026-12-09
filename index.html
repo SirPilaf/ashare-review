@@ -29,17 +29,11 @@
       </div>
     </div>
 
-    <nav class="page-tabs" id="page-tabs" aria-label="看板分区">
-      <a class="page-tab" data-page="overview" href="#/overview">总览</a>
-      <a class="page-tab" data-page="review" href="#/review">复盘</a>
-      <a class="page-tab" data-page="themes" href="#/themes">题材</a>
-      <a class="page-tab" data-page="events" href="#/events">事件</a>
-      <a class="page-tab" data-page="signals" href="#/signals">信号</a>
-      <a class="page-tab" data-page="detail" href="#/detail">明细</a>
-      <a class="page-tab" data-page="stats" href="#/stats">统计</a>
-      <a class="page-tab" data-page="risk" href="#/risk">风险</a>
-      <a class="page-tab" data-page="help" href="#/help">帮助</a>
-    </nav>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-label="打开导航菜单" aria-expanded="false" aria-controls="side-rail">☰</button>
+    <div class="h-current" id="h-current" aria-live="polite">
+      <span class="h-current-name" id="h-current-name">总览</span>
+      <span class="h-current-sub" id="h-current-sub">情绪 · 题材 · 信号</span>
+    </div>
 
     <div class="h-search" id="global-search">
       <input id="global-search-input" class="global-search-input" type="search"
@@ -56,6 +50,68 @@
     <div class="refresh-progress" id="refresh-progress" hidden aria-hidden="true"><i id="refresh-progress-fill"></i></div>
     <pre class="refresh-log" id="refresh-log" hidden></pre>
   </header>
+
+  <section class="status-strip" id="status-strip" aria-label="市场状态条">
+    <button type="button" class="status-item" data-jump="overview" title="返回总览">
+      <span class="si-label">交易日</span>
+      <span class="si-value" id="status-date">--</span>
+      <span class="si-sub" id="status-gen">--</span>
+    </button>
+    <button type="button" class="status-item" data-jump="overview" title="情绪节点 → 总览">
+      <span class="si-label">情绪节点</span>
+      <span class="si-value" id="status-stage">--</span>
+      <span class="si-sub" id="status-stage-score">--</span>
+    </button>
+    <button type="button" class="status-item" data-jump="detail" title="涨停/跌停 → 涨停明细">
+      <span class="si-label">涨停 / 跌停</span>
+      <span class="si-value" id="status-zt">--</span>
+      <span class="si-sub" id="status-dt">--</span>
+    </button>
+    <button type="button" class="status-item" data-jump="review" data-anchor="review-step-2" title="量能区间 → 复盘第②步">
+      <span class="si-label">市场量能</span>
+      <span class="si-value" id="status-amount">--</span>
+      <span class="si-sub" id="status-amount-zone">--</span>
+    </button>
+    <button type="button" class="status-item" data-jump="review" data-anchor="review-step-7" title="最高连板 → 复盘第⑦步">
+      <span class="si-label">最高连板</span>
+      <span class="si-value" id="status-maxboard">--</span>
+      <span class="si-sub" id="status-maxboard-sub">连板梯队</span>
+    </button>
+    <button type="button" class="status-item" data-jump="themes" title="主线题材 → 题材页">
+      <span class="si-label">主线题材</span>
+      <span class="si-value" id="status-mainline">--</span>
+      <span class="si-sub" id="status-mainline-sub">最强族</span>
+    </button>
+  </section>
+
+  <div class="app-body" id="app-body">
+  <aside class="side-rail" id="side-rail" aria-label="主导航">
+    <div class="rail-groups">
+      <div class="rail-group">
+        <div class="rail-group-title">每日复盘</div>
+        <a class="rail-item" data-page="overview" href="#/overview"><span class="ri-icon">◉</span>总览</a>
+        <a class="rail-item" data-page="review" href="#/review"><span class="ri-icon">▦</span>复盘</a>
+        <a class="rail-item" data-page="signals" href="#/signals"><span class="ri-icon">⚡</span>信号</a>
+      </div>
+      <div class="rail-group">
+        <div class="rail-group-title">市场研究</div>
+        <a class="rail-item" data-page="themes" href="#/themes"><span class="ri-icon">◈</span>题材</a>
+        <a class="rail-item" data-page="detail" href="#/detail"><span class="ri-icon">☰</span>明细</a>
+        <a class="rail-item" data-page="stats" href="#/stats"><span class="ri-icon">▤</span>统计</a>
+      </div>
+      <div class="rail-group">
+        <div class="rail-group-title">风险与事件</div>
+        <a class="rail-item" data-page="events" href="#/events"><span class="ri-icon">◷</span>事件</a>
+        <a class="rail-item" data-page="risk" href="#/risk"><span class="ri-icon">⚠</span>风险</a>
+      </div>
+    </div>
+    <div class="rail-foot">
+      <a class="rail-item" data-page="help" href="#/help"><span class="ri-icon">?</span>帮助</a>
+      <button type="button" class="rail-item rail-refresh" id="rail-refresh"><span class="ri-icon">⟳</span>刷新数据</button>
+      <div class="rail-footnote">快捷键 1-9 / 搜索 /</div>
+    </div>
+  </aside>
+  <div class="side-overlay" id="side-overlay" hidden></div>
 
   <main class="pages">
     <div class="error-banner" id="error-banner" role="alert" aria-live="polite" hidden></div>
@@ -562,7 +618,8 @@
               <li>龙虎榜右上切「席位胜率」：看类型胜率卡与席位排行（≥55% 红 / 45-55% 中性 / &lt;45% 绿），可按知名游资/机构/北向/高频筛选，「展开 30 条」看更多；席位表仅展示、不可点跳。</li>
               <li>核心池：总览点核心卡→明细筛该股；信号页「只看核心」默认开（记忆设置）只看龙头/核心；明细「更多字段」辨识度/韧性列与「只看核心」开关；题材页可展开各主线题材的边缘/杂毛。</li><li>弱市/冰点：核心池卡片与信号卡上的「弱市抗跌」（青）、「冰点领涨」（金）标签，对应缩量弱市抱团抗跌、冰点反转先行走出来的核心机制；hover 可看韧性分、弱市α、冰点领先具体数值。</li>
               <li>地位/卡位：核心池卡片上的地位徽章与「卡位 09:45 早封 · 开板7 · 封单质0.07」小字，说明个股在市场/题材中的地位与封板质量；明细「更多字段」可看「地位」「卡位」列，信号卡有 core_role 时显示地位小标。断板观察池点股票→明细筛选（不在涨停池则提示）。</li>
-              <li>复盘页：顶部一句话总结（风格 + 量能 + 涨停温度 + 涨跌分布），8 步卡片顺序阅读；第⑥步榜单可展开全部涨停/成交额名单，第⑧步可对照宽基 ETF 放量情况与容量核心池。</li>
+              <li>v4 布局：左侧分组导航（每日复盘 / 市场研究 / 风险与事件 + 底部帮助/刷新；移动端 ☰ 汉堡抽屉）、顶部状态条 6 项（日期 / 情绪节点 / 涨停跌停 / 量能 / 最高连板 / 主线题材，点击可跳转）；每页标题右侧「展开全部 / 收起全部」；内容卡片右上角统一「展开 ▾ / 收起 ▴」，表格默认 5 行、列表默认 5-10 条，超出显示「显示全部 (N)」；卡片底部「查看全部 →」跳转对应页；折叠状态在本次会话内记忆。</li>
+              <li>复盘页：顶部 sticky ①-⑧ 步骤导航（点击锚点跳转+高亮当前步），默认展开 ①②③、其余折叠；可用页面右侧「展开全部 / 收起全部」切换。第⑥步榜单可展开全部涨停/成交额名单，第⑧步可对照宽基 ETF 放量情况与容量核心池。</li>
               <li>风险页财经日历：按「全部/解禁/新股/财报」筛选；「重要」「关注池」高亮，财报预约醒目色。</li>
             </ul>
           </div>
@@ -570,6 +627,19 @@
       </div>
     </section>
   </main>
+  </div>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="signal-drawer" id="detail-drawer" hidden aria-label="信号详情">
+    <header class="sd-head">
+      <h3 id="drawer-title">信号详情</h3>
+      <button type="button" class="sd-close" id="drawer-close" aria-label="关闭详情">×</button>
+    </header>
+    <div class="sd-body" id="drawer-body"></div>
+    <footer class="sd-foot">
+      <button type="button" class="sd-goto" id="drawer-goto">在明细中查看该股 →</button>
+    </footer>
+  </aside>
 
   <footer class="footer">
     <div class="footer-main">
