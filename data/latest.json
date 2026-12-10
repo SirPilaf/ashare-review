@@ -1,10 +1,10 @@
 {
  "date": "2026-12-10",
- "generated_at": "2026-12-10T23:07:17",
+ "generated_at": "2026-12-10T23:40:10",
  "data_quality": {
-  "kline_stocks": 4870,
+  "kline_stocks": 4871,
   "kline_ratio": 0.9937,
-  "kline_any_stocks": 4901,
+  "kline_any_stocks": 4902,
   "pool_window": [
    "2026-11-03",
    "2026-12-10"
@@ -12,7 +12,7 @@
   "notes": [
    "成交额：最新交易日为快照精确值；历史为 成交量(股)×均价 估算（中位误差约 1.5%）",
    "成交量已按快照 amount/price 校准量纲（手/股混用修正）；极端缩量日可能误判，属已知近似",
-   "形态扫描覆盖 4870 只（需≥100 根日K）；共发出 突破 19 / 二波 2 / 低吸 10 / 共振 20 条",
+   "形态扫描覆盖 4871 只（需≥100 根日K）；共发出 突破 45 / 二波 7 / 低吸 8 / 共振 20 条",
    "炸板按「最高价触及涨停价、收盘未封住」重建（快照/日K取高），剔除 ST / 北交所，与东财涨停池同口径；2026-11-20 炸板 12 只（若含 ST 异常涨跌幅则为 24 只）",
    "行业归属：涨停池 hybk（东财行业，优先）+ industry_map（新浪行业，2994 只）兜底；无行业归属的信号题材闸为灰色",
    "本快照源未含 主力净流入/多日涨幅（pct_5d~60d）字段：amount_rank.main_inflow 为 null、位置闸的阶段涨幅由日K历史自行计算，属数据源边界",
@@ -20,12 +20,12 @@
    "同花顺/财联社口径：涨停原因、涨停类型、是否反包、连板描述取自同花顺涨停池（28 个交易日）；炸板率为同花顺真实炸板池（28 个交易日），缺失日回退日K重建；人气榜/飙升榜为最近一次抓取快照；财联社快讯取最近 20 条（152 条入库）",
    "归因口径 v1.3：行业=同花顺行业优先（sectors.source=ths-industry，涨停股行业覆盖 59/59）；题材=同花顺官方涨停板块统计优先（themes 20 条：ths-block 20 / ths-concept 0 / tencent-concept 0）；涨停股板块归因 ths_block 覆盖 33/59、ths_concepts 覆盖 52/59；themes[].member_count 为同花顺概念成分口径（成分抓取不完整，仅供参考）",
    "题材评分 v1.4：强度 = 涨停家数×3 + 连板家数×1.5 + 梯队完整度×1 + 活跃天数×0.6 + 板块涨幅×0.5；环比 delta = 与上一交易日同板块强度差（新晋题材 delta=null，is_new=true）；题材族按关键词词典归类（大主题→细分分支）；事件标签规则：并购重组/控制权变更/摘帽ST修复/业绩/订单中标/涨价/政策催化/回购增持/新股次新（同花顺涨停原因+财联社快讯文本匹配）。当日最强主题 = 芯片概念（强度 43.3，Δ-22.9）；题材族 8 个、轮动候选 2 个、事件池 7 类（A/B 级快讯 9 条）",
-   "隔夜映射 v1.5：外围行情 12 个（美股指数/半导体/特斯拉/富时A50/黄金/原油/离岸人民币）+ 映射 3 条（美股与半导体阈值、特斯拉→机器人链、A50/港股→风险偏好；2026-12-10T15:28:29）；风险雷达：公告风险规则（high=立案/监管函件/退市/重大风险；mid=异常波动/减持/解禁/质押/诉讼/业绩预警/终止），扫描范围=当日涨停+信号候选 86 只，items≤80（高风险股票 4 / 中风险股票 3，公告 43 条）；解禁数据来自东财 RPT_LIFT_STAGE（82 条，关注池 2 条）；财经日历当前仅含解禁（宏观日历暂无数据源）；涨停股关联最新风险公告 19/59 只",
+   "隔夜映射 v1.5：外围行情 12 个（美股指数/半导体/特斯拉/富时A50/黄金/原油/离岸人民币）+ 映射 3 条（美股与半导体阈值、特斯拉→机器人链、A50/港股→风险偏好；2026-12-10T15:28:29）；风险雷达：公告风险规则（high=立案/监管函件/退市/重大风险；mid=异常波动/减持/解禁/质押/诉讼/业绩预警/终止），扫描范围=当日涨停+信号候选 102 只，items≤80（高风险股票 4 / 中风险股票 3，公告 43 条）；解禁数据来自东财 RPT_LIFT_STAGE（82 条，关注池 2 条）；财经日历当前仅含解禁（宏观日历暂无数据源）；涨停股关联最新风险公告 19/59 只",
    "龙虎榜/财经日历 v1.6：龙虎榜来自东财 RPT_DAILYBILLBOARD_DETAILS：59 只上榜，净买合计 1,923,779,598 元；机构 412,208,148 / 游资 20,631，前五营业部明细按买卖两侧去重，涨停股上榜 21 只；游资识别用营业部关键词表（可扩展），拉萨席位归为 quant/散户（不计游资）；财经日历共 113 条（解禁 107 / 新股 6 / 关注池财报预约 0；宏观数据日历暂无稳定免费接口，新股/解禁时间以交易所公告为准）",
    "席位胜率 v1.7：只统计龙虎榜**买入侧**席位（跟买视角），样本=(date,code) 出现次数；次日胜率 = 买入后次日涨幅>0 的比例（后 3/5 日为对应平均涨幅）；游资标签来自营业部关键词表（启发式）；最小样本 5，窗口 60 个交易日（2026-09-10 ~ 2026-12-10）；样本（上榜天数 60 / 席位样本 7725 行 / 席位 526 个 / 达标 133 个）；按类型 5 类、胜率榜 30 条、知名游资 5 条；历史席位明细来自 scripts/backfill_lhb.py 回补（样本仍在增长，小样本胜率会波动）",
-   "辨识度核心池 v1.8（减法）：候选池=当日涨停+近10日曾涨停且今日强势(≥3%)或今日≥7%且近15日板块成员；评分维度=连板高度/题材地位/资金聚焦/封板质量/历史龙头/成交额绝对值/市场记忆；主线题材=涨停家数≥5，每题材核心≤5（core_per_theme），市场级核心≤12；tier 定义：龙头(题材第1+连板/资金领先) / 核心(题材内前几) / 边缘(有辨识度但不强) / 杂毛(过滤对象)；当日：涨停 59 + 强势 68 → 主线题材 14 个、市场核心 10 只（龙头 16 / 核心 34 / 边缘 47 / 杂毛 30）；涨停明细关联核心 59/59 只，信号中龙头/核心 15/31 条；前端「只看核心」默认开启",
-   "弱市韧性/冰点领先 v1.9（核心机制修正）：缩量弱市（黑夜）投机资金向核心聚拢抱团 → 核心更抗跌、冰点反转先走出来；放量强市（白天）核心最亮、涨幅最大。韧性分 0-12 已并入核心池总分；weak_alpha=近20日市场下跌日（上证跌≥0.3%）中个股相对指数的平均超额（%），reversal_lead=市场20日低点出现在近10日时个股自低点相对指数的超额（%）；weak_alpha≥0.3 自动加「弱市抗跌」、reversal_lead≥2 加「冰点领涨」；验证（6,848 段主升浪）：弱市同期核心超额 +1.52% vs 其余 -0.16%；冰点反转周核心 +2.20% vs -0.27%（胜率 55.9% vs 42.7%）；放量强市 +1.82% vs -0.32%、市场上涨周 +2.21% vs -0.28%。当日市场核心中 10 只带韧性分；涨停明细中「弱市抗跌」13 只、「冰点领涨」48 只",
-   "核心地位/卡位 v2.0（只加不改，方法源自淘股吧「卡位与晋级」）：role 地位标签（妖股/空间高度/总龙/情绪风标/趋势龙头/趋势中军/分支老大/权重核心/前排跟风）；卡位指标 = 首封时间 first_seal、早封 early_seal（首封≤10:00 记 True）、开板次数 open_times、封单质量 seal_quality（封单额/成交额）；评分构成 = score_base + kawei_bonus（早封+2、封单质量≥0.3 +3 / ≥0.1 +2、开板≥5 次 -1，区间[-1,5]）+ role_bonus（妖股/空间高度/总龙 +3、情绪风标/趋势龙头/趋势中军 +2、分支老大/权重核心 +1，加成上限 +8）；断板池 broken_pool = 前一日涨停→今日断板且跌幅>-5%、成交额较涨停日缩量（≤0.95 倍）、不破前一日低点（收盘≥前低×0.98），tag=良性断板；当日：市场核心中 10 只有 role；涨停明细入池股 role 覆盖 59 只；信号中带 core_role 14 条；断板池 6 只（友升股份、东方嘉盛、新泉股份、灵动股份、好当家、长虹美菱）",
+   "辨识度核心池 v1.8（减法）：候选池=当日涨停+近10日曾涨停且今日强势(≥3%)或今日≥7%且近15日板块成员；评分维度=连板高度/题材地位/资金聚焦/封板质量/历史龙头/成交额绝对值/市场记忆；主线题材=涨停家数≥5，每题材核心≤5（core_per_theme），市场级核心≤12；tier 定义：龙头(题材第1+连板/资金领先) / 核心(题材内前几) / 边缘(有辨识度但不强) / 杂毛(过滤对象)；当日：涨停 59 + 强势 68 → 主线题材 14 个、市场核心 10 只（龙头 16 / 核心 34 / 边缘 48 / 杂毛 29）；涨停明细关联核心 59/59 只，信号中龙头/核心 24/60 条；前端「只看核心」默认开启",
+   "弱市韧性/冰点领先 v1.9（核心机制修正）：缩量弱市（黑夜）投机资金向核心聚拢抱团 → 核心更抗跌、冰点反转先走出来；放量强市（白天）核心最亮、涨幅最大。韧性分 0-12 已并入核心池总分；weak_alpha=近20日市场下跌日（上证跌≥0.3%）中个股相对指数的平均超额（%），reversal_lead=市场20日低点出现在近10日时个股自低点相对指数的超额（%）；weak_alpha≥0.3 自动加「弱市抗跌」、reversal_lead≥2 加「冰点领涨」；验证（6,848 段主升浪）：弱市同期核心超额 +1.52% vs 其余 -0.16%；冰点反转周核心 +2.20% vs -0.27%（胜率 55.9% vs 42.7%）；放量强市 +1.82% vs -0.32%、市场上涨周 +2.21% vs -0.28%。当日市场核心中 10 只带韧性分；涨停明细中「弱市抗跌」13 只、「冰点领涨」49 只",
+   "核心地位/卡位 v2.0（只加不改，方法源自淘股吧「卡位与晋级」）：role 地位标签（妖股/空间高度/总龙/情绪风标/趋势龙头/趋势中军/分支老大/权重核心/前排跟风）；卡位指标 = 首封时间 first_seal、早封 early_seal（首封≤10:00 记 True）、开板次数 open_times、封单质量 seal_quality（封单额/成交额）；评分构成 = score_base + kawei_bonus（早封+2、封单质量≥0.3 +3 / ≥0.1 +2、开板≥5 次 -1，区间[-1,5]）+ role_bonus（妖股/空间高度/总龙 +3、情绪风标/趋势龙头/趋势中军 +2、分支老大/权重核心 +1，加成上限 +8）；断板池 broken_pool = 前一日涨停→今日断板且跌幅>-5%、成交额较涨停日缩量（≤0.95 倍）、不破前一日低点（收盘≥前低×0.98），tag=良性断板；当日：市场核心中 10 只有 role；涨停明细入池股 role 覆盖 59 只；信号中带 core_role 32 条；断板池 6 只（友升股份、东方嘉盛、新泉股份、灵动股份、好当家、长虹美菱）",
    "涨停池剔除了 ST（东财池口径）；2026-11-11 涨停池已按实时接口复核（82→85）",
    "行业归因：同花顺行业优先（industry_source=ths）；同花顺行业成分缺失时回退东财行业（industry_source=em），已在字段中标注来源",
    "财经日历 v3.1：窗口为近 7 日 + 未来 14 日（past=true 表示已发生，便于回溯新股/解禁）；新股/解禁/财报三类",
@@ -1808,7 +1808,7 @@
     1
    ],
    "ladder_complete": 1,
-   "amount": 60608053054.0,
+   "amount": 62428845605.0,
    "pct_chg": 2.13,
    "leader": {
     "code": "603316",
@@ -2682,7 +2682,7 @@
    "stocks": [
     {
      "code": "688797",
-     "name": null,
+     "name": "臻宝科技",
      "consecutive": 1
     },
     {
@@ -2751,7 +2751,7 @@
    ],
    "ladder_complete": 3,
    "avg_pct": 11.11,
-   "member_count": 51,
+   "member_count": 52,
    "leader": {
     "code": "002786",
     "name": "银宝山新"
@@ -2769,7 +2769,7 @@
    "stocks": [
     {
      "code": "688797",
-     "name": null,
+     "name": "臻宝科技",
      "consecutive": 1
     },
     {
@@ -3955,7 +3955,7 @@
  "families": [
   {
    "name": "AI算力/半导体",
-   "strength": 195.7,
+   "strength": 203.1,
    "delta": -22.9,
    "leader_theme": "芯片概念",
    "leader_zt": 9,
@@ -3976,6 +3976,38 @@
      "leader": {
       "code": "002786",
       "name": "银宝山新"
+     }
+    },
+    {
+     "name": "存储芯片",
+     "family": "AI算力/半导体",
+     "strength": 15.3,
+     "delta": 0.0,
+     "zt_count": 3,
+     "continuous_plate_num": null,
+     "high": null,
+     "days": null,
+     "source": "ths-concept",
+     "is_new": false,
+     "leader": {
+      "code": "603203",
+      "name": "快克智能"
+     }
+    },
+    {
+     "name": "先进封装",
+     "family": "AI算力/半导体",
+     "strength": 14.1,
+     "delta": 0.0,
+     "zt_count": 3,
+     "continuous_plate_num": null,
+     "high": null,
+     "days": null,
+     "source": "ths-concept",
+     "is_new": false,
+     "leader": {
+      "code": "688797",
+      "name": "臻宝科技"
      }
     },
     {
@@ -4008,38 +4040,6 @@
      "leader": {
       "code": "002148",
       "name": "北纬科技"
-     }
-    },
-    {
-     "name": "存储芯片",
-     "family": "AI算力/半导体",
-     "strength": 11.6,
-     "delta": 0.0,
-     "zt_count": 2,
-     "continuous_plate_num": null,
-     "high": null,
-     "days": null,
-     "source": "ths-concept",
-     "is_new": false,
-     "leader": {
-      "code": "603203",
-      "name": "快克智能"
-     }
-    },
-    {
-     "name": "先进封装",
-     "family": "AI算力/半导体",
-     "strength": 10.4,
-     "delta": 0.0,
-     "zt_count": 2,
-     "continuous_plate_num": null,
-     "high": null,
-     "days": null,
-     "source": "ths-concept",
-     "is_new": false,
-     "leader": {
-      "code": "603324",
-      "name": "盛剑科技"
      }
     },
     {
@@ -4671,8 +4671,8 @@
   },
   {
    "label": "10–20亿",
-   "count": 186,
-   "amount": 255394782168.0
+   "count": 187,
+   "amount": 257215574718.0
   },
   {
    "label": "5–10亿",
@@ -5240,6 +5240,195 @@
  "signals": {
   "breakout": [
    {
+    "code": "000799",
+    "name": "酒鬼酒",
+    "score": 95,
+    "industry": "白酒Ⅱ",
+    "close": 35.04,
+    "pct_chg": 10.02,
+    "consecutive": 1,
+    "gates": [
+     {
+      "key": "volume",
+      "label": "量能闸",
+      "status": "green",
+      "text": "放量 2.5 倍（5日均量）（10日均量 2.6 倍），量能配合"
+     },
+     {
+      "key": "resonance",
+      "label": "共振闸",
+      "status": "green",
+      "text": "板块「白酒Ⅱ」今日 2 家涨停（最高 1 板），板块共振"
+     },
+     {
+      "key": "position",
+      "label": "位置闸",
+      "status": "green",
+      "text": "低位突破（超出 0.7%）"
+     },
+     {
+      "key": "theme",
+      "label": "题材闸",
+      "status": "green",
+      "text": "「白酒概念」题材发酵：今日 4 家涨停，平均 +3.1%（强于全市场中位 +1.8%）"
+     },
+     {
+      "key": "confirm",
+      "label": "确认闸",
+      "status": "gray",
+      "text": "待次日确认：不跌回前高/平台之下"
+     }
+    ],
+    "detail": {
+     "industry_source": "em",
+     "pct": 10.0157,
+     "close": 35.04,
+     "breakout_kind": "低位突破",
+     "squeeze": false,
+     "prior_high": 34.78,
+     "distance_to_high": 0.0075,
+     "volume_ratio": 2.5114,
+     "volume_ratio_10": 2.582,
+     "ma20": 31.6063,
+     "ma60": 34.609,
+     "above_ma60": true,
+     "pct_5d": 11.9131,
+     "pct_20d": 1.979,
+     "vol_ma5": 8433975.4,
+     "pct_20d_hist": 1.979,
+     "pct_60d_hist": -10.4523
+    },
+    "core_tier": "杂毛",
+    "core_score": 30.0,
+    "core_role": "前排跟风"
+   },
+   {
+    "code": "002159",
+    "name": "三特索道",
+    "score": 95,
+    "industry": "酒店旅游",
+    "close": 13.54,
+    "pct_chg": 4.15,
+    "consecutive": 0,
+    "gates": [
+     {
+      "key": "volume",
+      "label": "量能闸",
+      "status": "green",
+      "text": "放量 2.9 倍（5日均量）（10日均量 3.0 倍），量能配合"
+     },
+     {
+      "key": "resonance",
+      "label": "共振闸",
+      "status": "green",
+      "text": "行业「酒店旅游」平均 +4.92%（全市场前 2%），板块同步走强"
+     },
+     {
+      "key": "position",
+      "label": "位置闸",
+      "status": "green",
+      "text": "平台突破（超出 0.9%）"
+     },
+     {
+      "key": "theme",
+      "label": "题材闸",
+      "status": "green",
+      "text": "「冰雪产业」题材发酵：今日 4 家涨停，平均 +3.3%（强于全市场中位 +2.0%）"
+     },
+     {
+      "key": "confirm",
+      "label": "确认闸",
+      "status": "gray",
+      "text": "待次日确认：不跌回前高/平台之下"
+     }
+    ],
+    "detail": {
+     "industry_source": "sina",
+     "pct": 4.1538,
+     "close": 13.54,
+     "breakout_kind": "平台突破",
+     "squeeze": false,
+     "prior_high": 13.42,
+     "distance_to_high": 0.0089,
+     "volume_ratio": 2.9059,
+     "volume_ratio_10": 2.9623,
+     "ma20": 12.5732,
+     "ma60": 13.0061,
+     "above_ma60": true,
+     "pct_5d": 6.5303,
+     "pct_20d": 2.6535,
+     "vol_ma5": 2351800.6,
+     "pct_20d_hist": 2.6535,
+     "pct_60d_hist": -4.3785
+    },
+    "core_tier": "未入池",
+    "core_score": null,
+    "core_role": null
+   },
+   {
+    "code": "002570",
+    "name": "贝因美",
+    "score": 95,
+    "industry": "饮料乳品",
+    "close": 4.83,
+    "pct_chg": 10.02,
+    "consecutive": 1,
+    "gates": [
+     {
+      "key": "volume",
+      "label": "量能闸",
+      "status": "green",
+      "text": "放量 2.2 倍（5日均量）（10日均量 2.9 倍），量能配合"
+     },
+     {
+      "key": "resonance",
+      "label": "共振闸",
+      "status": "green",
+      "text": "板块「饮料乳品」今日 2 家涨停（最高 1 板），板块共振"
+     },
+     {
+      "key": "position",
+      "label": "位置闸",
+      "status": "green",
+      "text": "平台突破（超出 3.0%）"
+     },
+     {
+      "key": "theme",
+      "label": "题材闸",
+      "status": "green",
+      "text": "「DeepSeek概念」题材活跃：今日 6 家涨停，最高 3天2板，活跃 7 天"
+     },
+     {
+      "key": "confirm",
+      "label": "确认闸",
+      "status": "gray",
+      "text": "待次日确认：不跌回前高/平台之下"
+     }
+    ],
+    "detail": {
+     "industry_source": "em",
+     "pct": 10.0228,
+     "close": 4.83,
+     "breakout_kind": "平台突破",
+     "squeeze": false,
+     "prior_high": 4.69,
+     "distance_to_high": 0.0299,
+     "volume_ratio": 2.2282,
+     "volume_ratio_10": 2.8683,
+     "ma20": 4.2274,
+     "ma60": 4.3071,
+     "above_ma60": true,
+     "pct_5d": 14.1844,
+     "pct_20d": 15.5502,
+     "vol_ma5": 42448066.2,
+     "pct_20d_hist": 15.5502,
+     "pct_60d_hist": 1.4706
+    },
+    "core_tier": "核心",
+    "core_score": 60.0,
+    "core_role": "分支老大"
+   },
+   {
     "code": "600198",
     "name": "大唐电信",
     "score": 95,
@@ -5301,6 +5490,132 @@
     "core_tier": "龙头",
     "core_score": 72.6,
     "core_role": "分支老大"
+   },
+   {
+    "code": "600779",
+    "name": "水井坊",
+    "score": 95,
+    "industry": "酿酒行业",
+    "close": 28.01,
+    "pct_chg": 7.03,
+    "consecutive": 0,
+    "gates": [
+     {
+      "key": "volume",
+      "label": "量能闸",
+      "status": "green",
+      "text": "放量 1.9 倍（5日均量）（10日均量 2.0 倍），量能配合"
+     },
+     {
+      "key": "resonance",
+      "label": "共振闸",
+      "status": "green",
+      "text": "行业「酿酒行业」平均 +3.46%（全市场前 4%），板块同步走强"
+     },
+     {
+      "key": "position",
+      "label": "位置闸",
+      "status": "green",
+      "text": "平台突破（超出 0.1%）"
+     },
+     {
+      "key": "theme",
+      "label": "题材闸",
+      "status": "green",
+      "text": "「白酒概念」题材发酵：今日 4 家涨停，平均 +3.1%（强于全市场中位 +1.8%）"
+     },
+     {
+      "key": "confirm",
+      "label": "确认闸",
+      "status": "gray",
+      "text": "待次日确认：不跌回前高/平台之下"
+     }
+    ],
+    "detail": {
+     "industry_source": "sina",
+     "pct": 7.031,
+     "close": 28.01,
+     "breakout_kind": "平台突破",
+     "squeeze": false,
+     "prior_high": 27.98,
+     "distance_to_high": 0.0011,
+     "volume_ratio": 1.9168,
+     "volume_ratio_10": 2.0119,
+     "ma20": 26.0758,
+     "ma60": 26.3959,
+     "above_ma60": true,
+     "pct_5d": 9.2008,
+     "pct_20d": 2.3009,
+     "vol_ma5": 6767562.6,
+     "pct_20d_hist": 2.3009,
+     "pct_60d_hist": 2.9779
+    },
+    "core_tier": "未入池",
+    "core_score": null,
+    "core_role": null
+   },
+   {
+    "code": "601888",
+    "name": "XD中国中",
+    "score": 95,
+    "industry": "酒店旅游",
+    "close": 53.78,
+    "pct_chg": 5.93,
+    "consecutive": 0,
+    "gates": [
+     {
+      "key": "volume",
+      "label": "量能闸",
+      "status": "green",
+      "text": "放量 2.8 倍（5日均量）（10日均量 2.7 倍），量能配合"
+     },
+     {
+      "key": "resonance",
+      "label": "共振闸",
+      "status": "green",
+      "text": "行业「酒店旅游」平均 +4.92%（全市场前 2%），板块同步走强"
+     },
+     {
+      "key": "position",
+      "label": "位置闸",
+      "status": "green",
+      "text": "平台突破（超出 2.9%）"
+     },
+     {
+      "key": "theme",
+      "label": "题材闸",
+      "status": "green",
+      "text": "「免税店」题材成立：今日 2 家涨停，平均 +3.3%（相对 +2.0%）"
+     },
+     {
+      "key": "confirm",
+      "label": "确认闸",
+      "status": "gray",
+      "text": "待次日确认：不跌回前高/平台之下"
+     }
+    ],
+    "detail": {
+     "industry_source": "sina",
+     "pct": 5.9287,
+     "close": 53.78,
+     "breakout_kind": "平台突破",
+     "squeeze": false,
+     "prior_high": 52.26,
+     "distance_to_high": 0.0291,
+     "volume_ratio": 2.8361,
+     "volume_ratio_10": 2.7433,
+     "ma20": 50.5616,
+     "ma60": 50.9966,
+     "above_ma60": true,
+     "pct_5d": 8.1657,
+     "pct_20d": 4.3664,
+     "vol_ma5": 16774886.2,
+     "pct_20d_hist": 4.3664,
+     "pct_60d_hist": 0.0744
+    },
+    "core_tier": "未入池",
+    "core_score": null,
+    "core_role": null
    },
    {
     "code": "603166",
@@ -5396,7 +5711,7 @@
       "key": "theme",
       "label": "题材闸",
       "status": "green",
-      "text": "「芯片概念」题材发酵：今日 5 家涨停，平均 +2.1%（强于全市场中位 +0.8%）"
+      "text": "「芯片概念」题材发酵：今日 6 家涨停，平均 +2.6%（强于全市场中位 +1.3%）"
      },
      {
       "key": "confirm",
@@ -5492,6 +5807,69 @@
     "core_role": null
    },
    {
+    "code": "600830",
+    "name": "香溢融通",
+    "score": 87,
+    "industry": "金融行业",
+    "close": 8.18,
+    "pct_chg": 5.96,
+    "consecutive": 0,
+    "gates": [
+     {
+      "key": "volume",
+      "label": "量能闸",
+      "status": "green",
+      "text": "放量 2.1 倍（5日均量）（10日均量 2.3 倍），量能配合"
+     },
+     {
+      "key": "resonance",
+      "label": "共振闸",
+      "status": "yellow",
+      "text": "行业「金融行业」平均 +0.71%，同步性一般"
+     },
+     {
+      "key": "position",
+      "label": "位置闸",
+      "status": "green",
+      "text": "低位突破（超出 3.4%）"
+     },
+     {
+      "key": "theme",
+      "label": "题材闸",
+      "status": "green",
+      "text": "「化债概念(AMC概念)」题材成立：今日 2 家涨停，平均 +2.9%（相对 +1.6%）"
+     },
+     {
+      "key": "confirm",
+      "label": "确认闸",
+      "status": "gray",
+      "text": "待次日确认：不跌回前高/平台之下"
+     }
+    ],
+    "detail": {
+     "industry_source": "sina",
+     "pct": 5.9585,
+     "close": 8.18,
+     "breakout_kind": "低位突破",
+     "squeeze": false,
+     "prior_high": 7.91,
+     "distance_to_high": 0.0341,
+     "volume_ratio": 2.1163,
+     "volume_ratio_10": 2.3393,
+     "ma20": 7.3342,
+     "ma60": 7.9731,
+     "above_ma60": true,
+     "pct_5d": 9.7987,
+     "pct_20d": 4.6036,
+     "vol_ma5": 6585954.6,
+     "pct_20d_hist": 4.6036,
+     "pct_60d_hist": -10.2086
+    },
+    "core_tier": "未入池",
+    "core_score": null,
+    "core_role": null
+   },
+   {
     "code": "603025",
     "name": "大豪科技",
     "score": 87,
@@ -5555,6 +5933,258 @@
     "core_role": "前排跟风"
    },
    {
+    "code": "603360",
+    "name": "百傲化学",
+    "score": 87,
+    "industry": "农化制品",
+    "close": 12.49,
+    "pct_chg": 10.04,
+    "consecutive": 3,
+    "gates": [
+     {
+      "key": "volume",
+      "label": "量能闸",
+      "status": "green",
+      "text": "放量 2.5 倍（5日均量）（10日均量 2.0 倍），量能配合"
+     },
+     {
+      "key": "resonance",
+      "label": "共振闸",
+      "status": "yellow",
+      "text": "板块「农化制品」今日仅 1 家涨停，共振一般"
+     },
+     {
+      "key": "position",
+      "label": "位置闸",
+      "status": "green",
+      "text": "低位突破（超出 2.8%）"
+     },
+     {
+      "key": "theme",
+      "label": "题材闸",
+      "status": "green",
+      "text": "「芯片概念」主线题材（板块第 2）：今日 9 家涨停、4 家连板，最高 3天3板，活跃 11 天"
+     },
+     {
+      "key": "confirm",
+      "label": "确认闸",
+      "status": "gray",
+      "text": "待次日确认：不跌回前高/平台之下"
+     }
+    ],
+    "detail": {
+     "industry_source": "em",
+     "pct": 10.0441,
+     "close": 12.49,
+     "breakout_kind": "低位突破",
+     "squeeze": false,
+     "prior_high": 12.15,
+     "distance_to_high": 0.028,
+     "volume_ratio": 2.5004,
+     "volume_ratio_10": 1.9752,
+     "ma20": 10.3395,
+     "ma60": 11.0495,
+     "above_ma60": true,
+     "pct_5d": 8.9878,
+     "pct_20d": 22.2114,
+     "vol_ma5": 33546696.4,
+     "pct_20d_hist": 22.2114,
+     "pct_60d_hist": -6.3718
+    },
+    "core_tier": "边缘",
+    "core_score": 49.5,
+    "core_role": "前排跟风"
+   },
+   {
+    "code": "688072",
+    "name": "拓荆科技",
+    "score": 87,
+    "industry": "半导体",
+    "close": 655.11,
+    "pct_chg": 5.32,
+    "consecutive": 0,
+    "gates": [
+     {
+      "key": "volume",
+      "label": "量能闸",
+      "status": "green",
+      "text": "放量 1.9 倍（5日均量）（10日均量 1.8 倍），量能配合"
+     },
+     {
+      "key": "resonance",
+      "label": "共振闸",
+      "status": "green",
+      "text": "板块「半导体」今日 2 家涨停（最高 3 板），板块共振"
+     },
+     {
+      "key": "position",
+      "label": "位置闸",
+      "status": "green",
+      "text": "低位突破（超出 3.3%）"
+     },
+     {
+      "key": "theme",
+      "label": "题材闸",
+      "status": "yellow",
+      "text": "「国家大基金持股」仅 1 家涨停（个股行为），题材未形成合力"
+     },
+     {
+      "key": "confirm",
+      "label": "确认闸",
+      "status": "gray",
+      "text": "待次日确认：不跌回前高/平台之下"
+     }
+    ],
+    "detail": {
+     "industry_source": "em",
+     "pct": 5.3232,
+     "close": 655.11,
+     "breakout_kind": "低位突破",
+     "squeeze": false,
+     "prior_high": 634.45,
+     "distance_to_high": 0.0326,
+     "volume_ratio": 1.9083,
+     "volume_ratio_10": 1.8048,
+     "ma20": 549.3526,
+     "ma60": 569.0236,
+     "above_ma60": true,
+     "pct_5d": 9.5502,
+     "pct_20d": 27.7491,
+     "vol_ma5": 6104029.8876,
+     "pct_20d_hist": 27.7491,
+     "pct_60d_hist": 3.7913
+    },
+    "core_tier": "核心",
+    "core_score": 67.2,
+    "core_role": "趋势中军"
+   },
+   {
+    "code": "002104",
+    "name": "恒宝股份",
+    "score": 85,
+    "industry": "通信设备",
+    "close": 11.19,
+    "pct_chg": 10.03,
+    "consecutive": 1,
+    "gates": [
+     {
+      "key": "volume",
+      "label": "量能闸",
+      "status": "yellow",
+      "text": "缩量突破 1.13 倍（10日均量 1.6 倍），量能未放大需次日确认"
+     },
+     {
+      "key": "resonance",
+      "label": "共振闸",
+      "status": "green",
+      "text": "板块「通信设备」今日 2 家涨停（最高 2 板），板块共振"
+     },
+     {
+      "key": "position",
+      "label": "位置闸",
+      "status": "green",
+      "text": "低位突破（超出 3.4%）"
+     },
+     {
+      "key": "theme",
+      "label": "题材闸",
+      "status": "green",
+      "text": "「芯片概念」主线题材（板块第 2）：今日 9 家涨停、4 家连板，最高 3天3板，活跃 11 天"
+     },
+     {
+      "key": "confirm",
+      "label": "确认闸",
+      "status": "gray",
+      "text": "待次日确认：不跌回前高/平台之下"
+     }
+    ],
+    "detail": {
+     "industry_source": "em",
+     "pct": 10.0295,
+     "close": 11.19,
+     "breakout_kind": "低位突破",
+     "squeeze": true,
+     "prior_high": 10.82,
+     "distance_to_high": 0.0342,
+     "volume_ratio": 1.1271,
+     "volume_ratio_10": 1.6369,
+     "ma20": 8.8937,
+     "ma60": 9.7715,
+     "above_ma60": true,
+     "pct_5d": 18.1626,
+     "pct_20d": 21.3666,
+     "vol_ma5": 115785959.8,
+     "pct_20d_hist": 21.3666,
+     "pct_60d_hist": -13.1211
+    },
+    "core_tier": "核心",
+    "core_score": 52.5,
+    "core_role": "前排跟风"
+   },
+   {
+    "code": "002123",
+    "name": "梦网科技",
+    "score": 85,
+    "industry": "通信服务",
+    "close": 8.13,
+    "pct_chg": 10.01,
+    "consecutive": 1,
+    "gates": [
+     {
+      "key": "volume",
+      "label": "量能闸",
+      "status": "yellow",
+      "text": "缩量突破 0.86 倍（10日均量 1.0 倍），量能未放大需次日确认"
+     },
+     {
+      "key": "resonance",
+      "label": "共振闸",
+      "status": "green",
+      "text": "板块「通信服务」今日 3 家涨停（最高 3 板），板块共振"
+     },
+     {
+      "key": "position",
+      "label": "位置闸",
+      "status": "green",
+      "text": "缩量突破（超出 3.6%）"
+     },
+     {
+      "key": "theme",
+      "label": "题材闸",
+      "status": "green",
+      "text": "「一带一路」主线题材（板块第 3）：今日 9 家涨停、6 家连板，最高 3天2板，活跃 5 天"
+     },
+     {
+      "key": "confirm",
+      "label": "确认闸",
+      "status": "gray",
+      "text": "待次日确认：不跌回前高/平台之下"
+     }
+    ],
+    "detail": {
+     "industry_source": "em",
+     "pct": 10.0135,
+     "close": 8.13,
+     "breakout_kind": "缩量突破",
+     "squeeze": true,
+     "prior_high": 7.85,
+     "distance_to_high": 0.0357,
+     "volume_ratio": 0.8619,
+     "volume_ratio_10": 0.9602,
+     "ma20": 6.9584,
+     "ma60": 7.3853,
+     "above_ma60": true,
+     "pct_5d": 11.2175,
+     "pct_20d": 10.0135,
+     "vol_ma5": 29533522.4,
+     "pct_20d_hist": 10.0135,
+     "pct_60d_hist": 1.4981
+    },
+    "core_tier": "核心",
+    "core_score": 61.0,
+    "core_role": "分支老大"
+   },
+   {
     "code": "002248",
     "name": "华东数控",
     "score": 85,
@@ -5615,6 +6245,132 @@
     },
     "core_tier": "边缘",
     "core_score": 39.0,
+    "core_role": "前排跟风"
+   },
+   {
+    "code": "600702",
+    "name": "舍得酒业",
+    "score": 85,
+    "industry": "白酒Ⅱ",
+    "close": 34.45,
+    "pct_chg": 9.99,
+    "consecutive": 1,
+    "gates": [
+     {
+      "key": "volume",
+      "label": "量能闸",
+      "status": "yellow",
+      "text": "缩量突破 0.93 倍（10日均量 1.0 倍），量能未放大需次日确认"
+     },
+     {
+      "key": "resonance",
+      "label": "共振闸",
+      "status": "green",
+      "text": "板块「白酒Ⅱ」今日 2 家涨停（最高 1 板），板块共振"
+     },
+     {
+      "key": "position",
+      "label": "位置闸",
+      "status": "green",
+      "text": "缩量突破（超出 3.7%）"
+     },
+     {
+      "key": "theme",
+      "label": "题材闸",
+      "status": "green",
+      "text": "「西部大开发」主线题材（板块第 1）：今日 11 家涨停、4 家连板，最高 3天2板，活跃 1 天"
+     },
+     {
+      "key": "confirm",
+      "label": "确认闸",
+      "status": "gray",
+      "text": "待次日确认：不跌回前高/平台之下"
+     }
+    ],
+    "detail": {
+     "industry_source": "em",
+     "pct": 9.9936,
+     "close": 34.45,
+     "breakout_kind": "缩量突破",
+     "squeeze": true,
+     "prior_high": 33.22,
+     "distance_to_high": 0.037,
+     "volume_ratio": 0.9325,
+     "volume_ratio_10": 1.0333,
+     "ma20": 30.0874,
+     "ma60": 31.7795,
+     "above_ma60": true,
+     "pct_5d": 16.4638,
+     "pct_20d": 6.9876,
+     "vol_ma5": 11250190.0,
+     "pct_20d_hist": 6.9876,
+     "pct_60d_hist": -3.9855
+    },
+    "core_tier": "核心",
+    "core_score": 56.5,
+    "core_role": "前排跟风"
+   },
+   {
+    "code": "000978",
+    "name": "桂林旅游",
+    "score": 83,
+    "industry": "旅游及景",
+    "close": 6.79,
+    "pct_chg": 10.05,
+    "consecutive": 1,
+    "gates": [
+     {
+      "key": "volume",
+      "label": "量能闸",
+      "status": "green",
+      "text": "放量 2.4 倍（5日均量）（10日均量 3.3 倍），量能配合"
+     },
+     {
+      "key": "resonance",
+      "label": "共振闸",
+      "status": "green",
+      "text": "板块「旅游及景」今日 6 家涨停（最高 2 板），板块共振"
+     },
+     {
+      "key": "position",
+      "label": "位置闸",
+      "status": "yellow",
+      "text": "低位突破（超出 5.3%）"
+     },
+     {
+      "key": "theme",
+      "label": "题材闸",
+      "status": "green",
+      "text": "「西部大开发」主线题材（板块第 1）：今日 11 家涨停、4 家连板，最高 3天2板，活跃 1 天"
+     },
+     {
+      "key": "confirm",
+      "label": "确认闸",
+      "status": "gray",
+      "text": "待次日确认：不跌回前高/平台之下"
+     }
+    ],
+    "detail": {
+     "industry_source": "em",
+     "pct": 10.0486,
+     "close": 6.79,
+     "breakout_kind": "低位突破",
+     "squeeze": false,
+     "prior_high": 6.45,
+     "distance_to_high": 0.0527,
+     "volume_ratio": 2.4376,
+     "volume_ratio_10": 3.2745,
+     "ma20": 5.7947,
+     "ma60": 6.6866,
+     "above_ma60": true,
+     "pct_5d": 15.4762,
+     "pct_20d": 8.9888,
+     "vol_ma5": 28663852.2,
+     "pct_20d_hist": 8.9888,
+     "pct_60d_hist": -22.9285
+    },
+    "core_tier": "边缘",
+    "core_score": 43.0,
     "core_role": "前排跟风"
    },
    {
@@ -5807,6 +6563,69 @@
     "core_role": null
    },
    {
+    "code": "301073",
+    "name": "君亭酒店",
+    "score": 83,
+    "industry": "—",
+    "close": 16.67,
+    "pct_chg": 5.31,
+    "consecutive": 0,
+    "gates": [
+     {
+      "key": "volume",
+      "label": "量能闸",
+      "status": "green",
+      "text": "放量 2.5 倍（5日均量）（10日均量 3.3 倍），量能配合"
+     },
+     {
+      "key": "resonance",
+      "label": "共振闸",
+      "status": "gray",
+      "text": "无行业归属数据，无法判断板块共振"
+     },
+     {
+      "key": "position",
+      "label": "位置闸",
+      "status": "green",
+      "text": "低位突破（超出 0.5%）"
+     },
+     {
+      "key": "theme",
+      "label": "题材闸",
+      "status": "green",
+      "text": "「预制菜」题材成立：今日 2 家涨停，平均 +3.2%（相对 +1.9%）"
+     },
+     {
+      "key": "confirm",
+      "label": "确认闸",
+      "status": "gray",
+      "text": "待次日确认：不跌回前高/平台之下"
+     }
+    ],
+    "detail": {
+     "industry_source": null,
+     "pct": 5.3064,
+     "close": 16.67,
+     "breakout_kind": "低位突破",
+     "squeeze": false,
+     "prior_high": 16.59,
+     "distance_to_high": 0.0048,
+     "volume_ratio": 2.52,
+     "volume_ratio_10": 3.2524,
+     "ma20": 14.7205,
+     "ma60": 16.1359,
+     "above_ma60": true,
+     "pct_5d": 13.1704,
+     "pct_20d": 3.2838,
+     "vol_ma5": 8428278.6,
+     "pct_20d_hist": 3.2838,
+     "pct_60d_hist": -17.7196
+    },
+    "core_tier": "未入池",
+    "core_score": null,
+    "core_role": null
+   },
+   {
     "code": "600258",
     "name": "首旅酒店",
     "score": 83,
@@ -5870,6 +6689,384 @@
     "core_role": null
    },
    {
+    "code": "603173",
+    "name": "福斯达",
+    "score": 83,
+    "industry": "—",
+    "close": 34.58,
+    "pct_chg": 6.2,
+    "consecutive": 0,
+    "gates": [
+     {
+      "key": "volume",
+      "label": "量能闸",
+      "status": "green",
+      "text": "放量 2.4 倍（5日均量）（10日均量 2.3 倍），量能配合"
+     },
+     {
+      "key": "resonance",
+      "label": "共振闸",
+      "status": "gray",
+      "text": "无行业归属数据，无法判断板块共振"
+     },
+     {
+      "key": "position",
+      "label": "位置闸",
+      "status": "green",
+      "text": "平台突破（超出 1.8%）"
+     },
+     {
+      "key": "theme",
+      "label": "题材闸",
+      "status": "green",
+      "text": "「长三角一体化」题材成立：今日 2 家涨停，平均 +1.4%（相对 +0.1%）"
+     },
+     {
+      "key": "confirm",
+      "label": "确认闸",
+      "status": "gray",
+      "text": "待次日确认：不跌回前高/平台之下"
+     }
+    ],
+    "detail": {
+     "industry_source": null,
+     "pct": 6.2039,
+     "close": 34.58,
+     "breakout_kind": "平台突破",
+     "squeeze": false,
+     "prior_high": 33.96,
+     "distance_to_high": 0.0183,
+     "volume_ratio": 2.3711,
+     "volume_ratio_10": 2.3346,
+     "ma20": 31.1295,
+     "ma60": 30.7746,
+     "above_ma60": true,
+     "pct_5d": 3.471,
+     "pct_20d": 6.8603,
+     "vol_ma5": 1356980.0,
+     "pct_20d_hist": 6.8603,
+     "pct_60d_hist": 13.7126
+    },
+    "core_tier": "未入池",
+    "core_score": null,
+    "core_role": null
+   },
+   {
+    "code": "603402",
+    "name": "陕西旅游",
+    "score": 83,
+    "industry": "旅游及景",
+    "close": 56.99,
+    "pct_chg": 9.93,
+    "consecutive": 0,
+    "gates": [
+     {
+      "key": "volume",
+      "label": "量能闸",
+      "status": "green",
+      "text": "放量 3.0 倍（5日均量）（10日均量 3.6 倍），量能配合"
+     },
+     {
+      "key": "resonance",
+      "label": "共振闸",
+      "status": "green",
+      "text": "板块「旅游及景」今日 6 家涨停（最高 2 板），板块共振"
+     },
+     {
+      "key": "position",
+      "label": "位置闸",
+      "status": "green",
+      "text": "低位突破（超出 3.3%）"
+     },
+     {
+      "key": "theme",
+      "label": "题材闸",
+      "status": "gray",
+      "text": "无题材归属数据，无法判定题材共振"
+     },
+     {
+      "key": "confirm",
+      "label": "确认闸",
+      "status": "gray",
+      "text": "待次日确认：不跌回前高/平台之下"
+     }
+    ],
+    "detail": {
+     "industry_source": "em",
+     "pct": 9.9344,
+     "close": 56.99,
+     "breakout_kind": "低位突破",
+     "squeeze": false,
+     "prior_high": 55.19,
+     "distance_to_high": 0.0326,
+     "volume_ratio": 3.0433,
+     "volume_ratio_10": 3.5555,
+     "ma20": 48.5095,
+     "ma60": 54.0917,
+     "above_ma60": true,
+     "pct_5d": 17.821,
+     "pct_20d": 5.6544,
+     "vol_ma5": 1952308.4,
+     "pct_20d_hist": 5.6544,
+     "pct_60d_hist": -18.1531
+    },
+    "core_tier": "未入池",
+    "core_score": null,
+    "core_role": null
+   },
+   {
+    "code": "000430",
+    "name": "张家界",
+    "score": 81,
+    "industry": "旅游及景",
+    "close": 6.26,
+    "pct_chg": 10.02,
+    "consecutive": 1,
+    "gates": [
+     {
+      "key": "volume",
+      "label": "量能闸",
+      "status": "yellow",
+      "text": "放量 4.7 倍（10日均量 5.5 倍），异常巨量需防出货"
+     },
+     {
+      "key": "resonance",
+      "label": "共振闸",
+      "status": "green",
+      "text": "板块「旅游及景」今日 6 家涨停（最高 2 板），板块共振"
+     },
+     {
+      "key": "position",
+      "label": "位置闸",
+      "status": "green",
+      "text": "低位突破（超出 1.5%）"
+     },
+     {
+      "key": "theme",
+      "label": "题材闸",
+      "status": "green",
+      "text": "「旅游概念」题材活跃：今日 6 家涨停，最高 2天2板，活跃 1 天"
+     },
+     {
+      "key": "confirm",
+      "label": "确认闸",
+      "status": "gray",
+      "text": "待次日确认：不跌回前高/平台之下"
+     }
+    ],
+    "detail": {
+     "industry_source": "em",
+     "pct": 10.0176,
+     "close": 6.26,
+     "breakout_kind": "低位突破",
+     "squeeze": false,
+     "prior_high": 6.17,
+     "distance_to_high": 0.0146,
+     "volume_ratio": 4.6982,
+     "volume_ratio_10": 5.4992,
+     "ma20": 5.53,
+     "ma60": 6.1571,
+     "above_ma60": true,
+     "pct_5d": 13.8182,
+     "pct_20d": 3.3003,
+     "vol_ma5": 9077917.6,
+     "pct_20d_hist": 3.3003,
+     "pct_60d_hist": -19.1214
+    },
+    "core_tier": "杂毛",
+    "core_score": 30.0,
+    "core_role": "前排跟风"
+   },
+   {
+    "code": "002627",
+    "name": "三峡旅游",
+    "score": 79,
+    "industry": "交通运输",
+    "close": 6.85,
+    "pct_chg": 4.74,
+    "consecutive": 0,
+    "gates": [
+     {
+      "key": "volume",
+      "label": "量能闸",
+      "status": "green",
+      "text": "放量 1.8 倍（5日均量）（10日均量 1.8 倍），量能配合"
+     },
+     {
+      "key": "resonance",
+      "label": "共振闸",
+      "status": "yellow",
+      "text": "行业「交通运输」平均 +1.11%，同步性一般"
+     },
+     {
+      "key": "position",
+      "label": "位置闸",
+      "status": "green",
+      "text": "平台突破（超出 2.5%）"
+     },
+     {
+      "key": "theme",
+      "label": "题材闸",
+      "status": "yellow",
+      "text": "「特色小镇」仅 1 家涨停（个股行为），题材未形成合力"
+     },
+     {
+      "key": "confirm",
+      "label": "确认闸",
+      "status": "gray",
+      "text": "待次日确认：不跌回前高/平台之下"
+     }
+    ],
+    "detail": {
+     "industry_source": "sina",
+     "pct": 4.7401,
+     "close": 6.85,
+     "breakout_kind": "平台突破",
+     "squeeze": false,
+     "prior_high": 6.68,
+     "distance_to_high": 0.0254,
+     "volume_ratio": 1.8475,
+     "volume_ratio_10": 1.842,
+     "ma20": 6.3411,
+     "ma60": 6.4846,
+     "above_ma60": true,
+     "pct_5d": 7.0312,
+     "pct_20d": 7.3668,
+     "vol_ma5": 10380473.0,
+     "pct_20d_hist": 7.3668,
+     "pct_60d_hist": -5.1247
+    },
+    "core_tier": "未入池",
+    "core_score": null,
+    "core_role": null
+   },
+   {
+    "code": "600315",
+    "name": "上海家化",
+    "score": 79,
+    "industry": "化工行业",
+    "close": 18.39,
+    "pct_chg": 6.36,
+    "consecutive": 0,
+    "gates": [
+     {
+      "key": "volume",
+      "label": "量能闸",
+      "status": "green",
+      "text": "放量 1.8 倍（5日均量）（10日均量 2.3 倍），量能配合"
+     },
+     {
+      "key": "resonance",
+      "label": "共振闸",
+      "status": "yellow",
+      "text": "行业「化工行业」平均 +1.12%，同步性一般"
+     },
+     {
+      "key": "position",
+      "label": "位置闸",
+      "status": "green",
+      "text": "平台突破（超出 1.7%）"
+     },
+     {
+      "key": "theme",
+      "label": "题材闸",
+      "status": "yellow",
+      "text": "「消毒剂」仅 1 家涨停（个股行为），题材未形成合力"
+     },
+     {
+      "key": "confirm",
+      "label": "确认闸",
+      "status": "gray",
+      "text": "待次日确认：不跌回前高/平台之下"
+     }
+    ],
+    "detail": {
+     "industry_source": "sina",
+     "pct": 6.3621,
+     "close": 18.39,
+     "breakout_kind": "平台突破",
+     "squeeze": false,
+     "prior_high": 18.09,
+     "distance_to_high": 0.0166,
+     "volume_ratio": 1.7777,
+     "volume_ratio_10": 2.3395,
+     "ma20": 16.4605,
+     "ma60": 17.4481,
+     "above_ma60": true,
+     "pct_5d": 13.5886,
+     "pct_20d": 10.1857,
+     "vol_ma5": 10893526.4,
+     "pct_20d_hist": 10.1857,
+     "pct_60d_hist": -3.0063
+    },
+    "core_tier": "未入池",
+    "core_score": null,
+    "core_role": null
+   },
+   {
+    "code": "002059",
+    "name": "云南旅游",
+    "score": 77,
+    "industry": "旅游及景",
+    "close": 4.09,
+    "pct_chg": 9.95,
+    "consecutive": 1,
+    "gates": [
+     {
+      "key": "volume",
+      "label": "量能闸",
+      "status": "yellow",
+      "text": "放量 4.2 倍（10日均量 5.2 倍），量能偏大"
+     },
+     {
+      "key": "resonance",
+      "label": "共振闸",
+      "status": "green",
+      "text": "板块「旅游及景」今日 6 家涨停（最高 2 板），板块共振"
+     },
+     {
+      "key": "position",
+      "label": "位置闸",
+      "status": "green",
+      "text": "低位突破（超出 1.5%）"
+     },
+     {
+      "key": "theme",
+      "label": "题材闸",
+      "status": "yellow",
+      "text": "「网约车」仅 1 家涨停（个股行为），题材未形成合力"
+     },
+     {
+      "key": "confirm",
+      "label": "确认闸",
+      "status": "gray",
+      "text": "待次日确认：不跌回前高/平台之下"
+     }
+    ],
+    "detail": {
+     "industry_source": "em",
+     "pct": 9.9462,
+     "close": 4.09,
+     "breakout_kind": "低位突破",
+     "squeeze": false,
+     "prior_high": 4.03,
+     "distance_to_high": 0.0149,
+     "volume_ratio": 4.1977,
+     "volume_ratio_10": 5.167,
+     "ma20": 3.6679,
+     "ma60": 4.068,
+     "above_ma60": true,
+     "pct_5d": 11.7486,
+     "pct_20d": 3.2828,
+     "vol_ma5": 20706324.6,
+     "pct_20d_hist": 3.2828,
+     "pct_60d_hist": -31.9468
+    },
+    "core_tier": "杂毛",
+    "core_score": 18.0,
+    "core_role": "前排跟风"
+   },
+   {
     "code": "600983",
     "name": "惠而浦",
     "score": 77,
@@ -5930,6 +7127,69 @@
     },
     "core_tier": "核心",
     "core_score": 48.0,
+    "core_role": "前排跟风"
+   },
+   {
+    "code": "000428",
+    "name": "华天酒店",
+    "score": 75,
+    "industry": "酒店餐饮",
+    "close": 3.99,
+    "pct_chg": 6.4,
+    "consecutive": 0,
+    "gates": [
+     {
+      "key": "volume",
+      "label": "量能闸",
+      "status": "green",
+      "text": "放量 3.0 倍（5日均量）（10日均量 3.8 倍），量能配合"
+     },
+     {
+      "key": "resonance",
+      "label": "共振闸",
+      "status": "yellow",
+      "text": "板块「酒店餐饮」今日仅 1 家涨停，共振一般"
+     },
+     {
+      "key": "position",
+      "label": "位置闸",
+      "status": "yellow",
+      "text": "低位突破（超出 4.2%）"
+     },
+     {
+      "key": "theme",
+      "label": "题材闸",
+      "status": "green",
+      "text": "「预制菜」题材成立：今日 2 家涨停，平均 +3.2%（相对 +1.9%）"
+     },
+     {
+      "key": "confirm",
+      "label": "确认闸",
+      "status": "gray",
+      "text": "待次日确认：不跌回前高/平台之下"
+     }
+    ],
+    "detail": {
+     "industry_source": "em",
+     "pct": 6.4,
+     "close": 3.99,
+     "breakout_kind": "低位突破",
+     "squeeze": false,
+     "prior_high": 3.83,
+     "distance_to_high": 0.0418,
+     "volume_ratio": 2.9868,
+     "volume_ratio_10": 3.7785,
+     "ma20": 3.3321,
+     "ma60": 3.6497,
+     "above_ma60": true,
+     "pct_5d": 19.8198,
+     "pct_20d": 12.3944,
+     "vol_ma5": 37967618.8,
+     "pct_20d_hist": 12.3944,
+     "pct_60d_hist": -22.3735
+    },
+    "core_tier": "杂毛",
+    "core_score": 21.2,
     "core_role": "前排跟风"
    },
    {
@@ -5996,6 +7256,195 @@
     "core_role": "前排跟风"
    },
    {
+    "code": "300991",
+    "name": "创益通",
+    "score": 75,
+    "industry": "其他电子",
+    "close": 26.97,
+    "pct_chg": 9.41,
+    "consecutive": 0,
+    "gates": [
+     {
+      "key": "volume",
+      "label": "量能闸",
+      "status": "green",
+      "text": "放量 1.9 倍（5日均量）（10日均量 1.6 倍），量能配合"
+     },
+     {
+      "key": "resonance",
+      "label": "共振闸",
+      "status": "gray",
+      "text": "无行业归属数据，无法判断板块共振"
+     },
+     {
+      "key": "position",
+      "label": "位置闸",
+      "status": "green",
+      "text": "低位突破（超出 2.2%）"
+     },
+     {
+      "key": "theme",
+      "label": "题材闸",
+      "status": "yellow",
+      "text": "「新型烟草(电子烟)」仅 1 家涨停（个股行为），题材未形成合力"
+     },
+     {
+      "key": "confirm",
+      "label": "确认闸",
+      "status": "gray",
+      "text": "待次日确认：不跌回前高/平台之下"
+     }
+    ],
+    "detail": {
+     "industry_source": null,
+     "pct": 9.4118,
+     "close": 26.97,
+     "breakout_kind": "低位突破",
+     "squeeze": false,
+     "prior_high": 26.38,
+     "distance_to_high": 0.0224,
+     "volume_ratio": 1.9179,
+     "volume_ratio_10": 1.631,
+     "ma20": 22.5647,
+     "ma60": 23.7505,
+     "above_ma60": true,
+     "pct_5d": 11.0333,
+     "pct_20d": 33.1194,
+     "vol_ma5": 9207496.0,
+     "pct_20d_hist": 33.1194,
+     "pct_60d_hist": -5.4016
+    },
+    "core_tier": "龙头",
+    "core_score": 63.2,
+    "core_role": "分支老大"
+   },
+   {
+    "code": "301611",
+    "name": "珂玛科技",
+    "score": 75,
+    "industry": "半导体",
+    "close": 78.42,
+    "pct_chg": 10.2,
+    "consecutive": 0,
+    "gates": [
+     {
+      "key": "volume",
+      "label": "量能闸",
+      "status": "green",
+      "text": "放量 2.2 倍（5日均量）（10日均量 2.3 倍），量能配合"
+     },
+     {
+      "key": "resonance",
+      "label": "共振闸",
+      "status": "green",
+      "text": "板块「半导体」今日 2 家涨停（最高 3 板），板块共振"
+     },
+     {
+      "key": "position",
+      "label": "位置闸",
+      "status": "yellow",
+      "text": "低位突破（超出 4.8%）"
+     },
+     {
+      "key": "theme",
+      "label": "题材闸",
+      "status": "yellow",
+      "text": "「光刻机」仅 1 家涨停（个股行为），题材未形成合力"
+     },
+     {
+      "key": "confirm",
+      "label": "确认闸",
+      "status": "gray",
+      "text": "待次日确认：不跌回前高/平台之下"
+     }
+    ],
+    "detail": {
+     "industry_source": "em",
+     "pct": 10.2024,
+     "close": 78.42,
+     "breakout_kind": "低位突破",
+     "squeeze": false,
+     "prior_high": 74.8,
+     "distance_to_high": 0.0484,
+     "volume_ratio": 2.2214,
+     "volume_ratio_10": 2.2918,
+     "ma20": 65.3905,
+     "ma60": 72.9022,
+     "above_ma60": true,
+     "pct_5d": 10.0323,
+     "pct_20d": 14.9516,
+     "vol_ma5": 11480530.4,
+     "pct_20d_hist": 14.9516,
+     "pct_60d_hist": -11.6295
+    },
+    "core_tier": "边缘",
+    "core_score": 47.2,
+    "core_role": "前排跟风"
+   },
+   {
+    "code": "600085",
+    "name": "同仁堂",
+    "score": 75,
+    "industry": "生物制药",
+    "close": 24.94,
+    "pct_chg": 4.35,
+    "consecutive": 0,
+    "gates": [
+     {
+      "key": "volume",
+      "label": "量能闸",
+      "status": "green",
+      "text": "放量 3.0 倍（5日均量）（10日均量 3.3 倍），量能配合"
+     },
+     {
+      "key": "resonance",
+      "label": "共振闸",
+      "status": "yellow",
+      "text": "行业「生物制药」平均 +1.39%，同步性一般"
+     },
+     {
+      "key": "position",
+      "label": "位置闸",
+      "status": "green",
+      "text": "平台突破（超出 2.1%）"
+     },
+     {
+      "key": "theme",
+      "label": "题材闸",
+      "status": "gray",
+      "text": "无题材归属数据，无法判定题材共振"
+     },
+     {
+      "key": "confirm",
+      "label": "确认闸",
+      "status": "gray",
+      "text": "待次日确认：不跌回前高/平台之下"
+     }
+    ],
+    "detail": {
+     "industry_source": "sina",
+     "pct": 4.3515,
+     "close": 24.94,
+     "breakout_kind": "平台突破",
+     "squeeze": false,
+     "prior_high": 24.42,
+     "distance_to_high": 0.0213,
+     "volume_ratio": 3.0009,
+     "volume_ratio_10": 3.3017,
+     "ma20": 23.7916,
+     "ma60": 24.1512,
+     "above_ma60": true,
+     "pct_5d": 5.5885,
+     "pct_20d": 4.0902,
+     "vol_ma5": 8644427.8,
+     "pct_20d_hist": 4.0902,
+     "pct_60d_hist": 3.96
+    },
+    "core_tier": "未入池",
+    "core_score": null,
+    "core_role": null
+   },
+   {
     "code": "601717",
     "name": "中创智领",
     "score": 75,
@@ -6053,6 +7502,258 @@
      "vol_ma5": 15036634.2,
      "pct_20d_hist": 8.2786,
      "pct_60d_hist": 12.6452
+    },
+    "core_tier": "未入池",
+    "core_score": null,
+    "core_role": null
+   },
+   {
+    "code": "600749",
+    "name": "西藏旅游",
+    "score": 74,
+    "industry": "旅游及景",
+    "close": 12.91,
+    "pct_chg": 9.97,
+    "consecutive": 2,
+    "gates": [
+     {
+      "key": "volume",
+      "label": "量能闸",
+      "status": "green",
+      "text": "放量 3.4 倍（5日均量）（10日均量 4.5 倍），量能配合"
+     },
+     {
+      "key": "resonance",
+      "label": "共振闸",
+      "status": "green",
+      "text": "板块「旅游及景」今日 6 家涨停（最高 2 板），板块共振"
+     },
+     {
+      "key": "position",
+      "label": "位置闸",
+      "status": "red",
+      "text": "低位突破（超出 9.5%）"
+     },
+     {
+      "key": "theme",
+      "label": "题材闸",
+      "status": "green",
+      "text": "「西部大开发」主线题材（板块第 1）：今日 11 家涨停、4 家连板，最高 3天2板，活跃 1 天"
+     },
+     {
+      "key": "confirm",
+      "label": "确认闸",
+      "status": "gray",
+      "text": "待次日确认：不跌回前高/平台之下"
+     }
+    ],
+    "detail": {
+     "industry_source": "em",
+     "pct": 9.9659,
+     "close": 12.91,
+     "breakout_kind": "低位突破",
+     "squeeze": false,
+     "prior_high": 11.79,
+     "distance_to_high": 0.095,
+     "volume_ratio": 3.3509,
+     "volume_ratio_10": 4.4537,
+     "ma20": 10.7342,
+     "ma60": 11.8615,
+     "above_ma60": true,
+     "pct_5d": 20.6542,
+     "pct_20d": 11.9688,
+     "vol_ma5": 7348004.8,
+     "pct_20d_hist": 11.9688,
+     "pct_60d_hist": -16.0598
+    },
+    "core_tier": "边缘",
+    "core_score": 41.0,
+    "core_role": "前排跟风"
+   },
+   {
+    "code": "301600",
+    "name": "慧翰股份",
+    "score": 73,
+    "industry": "—",
+    "close": 76.01,
+    "pct_chg": 5.19,
+    "consecutive": 0,
+    "gates": [
+     {
+      "key": "volume",
+      "label": "量能闸",
+      "status": "yellow",
+      "text": "缩量突破 1.49 倍（10日均量 1.9 倍），量能未放大需次日确认"
+     },
+     {
+      "key": "resonance",
+      "label": "共振闸",
+      "status": "gray",
+      "text": "无行业归属数据，无法判断板块共振"
+     },
+     {
+      "key": "position",
+      "label": "位置闸",
+      "status": "green",
+      "text": "低位突破（超出 1.0%）"
+     },
+     {
+      "key": "theme",
+      "label": "题材闸",
+      "status": "green",
+      "text": "「物联网」题材发酵：今日 3 家涨停，平均 +1.8%（强于全市场中位 +0.5%）"
+     },
+     {
+      "key": "confirm",
+      "label": "确认闸",
+      "status": "gray",
+      "text": "待次日确认：不跌回前高/平台之下"
+     }
+    ],
+    "detail": {
+     "industry_source": null,
+     "pct": 5.1896,
+     "close": 76.01,
+     "breakout_kind": "低位突破",
+     "squeeze": true,
+     "prior_high": 75.27,
+     "distance_to_high": 0.0098,
+     "volume_ratio": 1.4922,
+     "volume_ratio_10": 1.8661,
+     "ma20": 63.6684,
+     "ma60": 70.3393,
+     "above_ma60": true,
+     "pct_5d": 18.028,
+     "pct_20d": 7.7239,
+     "vol_ma5": 2010307.4,
+     "pct_20d_hist": 7.7239,
+     "pct_60d_hist": -5.118
+    },
+    "core_tier": "未入池",
+    "core_score": null,
+    "core_role": null
+   },
+   {
+    "code": "300820",
+    "name": "英杰电气",
+    "score": 71,
+    "industry": "其他电源",
+    "close": 60.05,
+    "pct_chg": 4.29,
+    "consecutive": 0,
+    "gates": [
+     {
+      "key": "volume",
+      "label": "量能闸",
+      "status": "green",
+      "text": "放量 1.9 倍（5日均量）（10日均量 1.9 倍），量能配合"
+     },
+     {
+      "key": "resonance",
+      "label": "共振闸",
+      "status": "gray",
+      "text": "无行业归属数据，无法判断板块共振"
+     },
+     {
+      "key": "position",
+      "label": "位置闸",
+      "status": "green",
+      "text": "低位突破（超出 1.4%）"
+     },
+     {
+      "key": "theme",
+      "label": "题材闸",
+      "status": "gray",
+      "text": "无题材归属数据，无法判定题材共振"
+     },
+     {
+      "key": "confirm",
+      "label": "确认闸",
+      "status": "gray",
+      "text": "待次日确认：不跌回前高/平台之下"
+     }
+    ],
+    "detail": {
+     "industry_source": null,
+     "pct": 4.2897,
+     "close": 60.05,
+     "breakout_kind": "低位突破",
+     "squeeze": false,
+     "prior_high": 59.2,
+     "distance_to_high": 0.0144,
+     "volume_ratio": 1.919,
+     "volume_ratio_10": 1.9068,
+     "ma20": 50.7684,
+     "ma60": 55.1934,
+     "above_ma60": true,
+     "pct_5d": 6.1142,
+     "pct_20d": 18.7698,
+     "vol_ma5": 7039319.8,
+     "pct_20d_hist": 18.7698,
+     "pct_60d_hist": 4.0548
+    },
+    "core_tier": "边缘",
+    "core_score": 39.7,
+    "core_role": "前排跟风"
+   },
+   {
+    "code": "301203",
+    "name": "国泰环保",
+    "score": 71,
+    "industry": "—",
+    "close": 29.91,
+    "pct_chg": 10.13,
+    "consecutive": 0,
+    "gates": [
+     {
+      "key": "volume",
+      "label": "量能闸",
+      "status": "green",
+      "text": "放量 3.2 倍（5日均量）（10日均量 2.9 倍），量能配合"
+     },
+     {
+      "key": "resonance",
+      "label": "共振闸",
+      "status": "gray",
+      "text": "无行业归属数据，无法判断板块共振"
+     },
+     {
+      "key": "position",
+      "label": "位置闸",
+      "status": "green",
+      "text": "低位突破（超出 2.3%）"
+     },
+     {
+      "key": "theme",
+      "label": "题材闸",
+      "status": "gray",
+      "text": "无题材归属数据，无法判定题材共振"
+     },
+     {
+      "key": "confirm",
+      "label": "确认闸",
+      "status": "gray",
+      "text": "待次日确认：不跌回前高/平台之下"
+     }
+    ],
+    "detail": {
+     "industry_source": null,
+     "pct": 10.1252,
+     "close": 29.91,
+     "breakout_kind": "低位突破",
+     "squeeze": false,
+     "prior_high": 29.23,
+     "distance_to_high": 0.0233,
+     "volume_ratio": 3.163,
+     "volume_ratio_10": 2.9246,
+     "ma20": 26.3721,
+     "ma60": 29.7927,
+     "above_ma60": true,
+     "pct_5d": 9.9632,
+     "pct_20d": 4.3979,
+     "vol_ma5": 507340.0,
+     "pct_20d_hist": 4.3979,
+     "pct_60d_hist": -13.5049
     },
     "core_tier": "未入池",
     "core_score": null,
@@ -6248,6 +7949,69 @@
     "core_role": "前排跟风"
    },
    {
+    "code": "002017",
+    "name": "东信和平",
+    "score": 64,
+    "industry": "通信设备",
+    "close": 15.8,
+    "pct_chg": 10.03,
+    "consecutive": 2,
+    "gates": [
+     {
+      "key": "volume",
+      "label": "量能闸",
+      "status": "yellow",
+      "text": "缩量突破 0.63 倍（10日均量 0.9 倍），量能未放大需次日确认"
+     },
+     {
+      "key": "resonance",
+      "label": "共振闸",
+      "status": "green",
+      "text": "板块「通信设备」今日 2 家涨停（最高 2 板），板块共振"
+     },
+     {
+      "key": "position",
+      "label": "位置闸",
+      "status": "red",
+      "text": "低位突破（超出 9.0%）"
+     },
+     {
+      "key": "theme",
+      "label": "题材闸",
+      "status": "green",
+      "text": "「一带一路」主线题材（板块第 3）：今日 9 家涨停、6 家连板，最高 3天2板，活跃 5 天"
+     },
+     {
+      "key": "confirm",
+      "label": "确认闸",
+      "status": "gray",
+      "text": "待次日确认：不跌回前高/平台之下"
+     }
+    ],
+    "detail": {
+     "industry_source": "em",
+     "pct": 10.0279,
+     "close": 15.8,
+     "breakout_kind": "低位突破",
+     "squeeze": true,
+     "prior_high": 14.49,
+     "distance_to_high": 0.0904,
+     "volume_ratio": 0.6286,
+     "volume_ratio_10": 0.9387,
+     "ma20": 12.08,
+     "ma60": 13.0514,
+     "above_ma60": true,
+     "pct_5d": 21.445,
+     "pct_20d": 28.6645,
+     "vol_ma5": 64563376.8,
+     "pct_20d_hist": 28.6645,
+     "pct_60d_hist": -3.8929
+    },
+    "core_tier": "核心",
+    "core_score": 66.0,
+    "core_role": "前排跟风"
+   },
+   {
     "code": "001201",
     "name": "东瑞股份",
     "score": 63,
@@ -6309,135 +8073,81 @@
     "core_tier": "未入池",
     "core_score": null,
     "core_role": null
-   },
+   }
+  ],
+  "second_wave": [
    {
-    "code": "600436",
-    "name": "片仔癀",
-    "score": 63,
-    "industry": "生物制药",
-    "close": 143.8,
-    "pct_chg": 5.58,
+    "code": "688820",
+    "name": "盛合晶微",
+    "score": 87,
+    "industry": "半导体",
+    "close": 167.53,
+    "pct_chg": null,
     "consecutive": 0,
     "gates": [
      {
       "key": "volume",
       "label": "量能闸",
-      "status": "green",
-      "text": "放量 2.2 倍（5日均量）（10日均量 2.5 倍），量能配合"
+      "status": "yellow",
+      "text": "回踩缩量至首波均量 69%，缩量一般"
      },
      {
       "key": "resonance",
       "label": "共振闸",
-      "status": "yellow",
-      "text": "行业「生物制药」平均 +1.39%，同步性一般"
+      "status": "green",
+      "text": "板块「半导体」今日 2 家涨停（最高 3 板），板块共振"
      },
      {
       "key": "position",
       "label": "位置闸",
-      "status": "yellow",
-      "text": "前高突破（超出 4.2%）"
+      "status": "green",
+      "text": "连板龙头二波（回踩首波50%位不破、MA15不破）首波回撤 17% 后企稳、反包创新高"
      },
      {
       "key": "theme",
       "label": "题材闸",
-      "status": "gray",
-      "text": "无题材归属数据，无法判定题材共振"
+      "status": "green",
+      "text": "「芯片概念」题材发酵：今日 6 家涨停，平均 +2.6%（强于全市场中位 +1.3%）"
      },
      {
       "key": "confirm",
       "label": "确认闸",
       "status": "gray",
-      "text": "待次日确认：不跌回前高/平台之下"
-     }
-    ],
-    "detail": {
-     "industry_source": "sina",
-     "pct": 5.58,
-     "close": 143.8,
-     "breakout_kind": "前高突破",
-     "squeeze": false,
-     "prior_high": 138.0,
-     "distance_to_high": 0.042,
-     "volume_ratio": 2.1896,
-     "volume_ratio_10": 2.5156,
-     "ma20": 130.7905,
-     "ma60": 126.0127,
-     "above_ma60": true,
-     "pct_5d": 12.2648,
-     "pct_20d": 10.7005,
-     "vol_ma5": 3525449.2,
-     "pct_20d_hist": 10.7005,
-     "pct_60d_hist": 17.9849
-    },
-    "core_tier": "未入池",
-    "core_score": null,
-    "core_role": null
-   },
-   {
-    "code": "603737",
-    "name": "三棵树",
-    "score": 63,
-    "industry": "装修建材",
-    "close": 25.5,
-    "pct_chg": 7.32,
-    "consecutive": 0,
-    "gates": [
-     {
-      "key": "volume",
-      "label": "量能闸",
-      "status": "green",
-      "text": "放量 2.0 倍（5日均量）（10日均量 2.4 倍），量能配合"
-     },
-     {
-      "key": "resonance",
-      "label": "共振闸",
-      "status": "yellow",
-      "text": "板块「装修建材」今日仅 1 家涨停，共振一般"
-     },
-     {
-      "key": "position",
-      "label": "位置闸",
-      "status": "yellow",
-      "text": "前高突破（超出 5.2%）"
-     },
-     {
-      "key": "theme",
-      "label": "题材闸",
-      "status": "gray",
-      "text": "无题材归属数据，无法判定题材共振"
-     },
-     {
-      "key": "confirm",
-      "label": "确认闸",
-      "status": "gray",
-      "text": "待次日确认：不跌回前高/平台之下"
+      "text": "待次日确认：断板反包是否延续"
      }
     ],
     "detail": {
      "industry_source": "em",
-     "pct": 7.3232,
-     "close": 25.5,
-     "breakout_kind": "前高突破",
-     "squeeze": false,
-     "prior_high": 24.25,
-     "distance_to_high": 0.0515,
-     "volume_ratio": 1.9731,
-     "volume_ratio_10": 2.3843,
-     "ma20": 21.9437,
-     "ma60": 21.8217,
-     "above_ma60": true,
-     "pct_5d": 18.8811,
-     "pct_20d": 12.2853,
-     "vol_ma5": 8184820.8,
-     "pct_20d_hist": 12.2853,
-     "pct_60d_hist": 11.3537
+     "pct": 7.6533,
+     "close": 167.53,
+     "wave_gain": 1.3216,
+     "peak": 166.6,
+     "retrace": 0.1708,
+     "pb_low": 138.15,
+     "pullback_days": 5.0,
+     "pb_vol_ratio": 0.6946,
+     "rebound": 0.2127,
+     "new_high": true,
+     "ma5": 153.802,
+     "ma10": 149.58,
+     "ma15": 130.386,
+     "ma30": 107.266,
+     "ma60": 109.1837,
+     "wave_type": "连板龙头二波",
+     "support": "回踩首波50%位不破、MA15不破",
+     "is_lianban_leader": true,
+     "is_trend_leader": false,
+     "prior_main_gain": 198.8,
+     "pct_120d": -2.5,
+     "max_consec_recent": 2.0,
+     "pct_20d_hist": 87.5616,
+     "pct_60d_hist": 34.2603
     },
-    "core_tier": "核心",
-    "core_score": 52.7,
-    "core_role": "前排跟风"
-   }
-  ],
-  "second_wave": [
+    "core_tier": "龙头",
+    "core_score": null,
+    "core_role": null,
+    "identity_source": "signal_leader"
+   },
    {
     "code": "002148",
     "name": "北纬科技",
@@ -6469,7 +8179,7 @@
       "key": "theme",
       "label": "题材闸",
       "status": "green",
-      "text": "「芯片概念」题材发酵：今日 5 家涨停，平均 +2.1%（强于全市场中位 +0.8%）"
+      "text": "「芯片概念」题材发酵：今日 6 家涨停，平均 +2.6%（强于全市场中位 +1.3%）"
      },
      {
       "key": "confirm",
@@ -6508,6 +8218,149 @@
     "core_tier": "核心",
     "core_score": 52.5,
     "core_role": "分支老大"
+   },
+   {
+    "code": "002685",
+    "name": "华东重机",
+    "score": 79,
+    "industry": "工程机械",
+    "close": 9.35,
+    "pct_chg": 10.0,
+    "consecutive": 1,
+    "gates": [
+     {
+      "key": "volume",
+      "label": "量能闸",
+      "status": "yellow",
+      "text": "回踩缩量至首波均量 82%，缩量不充分"
+     },
+     {
+      "key": "resonance",
+      "label": "共振闸",
+      "status": "yellow",
+      "text": "板块「工程机械」今日仅 1 家涨停，共振一般"
+     },
+     {
+      "key": "position",
+      "label": "位置闸",
+      "status": "green",
+      "text": "连板龙头二波（回踩首波50%位不破）首波回撤 23% 后企稳、反包创新高，近60日涨 74%"
+     },
+     {
+      "key": "theme",
+      "label": "题材闸",
+      "status": "green",
+      "text": "「芯片概念」题材发酵：今日 6 家涨停，平均 +2.6%（强于全市场中位 +1.3%）"
+     },
+     {
+      "key": "confirm",
+      "label": "确认闸",
+      "status": "gray",
+      "text": "待次日确认：断板反包是否延续"
+     }
+    ],
+    "detail": {
+     "industry_source": "em",
+     "pct": 10.0,
+     "close": 9.35,
+     "wave_gain": 1.0571,
+     "peak": 9.01,
+     "retrace": 0.2309,
+     "pb_low": 6.93,
+     "pullback_days": 10.0,
+     "pb_vol_ratio": 0.8187,
+     "rebound": 0.3492,
+     "new_high": true,
+     "ma5": 8.414,
+     "ma10": 8.04,
+     "ma15": 8.1379,
+     "ma30": 6.6928,
+     "ma60": 5.8927,
+     "wave_type": "连板龙头二波",
+     "support": "回踩首波50%位不破",
+     "is_lianban_leader": true,
+     "is_trend_leader": false,
+     "prior_main_gain": 50.2,
+     "pct_120d": 40.6,
+     "max_consec_recent": 4.0,
+     "pct_20d_hist": 85.5159,
+     "pct_60d_hist": 74.1155
+    },
+    "core_tier": "龙头",
+    "core_score": 60.5,
+    "core_role": "前排跟风",
+    "identity_source": "signal_leader"
+   },
+   {
+    "code": "000530",
+    "name": "冰山冷热",
+    "score": 69,
+    "industry": "通用设备",
+    "close": 11.72,
+    "pct_chg": 10.05,
+    "consecutive": 1,
+    "gates": [
+     {
+      "key": "volume",
+      "label": "量能闸",
+      "status": "yellow",
+      "text": "回踩缩量至首波均量 67%，缩量一般"
+     },
+     {
+      "key": "resonance",
+      "label": "共振闸",
+      "status": "green",
+      "text": "板块「通用设备」今日 2 家涨停（最高 1 板），板块共振"
+     },
+     {
+      "key": "position",
+      "label": "位置闸",
+      "status": "yellow",
+      "text": "连板龙头二波、趋势龙头二波（MA60不破）首波回撤 38% 后企稳（未创新高），近60日已涨 119%（末期风险）"
+     },
+     {
+      "key": "theme",
+      "label": "题材闸",
+      "status": "green",
+      "text": "「数字经济」题材活跃：今日 6 家涨停，最高 3天2板，活跃 2 天"
+     },
+     {
+      "key": "confirm",
+      "label": "确认闸",
+      "status": "gray",
+      "text": "待次日确认：断板反包是否延续"
+     }
+    ],
+    "detail": {
+     "industry_source": "em",
+     "pct": 10.0469,
+     "close": 11.72,
+     "wave_gain": 1.6171,
+     "peak": 16.88,
+     "retrace": 0.3809,
+     "pb_low": 10.45,
+     "pullback_days": 8.0,
+     "pb_vol_ratio": 0.6689,
+     "rebound": 0.1215,
+     "new_high": false,
+     "ma5": 11.702,
+     "ma10": 12.9244,
+     "ma15": 13.3157,
+     "ma30": 11.6531,
+     "ma60": 8.9641,
+     "wave_type": "连板龙头二波、趋势龙头二波",
+     "support": "MA60不破",
+     "is_lianban_leader": true,
+     "is_trend_leader": true,
+     "prior_main_gain": 258.5,
+     "pct_120d": 109.3,
+     "max_consec_recent": 2.0,
+     "pct_20d_hist": 7.032,
+     "pct_60d_hist": 119.4757
+    },
+    "core_tier": "核心",
+    "core_score": 57.0,
+    "core_role": "妖股"
    },
    {
     "code": "300473",
@@ -6579,83 +8432,152 @@
     "core_tier": "核心",
     "core_score": 55.7,
     "core_role": "趋势龙头"
-   }
-  ],
-  "dip": [
+   },
    {
-    "code": "300058",
-    "name": "蓝色光标",
-    "score": 86,
-    "industry": "印刷包装",
-    "close": 11.98,
-    "pct_chg": 1.1,
+    "code": "688030",
+    "name": "山石网科",
+    "score": 65,
+    "industry": "软件开发",
+    "close": 20.17,
+    "pct_chg": 7.23,
     "consecutive": 0,
     "gates": [
      {
       "key": "volume",
       "label": "量能闸",
-      "status": "green",
-      "text": "近 3 日均量/20 日均量 57%，缩量企稳"
+      "status": "yellow",
+      "text": "回踩缩量至首波均量 83%，缩量不充分"
      },
      {
       "key": "resonance",
       "label": "共振闸",
       "status": "yellow",
-      "text": "行业「印刷包装」平均 +1.96%，同步性一般"
+      "text": "板块「软件开发」今日仅 1 家涨停，共振一般"
      },
      {
       "key": "position",
       "label": "位置闸",
       "status": "yellow",
-      "text": "距 20 日高点回撤 -49%，距 MA20 +0.5%"
+      "text": "连板龙头二波（回踩首波50%位不破、MA15不破）首波回撤 20% 后企稳（未创新高）"
      },
      {
       "key": "theme",
       "label": "题材闸",
       "status": "green",
-      "text": "「NFT概念」题材成立：今日 2 家涨停，平均 +2.5%（相对 +1.2%）"
+      "text": "「量子科技」题材发酵：今日 5 家涨停，平均 +1.5%（强于全市场中位 +0.2%）"
      },
      {
       "key": "confirm",
       "label": "确认闸",
       "status": "gray",
-      "text": "待次日确认：企稳是否延续"
+      "text": "待次日确认：断板反包是否延续"
+     }
+    ],
+    "detail": {
+     "industry_source": "em",
+     "pct": 7.2302,
+     "close": 20.17,
+     "wave_gain": 0.9556,
+     "peak": 21.57,
+     "retrace": 0.1998,
+     "pb_low": 17.26,
+     "pullback_days": 3.0,
+     "pb_vol_ratio": 0.8285,
+     "rebound": 0.1686,
+     "new_high": false,
+     "ma5": 19.262,
+     "ma10": 17.8289,
+     "ma15": 15.665,
+     "ma30": 14.7814,
+     "ma60": 16.4995,
+     "wave_type": "连板龙头二波",
+     "support": "回踩首波50%位不破、MA15不破",
+     "is_lianban_leader": true,
+     "is_trend_leader": false,
+     "prior_main_gain": 14.3,
+     "pct_120d": 23.2,
+     "max_consec_recent": 2.0,
+     "pct_20d_hist": 39.8752,
+     "pct_60d_hist": 24.1231
+    },
+    "core_tier": "核心",
+    "core_score": 57.8,
+    "core_role": "前排跟风"
+   },
+   {
+    "code": "000545",
+    "name": "金浦钛业",
+    "score": 48,
+    "industry": "化工行业",
+    "close": 2.25,
+    "pct_chg": 3.21,
+    "consecutive": 0,
+    "gates": [
+     {
+      "key": "volume",
+      "label": "量能闸",
+      "status": "yellow",
+      "text": "回踩缩量至首波均量 84%，缩量不充分"
+     },
+     {
+      "key": "resonance",
+      "label": "共振闸",
+      "status": "yellow",
+      "text": "行业「化工行业」平均 +1.12%，同步性一般"
+     },
+     {
+      "key": "position",
+      "label": "位置闸",
+      "status": "yellow",
+      "text": "连板龙头二波（回踩首波50%位不破、MA15不破）首波回撤 16% 后企稳（未创新高）"
+     },
+     {
+      "key": "theme",
+      "label": "题材闸",
+      "status": "red",
+      "text": "「钛白粉概念」题材偏弱：0 家涨停，平均 +1.1%（相对 -0.2%）"
+     },
+     {
+      "key": "confirm",
+      "label": "确认闸",
+      "status": "gray",
+      "text": "待次日确认：断板反包是否延续"
      }
     ],
     "detail": {
      "industry_source": "sina",
-     "pct": 1.097,
-     "close": 11.98,
-     "ma5": 11.85,
-     "ma10": 12.0567,
-     "ma20": 11.9263,
-     "ma120": 13.1129,
-     "dist_ma20": 0.0045,
-     "drawdown_20d": -0.4878,
-     "high_20d": 15.97,
-     "vol_shrink": 0.5741,
-     "pct_20d": -18.8347,
-     "close_pos": 0.4048,
-     "multi_head": false,
-     "dip_mode": "趋势大票回踩MA60",
-     "prior_main_gain": 203.0,
-     "current_drawdown": -48.8,
-     "is_core": true,
-     "dist_ma60": -0.04,
-     "dd_from_peak": -48.8,
-     "vol_ratio_today": 0.56,
-     "float_mktcap_yi": 417.0,
-     "avg60_amount_yi": 28.2,
-     "is_big_cap": true,
-     "note": "趋势大票回踩60日线企稳（辨识度+300亿市值+机构容量）",
-     "pct_20d_hist": -18.8347,
-     "pct_60d_hist": -11.9118
+     "pct": 3.211,
+     "close": 2.25,
+     "wave_gain": 0.513,
+     "peak": 2.33,
+     "retrace": 0.1588,
+     "pb_low": 1.96,
+     "pullback_days": 2.0,
+     "pb_vol_ratio": 0.8383,
+     "rebound": 0.148,
+     "new_high": false,
+     "ma5": 2.178,
+     "ma10": 2.0267,
+     "ma15": 1.8921,
+     "ma30": 1.9172,
+     "ma60": 2.0202,
+     "wave_type": "连板龙头二波",
+     "support": "回踩首波50%位不破、MA15不破",
+     "is_lianban_leader": true,
+     "is_trend_leader": false,
+     "prior_main_gain": 47.8,
+     "pct_120d": -14.1,
+     "max_consec_recent": 2.0,
+     "pct_20d_hist": 10.2941,
+     "pct_60d_hist": -1.3158
     },
-    "core_tier": "核心",
+    "core_tier": "龙头",
     "core_score": null,
     "core_role": null,
-    "identity_source": "trend_big"
-   },
+    "identity_source": "signal_leader"
+   }
+  ],
+  "dip": [
    {
     "code": "000938",
     "name": "紫光股份",
@@ -6941,6 +8863,80 @@
     "identity_source": "signal_leader"
    },
    {
+    "code": "002979",
+    "name": "雷赛智能",
+    "score": 64,
+    "industry": "自动化设",
+    "close": 51.2,
+    "pct_chg": -0.52,
+    "consecutive": 0,
+    "gates": [
+     {
+      "key": "volume",
+      "label": "量能闸",
+      "status": "yellow",
+      "text": "近 3 日均量/20 日均量 104%，缩量不充分"
+     },
+     {
+      "key": "resonance",
+      "label": "共振闸",
+      "status": "yellow",
+      "text": "板块「自动化设」今日仅 1 家涨停，共振一般"
+     },
+     {
+      "key": "position",
+      "label": "位置闸",
+      "status": "red",
+      "text": "距 20 日高点回撤 -30%，距 MA20 +7.6%"
+     },
+     {
+      "key": "theme",
+      "label": "题材闸",
+      "status": "green",
+      "text": "「新型工业化」题材发酵：今日 3 家涨停，平均 +1.3%（强于全市场中位 -0.0%）"
+     },
+     {
+      "key": "confirm",
+      "label": "确认闸",
+      "status": "gray",
+      "text": "待次日确认：企稳是否延续"
+     }
+    ],
+    "detail": {
+     "industry_source": "em",
+     "pct": -0.5246,
+     "close": 51.2,
+     "ma5": 49.482,
+     "ma10": 49.4689,
+     "ma20": 47.6005,
+     "ma120": 54.5311,
+     "dist_ma20": 0.0756,
+     "drawdown_20d": -0.2988,
+     "high_20d": 58.31,
+     "vol_shrink": 1.0389,
+     "pct_20d": -4.8327,
+     "close_pos": 0.5081,
+     "multi_head": false,
+     "dip_mode": "趋势大票回踩MA60",
+     "prior_main_gain": 110.9,
+     "current_drawdown": -29.9,
+     "is_core": true,
+     "dist_ma60": 0.002,
+     "dd_from_peak": -29.9,
+     "vol_ratio_today": 0.98,
+     "float_mktcap_yi": 115.0,
+     "avg60_amount_yi": 6.9,
+     "is_big_cap": true,
+     "note": "趋势大票回踩60日线企稳（辨识度+300亿市值+机构容量）",
+     "pct_20d_hist": -4.8327,
+     "pct_60d_hist": -3.3233
+    },
+    "core_tier": "核心",
+    "core_score": null,
+    "core_role": null,
+    "identity_source": "trend_big"
+   },
+   {
     "code": "600584",
     "name": "长电科技",
     "score": 64,
@@ -7089,156 +9085,6 @@
     "identity_source": "trend_big"
    },
    {
-    "code": "000426",
-    "name": "兴业银锡",
-    "score": 56,
-    "industry": "有色金属",
-    "close": 22.34,
-    "pct_chg": 3.81,
-    "consecutive": 0,
-    "gates": [
-     {
-      "key": "volume",
-      "label": "量能闸",
-      "status": "yellow",
-      "text": "近 3 日均量/20 日均量 114%，缩量不充分"
-     },
-     {
-      "key": "resonance",
-      "label": "共振闸",
-      "status": "yellow",
-      "text": "行业「有色金属」平均 +1.17%，同步性一般"
-     },
-     {
-      "key": "position",
-      "label": "位置闸",
-      "status": "red",
-      "text": "距 20 日高点回撤 -67%，距 MA20 +8.6%"
-     },
-     {
-      "key": "theme",
-      "label": "题材闸",
-      "status": "yellow",
-      "text": "「小金属概念」无涨停但平均 +2.1%（相对 +0.8%），题材偏暖"
-     },
-     {
-      "key": "confirm",
-      "label": "确认闸",
-      "status": "gray",
-      "text": "待次日确认：企稳是否延续"
-     }
-    ],
-    "detail": {
-     "industry_source": "sina",
-     "pct": 3.8104,
-     "close": 22.34,
-     "ma5": 21.466,
-     "ma10": 21.4089,
-     "ma20": 20.5626,
-     "ma120": 31.1061,
-     "dist_ma20": 0.0864,
-     "drawdown_20d": -0.6743,
-     "high_20d": 24.89,
-     "vol_shrink": 1.142,
-     "pct_20d": -5.6588,
-     "close_pos": 0.6714,
-     "multi_head": false,
-     "dip_mode": "趋势大票深跌放量确认",
-     "prior_main_gain": 131.9,
-     "current_drawdown": -67.4,
-     "is_core": true,
-     "dd_from_peak": -67.4,
-     "vol_ratio_today": 1.24,
-     "float_mktcap_yi": 397.0,
-     "avg60_amount_yi": 13.5,
-     "is_big_cap": true,
-     "release_day_pct": 4.97,
-     "days_since_release": 5.0,
-     "ret_from_release": -0.2,
-     "note": "股灾式回撤≥60%，底部放量后未跌破放量前低（等回踩再吸）",
-     "pct_20d_hist": -5.6588,
-     "pct_60d_hist": -42.0643
-    },
-    "core_tier": "核心",
-    "core_score": null,
-    "core_role": null,
-    "identity_source": "trend_big"
-   },
-   {
-    "code": "301666",
-    "name": "大普微-UW",
-    "score": 56,
-    "industry": "次新股",
-    "close": 312.0,
-    "pct_chg": 5.76,
-    "consecutive": 0,
-    "gates": [
-     {
-      "key": "volume",
-      "label": "量能闸",
-      "status": "yellow",
-      "text": "近 3 日均量/20 日均量 134%，缩量不充分"
-     },
-     {
-      "key": "resonance",
-      "label": "共振闸",
-      "status": "yellow",
-      "text": "行业「次新股」平均 +1.82%，同步性一般"
-     },
-     {
-      "key": "position",
-      "label": "位置闸",
-      "status": "red",
-      "text": "距 20 日高点回撤 -65%，距 MA20 +16.3%"
-     },
-     {
-      "key": "theme",
-      "label": "题材闸",
-      "status": "yellow",
-      "text": "「快手概念」仅 1 家涨停（个股行为），题材未形成合力"
-     },
-     {
-      "key": "confirm",
-      "label": "确认闸",
-      "status": "gray",
-      "text": "待次日确认：企稳是否延续"
-     }
-    ],
-    "detail": {
-     "industry_source": "sina",
-     "pct": 5.7627,
-     "close": 312.0,
-     "ma5": 288.064,
-     "ma10": 284.7367,
-     "ma20": 268.2937,
-     "ma120": 410.143,
-     "dist_ma20": 0.1629,
-     "drawdown_20d": -0.649,
-     "high_20d": 346.1,
-     "vol_shrink": 1.3366,
-     "pct_20d": -3.4385,
-     "close_pos": 0.72,
-     "multi_head": false,
-     "dip_mode": "趋势大票回踩MA60",
-     "prior_main_gain": 134.6,
-     "current_drawdown": -64.9,
-     "is_core": false,
-     "dist_ma60": -0.01,
-     "dd_from_peak": -64.9,
-     "vol_ratio_today": 1.48,
-     "float_mktcap_yi": 109.0,
-     "avg60_amount_yi": 15.0,
-     "is_big_cap": true,
-     "note": "趋势大票回踩60日线企稳（辨识度+300亿市值+机构容量）",
-     "pct_20d_hist": -3.4385,
-     "pct_60d_hist": -21.4739
-    },
-    "core_tier": "核心",
-    "core_score": null,
-    "core_role": null,
-    "identity_source": "trend_big"
-   },
-   {
     "code": "300475",
     "name": "香农芯创",
     "score": 48,
@@ -7315,6 +9161,51 @@
   ],
   "resonance": [
    {
+    "code": "000799",
+    "name": "酒鬼酒",
+    "score": 100,
+    "levels": {
+     "stock": "green",
+     "volume": "green",
+     "sector": "green",
+     "market": "green"
+    },
+    "text": "首次突破形态 95 分，行业「白酒Ⅱ」，大盘情绪配合",
+    "core_tier": "杂毛",
+    "core_score": 30.0,
+    "core_role": "前排跟风"
+   },
+   {
+    "code": "002159",
+    "name": "三特索道",
+    "score": 100,
+    "levels": {
+     "stock": "green",
+     "volume": "green",
+     "sector": "green",
+     "market": "green"
+    },
+    "text": "首次突破形态 95 分，行业「酒店旅游」，大盘情绪配合",
+    "core_tier": "未入池",
+    "core_score": null,
+    "core_role": null
+   },
+   {
+    "code": "002570",
+    "name": "贝因美",
+    "score": 100,
+    "levels": {
+     "stock": "green",
+     "volume": "green",
+     "sector": "green",
+     "market": "green"
+    },
+    "text": "首次突破形态 95 分，行业「饮料乳品」，大盘情绪配合",
+    "core_tier": "核心",
+    "core_score": 60.0,
+    "core_role": "分支老大"
+   },
+   {
     "code": "600198",
     "name": "大唐电信",
     "score": 100,
@@ -7328,6 +9219,36 @@
     "core_tier": "龙头",
     "core_score": 72.6,
     "core_role": "分支老大"
+   },
+   {
+    "code": "600779",
+    "name": "水井坊",
+    "score": 100,
+    "levels": {
+     "stock": "green",
+     "volume": "green",
+     "sector": "green",
+     "market": "green"
+    },
+    "text": "首次突破形态 95 分，行业「酿酒行业」，大盘情绪配合",
+    "core_tier": "未入池",
+    "core_score": null,
+    "core_role": null
+   },
+   {
+    "code": "601888",
+    "name": "XD中国中",
+    "score": 100,
+    "levels": {
+     "stock": "green",
+     "volume": "green",
+     "sector": "green",
+     "market": "green"
+    },
+    "text": "首次突破形态 95 分，行业「酒店旅游」，大盘情绪配合",
+    "core_tier": "未入池",
+    "core_score": null,
+    "core_role": null
    },
    {
     "code": "603166",
@@ -7360,6 +9281,21 @@
     "core_role": "前排跟风"
    },
    {
+    "code": "600830",
+    "name": "香溢融通",
+    "score": 100,
+    "levels": {
+     "stock": "green",
+     "volume": "green",
+     "sector": "green",
+     "market": "green"
+    },
+    "text": "首次突破形态 87 分，行业「金融行业」，大盘情绪配合",
+    "core_tier": "未入池",
+    "core_score": null,
+    "core_role": null
+   },
+   {
     "code": "603025",
     "name": "大豪科技",
     "score": 100,
@@ -7372,6 +9308,36 @@
     "text": "首次突破形态 87 分，行业「自动化设」，大盘情绪配合",
     "core_tier": "边缘",
     "core_score": 37.2,
+    "core_role": "前排跟风"
+   },
+   {
+    "code": "603360",
+    "name": "百傲化学",
+    "score": 100,
+    "levels": {
+     "stock": "green",
+     "volume": "green",
+     "sector": "green",
+     "market": "green"
+    },
+    "text": "首次突破形态 87 分，行业「农化制品」，大盘情绪配合",
+    "core_tier": "边缘",
+    "core_score": 49.5,
+    "core_role": "前排跟风"
+   },
+   {
+    "code": "000978",
+    "name": "桂林旅游",
+    "score": 100,
+    "levels": {
+     "stock": "green",
+     "volume": "green",
+     "sector": "green",
+     "market": "green"
+    },
+    "text": "首次突破形态 83 分，行业「旅游及景」，大盘情绪配合",
+    "core_tier": "边缘",
+    "core_score": 43.0,
     "core_role": "前排跟风"
    },
    {
@@ -7390,6 +9356,66 @@
     "core_role": null
    },
    {
+    "code": "301073",
+    "name": "君亭酒店",
+    "score": 100,
+    "levels": {
+     "stock": "green",
+     "volume": "green",
+     "sector": "green",
+     "market": "green"
+    },
+    "text": "首次突破形态 83 分，大盘情绪配合",
+    "core_tier": "未入池",
+    "core_score": null,
+    "core_role": null
+   },
+   {
+    "code": "603173",
+    "name": "福斯达",
+    "score": 100,
+    "levels": {
+     "stock": "green",
+     "volume": "green",
+     "sector": "green",
+     "market": "green"
+    },
+    "text": "首次突破形态 83 分，大盘情绪配合",
+    "core_tier": "未入池",
+    "core_score": null,
+    "core_role": null
+   },
+   {
+    "code": "000428",
+    "name": "华天酒店",
+    "score": 100,
+    "levels": {
+     "stock": "green",
+     "volume": "green",
+     "sector": "green",
+     "market": "green"
+    },
+    "text": "首次突破形态 75 分，行业「酒店餐饮」，大盘情绪配合",
+    "core_tier": "杂毛",
+    "core_score": 21.2,
+    "core_role": "前排跟风"
+   },
+   {
+    "code": "600749",
+    "name": "西藏旅游",
+    "score": 100,
+    "levels": {
+     "stock": "green",
+     "volume": "green",
+     "sector": "green",
+     "market": "green"
+    },
+    "text": "首次突破形态 74 分，行业「旅游及景」，大盘情绪配合",
+    "core_tier": "边缘",
+    "core_score": 41.0,
+    "core_role": "前排跟风"
+   },
+   {
     "code": "002148",
     "name": "北纬科技",
     "score": 100,
@@ -7403,21 +9429,6 @@
     "core_tier": "核心",
     "core_score": 52.5,
     "core_role": "分支老大"
-   },
-   {
-    "code": "300058",
-    "name": "蓝色光标",
-    "score": 100,
-    "levels": {
-     "stock": "green",
-     "volume": "green",
-     "sector": "green",
-     "market": "green"
-    },
-    "text": "趋势低吸形态 86 分，行业「印刷包装」，大盘情绪配合",
-    "core_tier": "未入池",
-    "core_score": null,
-    "core_role": null
    },
    {
     "code": "000895",
@@ -7435,38 +9446,8 @@
     "core_role": null
    },
    {
-    "code": "002248",
-    "name": "华东数控",
-    "score": 90,
-    "levels": {
-     "stock": "green",
-     "volume": "yellow",
-     "sector": "green",
-     "market": "green"
-    },
-    "text": "首次突破形态 85 分，行业「通用设备」，大盘情绪配合",
-    "core_tier": "边缘",
-    "core_score": 39.0,
-    "core_role": "前排跟风"
-   },
-   {
-    "code": "600983",
-    "name": "惠而浦",
-    "score": 90,
-    "levels": {
-     "stock": "green",
-     "volume": "yellow",
-     "sector": "green",
-     "market": "green"
-    },
-    "text": "首次突破形态 77 分，行业「白色家电」，大盘情绪配合",
-    "core_tier": "核心",
-    "core_score": 48.0,
-    "core_role": "前排跟风"
-   },
-   {
-    "code": "003010",
-    "name": "若羽臣",
+    "code": "688072",
+    "name": "拓荆科技",
     "score": 90,
     "levels": {
      "stock": "green",
@@ -7474,145 +9455,10 @@
      "sector": "yellow",
      "market": "green"
     },
-    "text": "首次突破形态 75 分，行业「互联网电」，大盘情绪配合",
+    "text": "首次突破形态 87 分，行业「半导体」，大盘情绪配合",
     "core_tier": "核心",
-    "core_score": 57.2,
-    "core_role": "前排跟风"
-   },
-   {
-    "code": "000938",
-    "name": "紫光股份",
-    "score": 90,
-    "levels": {
-     "stock": "green",
-     "volume": "yellow",
-     "sector": "green",
-     "market": "green"
-    },
-    "text": "趋势低吸形态 72 分，行业「IT服务Ⅱ」，大盘情绪配合",
-    "core_tier": "未入池",
-    "core_score": null,
-    "core_role": null
-   },
-   {
-    "code": "002406",
-    "name": "远东传动",
-    "score": 85,
-    "levels": {
-     "stock": "green",
-     "volume": "green",
-     "sector": "gray",
-     "market": "green"
-    },
-    "text": "首次突破形态 83 分，行业「汽车零部」，大盘情绪配合",
-    "core_tier": "边缘",
-    "core_score": 41.0,
-    "core_role": "前排跟风"
-   },
-   {
-    "code": "300146",
-    "name": "汤臣倍健",
-    "score": 85,
-    "levels": {
-     "stock": "green",
-     "volume": "green",
-     "sector": "gray",
-     "market": "green"
-    },
-    "text": "首次突破形态 83 分，行业「食品行业」，大盘情绪配合",
-    "core_tier": "未入池",
-    "core_score": null,
-    "core_role": null
-   },
-   {
-    "code": "600258",
-    "name": "首旅酒店",
-    "score": 85,
-    "levels": {
-     "stock": "green",
-     "volume": "green",
-     "sector": "gray",
-     "market": "green"
-    },
-    "text": "首次突破形态 83 分，行业「酒店旅游」，大盘情绪配合",
-    "core_tier": "未入池",
-    "core_score": null,
-    "core_role": null
-   },
-   {
-    "code": "601717",
-    "name": "中创智领",
-    "score": 85,
-    "levels": {
-     "stock": "green",
-     "volume": "green",
-     "sector": "gray",
-     "market": "green"
-    },
-    "text": "首次突破形态 75 分，行业「机械行业」，大盘情绪配合",
-    "core_tier": "未入池",
-    "core_score": null,
-    "core_role": null
-   },
-   {
-    "code": "603345",
-    "name": "安井食品",
-    "score": 85,
-    "levels": {
-     "stock": "green",
-     "volume": "green",
-     "sector": "gray",
-     "market": "green"
-    },
-    "text": "首次突破形态 71 分，大盘情绪配合",
-    "core_tier": "未入池",
-    "core_score": null,
-    "core_role": null
-   },
-   {
-    "code": "603697",
-    "name": "有友食品",
-    "score": 85,
-    "levels": {
-     "stock": "green",
-     "volume": "green",
-     "sector": "gray",
-     "market": "green"
-    },
-    "text": "首次突破形态 71 分，大盘情绪配合",
-    "core_tier": "未入池",
-    "core_score": null,
-    "core_role": null
-   },
-   {
-    "code": "001201",
-    "name": "东瑞股份",
-    "score": 78,
-    "levels": {
-     "stock": "yellow",
-     "volume": "green",
-     "sector": "yellow",
-     "market": "green"
-    },
-    "text": "首次突破形态 63 分，大盘情绪配合",
-    "core_tier": "未入池",
-    "core_score": null,
-    "core_role": null
-   },
-   {
-    "code": "300473",
-    "name": "德尔股份",
-    "score": 78,
-    "levels": {
-     "stock": "yellow",
-     "volume": "yellow",
-     "sector": "green",
-     "market": "green"
-    },
-    "text": "二波形态 69 分，行业「汽车零部」，大盘情绪配合",
-    "core_tier": "核心",
-    "core_score": 55.7,
-    "core_role": "趋势龙头"
+    "core_score": 67.2,
+    "core_role": "趋势中军"
    }
   ]
  },
@@ -8628,8 +10474,8 @@
    "consecutive": 1,
    "industry": "工程机械",
    "theme": "芯片概念",
-   "theme_zt_count": 5,
-   "theme_rel_pct": 0.8,
+   "theme_zt_count": 6,
+   "theme_rel_pct": 1.26,
    "reason": "GPU芯片+港机订单+定增注册",
    "limit_up_type": "T字板",
    "ths_high_days": "首板",
@@ -8702,8 +10548,8 @@
    "consecutive": 1,
    "industry": "通信服务",
    "theme": "芯片概念",
-   "theme_zt_count": 5,
-   "theme_rel_pct": 0.8,
+   "theme_zt_count": 6,
+   "theme_rel_pct": 1.26,
    "reason": "四足机器人+天宇经纬+手机游戏+物联网",
    "limit_up_type": "换手板",
    "ths_high_days": "首板",
@@ -10589,9 +12435,9 @@
    "ths_industry": "半导体",
    "industry_source": "ths",
    "ths_concepts": [
+    "芯片概念",
     "OLED",
-    "国家大基金持股",
-    "科创次新股"
+    "国家大基金持股"
    ],
    "ths_block": {
     "name": "西部大开发",
@@ -10605,15 +12451,18 @@
    "risk": null,
    "lhb": null,
    "core": {
-    "score": 33.0,
-    "tier": "杂毛",
+    "score": 43.0,
+    "tier": "边缘",
     "status": "涨停",
-    "tags": [],
-    "resilience": 0.0,
-    "weak_alpha": null,
-    "reversal_lead": null,
+    "tags": [
+     "冰点领涨",
+     "近期涨停频繁"
+    ],
+    "resilience": 5.0,
+    "weak_alpha": -3.88,
+    "reversal_lead": 39.16,
     "role": "前排跟风",
-    "score_base": 33.0,
+    "score_base": 43.0,
     "kawei_bonus": 0.0,
     "role_bonus": 0.0,
     "first_seal": "10:29:53",
@@ -10707,8 +12556,8 @@
    "consecutive": 1,
    "industry": "元件",
    "theme": "芯片概念",
-   "theme_zt_count": 5,
-   "theme_rel_pct": 0.8,
+   "theme_zt_count": 6,
+   "theme_rel_pct": 1.26,
    "reason": "高阶HDI+存储芯片+光模块PCB",
    "limit_up_type": "换手板",
    "ths_high_days": "首板",
@@ -10909,8 +12758,8 @@
    "consecutive": 1,
    "industry": "环保设备",
    "theme": "芯片概念",
-   "theme_zt_count": 5,
-   "theme_rel_pct": 0.8,
+   "theme_zt_count": 6,
+   "theme_rel_pct": 1.26,
    "reason": "光刻胶配套+电子化学品+半导体附属装备",
    "limit_up_type": "换手板",
    "ths_high_days": "首板",
@@ -11893,7 +13742,7 @@
   "summary": "纳斯达克 +0.16%、道琼斯 -0.01%、富时A50期货 +0.46%、恒生科技 +1.18% → 外围分化，映射方向分化：AI算力/半导体、机器人/具身智能、大盘/风险偏好"
  },
  "risk": {
-  "generated_at": "2026-12-10T23:07:14",
+  "generated_at": "2026-12-10T23:40:08",
   "date": "2026-12-10",
   "summary": {
    "high": 4,
@@ -11903,7 +13752,7 @@
    "items": 43,
    "unlock_count": 82,
    "unlock_watch_count": 2,
-   "universe": 86
+   "universe": 102
   },
   "items": [
    {
@@ -12080,24 +13929,25 @@
     ]
    },
    {
-    "code": "000426",
-    "name": "兴业银锡",
-    "risk_score": 20.6,
+    "code": "000545",
+    "name": "金浦钛业",
+    "risk_score": 20.0,
     "risk_level": "低",
     "level_code": "low",
     "risk_tags": [
-     "质押冻结"
+     "质押冻结",
+     "异常波动"
     ],
     "count": 2,
-    "latest_title": "兴业银锡:关于控股股东部分股份质押的公告",
-    "latest_date": "2026-11-28",
+    "latest_title": "金浦钛业:关于公司股票交易异常波动的公告",
+    "latest_date": "2026-12-05",
     "titles": [
-     "兴业银锡:关于控股股东部分股份质押的公告",
-     "兴业银锡:关于控股股东股份解除质押的公告"
+     "金浦钛业:关于公司股票交易异常波动的公告",
+     "金浦钛业:关于公司控股股东所持公司股份被轮候冻结的公告"
     ],
     "dates": [
-     "2026-11-28",
-     "2026-11-26"
+     "2026-12-05",
+     "2026-11-28"
     ]
    },
    {
@@ -17745,7 +19595,7 @@
   ]
  },
  "lhb_stats": {
-  "generated_at": "2026-12-10T23:07:15",
+  "generated_at": "2026-12-10T23:40:08",
   "window_days": 60,
   "date_range": [
    "2026-09-10",
@@ -19851,7 +21701,7 @@
  ],
  "core_pool": {
   "date": "2026-12-10",
-  "generated_at": "2026-12-10T23:07:15",
+  "generated_at": "2026-12-10T23:40:08",
   "summary": {
    "zt": 59,
    "strong": 68,
@@ -19859,8 +21709,8 @@
    "market_core": 10,
    "龙头": 16,
    "核心": 34,
-   "边缘": 47,
-   "杂毛": 30
+   "边缘": 48,
+   "杂毛": 29
   },
   "market_core": [
    {
@@ -20555,8 +22405,8 @@
       "theme_core_rank": 5
      }
     ],
-    "edge_count": 19,
-    "junk_count": 1,
+    "edge_count": 20,
+    "junk_count": 0,
     "total": 25
    },
    {
@@ -22483,8 +24333,8 @@
       "origin_theme": "数据中心(AIDC)"
      }
     ],
-    "edge_count": 19,
-    "junk_count": 1,
+    "edge_count": 20,
+    "junk_count": 0,
     "total": 26,
     "leader_theme": "芯片概念",
     "limit_up_num": 9,
@@ -22509,7 +24359,7 @@
       "name": "臻宝科技",
       "pct_chg": 20.0,
       "amount": 17.5,
-      "tier": "杂毛",
+      "tier": "边缘",
       "role": "前排跟风",
       "from_theme": "西部大开发",
       "to_theme": "芯片概念",
@@ -24678,7 +26528,7 @@
   ]
  },
  "news": {
-  "generated_at": "2026-12-10T23:07:17",
+  "generated_at": "2026-12-10T23:40:10",
   "items": [
    {
     "time": "2026-12-10 15:27",
@@ -25054,7 +26904,7 @@
   }
  },
  "capacity_core": {
-  "generated_at": "2026-12-10T23:07:17",
+  "generated_at": "2026-12-10T23:40:10",
   "items": [
    {
     "code": "300308",
@@ -25849,7 +27699,7 @@
   "count": 39
  },
  "review_flow": {
-  "generated_at": "2026-12-10T23:07:17",
+  "generated_at": "2026-12-10T23:40:10",
   "date": "2026-12-10",
   "step1_index": {
    "items": [
@@ -25902,10 +27752,10 @@
    }
   },
   "step2_amount": {
-   "total_yi": 15207.0,
-   "prev1_yi": 13051.0,
-   "avg5_yi": 15054.0,
-   "avg20_yi": 9828.0,
+   "total_yi": 15225.0,
+   "prev1_yi": 13054.0,
+   "avg5_yi": 15058.0,
+   "avg20_yi": 9833.0,
    "ratio_prev": 1.17,
    "ratio5": 1.01,
    "ratio20": 1.55,
