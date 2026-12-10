@@ -628,6 +628,13 @@
     // 趋势低吸
     { keys: ['dist_ma20'], label: '距MA20', fmt: fmtRatioPct },
     { keys: ['drawdown_20d'], label: '20日回撤', fmt: fmtRatioPct },
+    { keys: ['dip_mode'], label: '低吸类型', fmt: function (v) { return v == null ? '—' : String(v); } },
+    { keys: ['dd_from_peak'], label: '距峰值回撤', fmt: fmtRatioPct },
+    { keys: ['rebound_20d'], label: '自低点反弹', fmt: fmtSignedPctNum },
+    { keys: ['quiet_ratio'], label: '量窒息比', fmt: fmtX },
+    { keys: ['vol_ratio_today'], label: '当日量比', fmt: fmtX },
+    { keys: ['pct_3d'], label: '3日涨幅', fmt: fmtSignedPctNum },
+    { keys: ['is_big_cap'], label: '趋势大票', fmt: fmtBool },
     { keys: ['vol_shrink', 'shrink_ratio'], label: '缩量', fmt: fmtX },
     { keys: ['pct_20d'], label: '20日涨幅', fmt: fmtSignedPctNum },
     { keys: ['close_pos'], label: '收盘位置', fmt: fmtRatioPct },
