@@ -1,6 +1,6 @@
 {
  "date": "2026-12-10",
- "generated_at": "2026-12-10T15:57:21",
+ "generated_at": "2026-12-10T16:29:40",
  "data_quality": {
   "kline_stocks": 4869,
   "kline_ratio": 0.9937,
@@ -23,7 +23,7 @@
    "隔夜映射 v1.5：外围行情 12 个（美股指数/半导体/特斯拉/富时A50/黄金/原油/离岸人民币）+ 映射 3 条（美股与半导体阈值、特斯拉→机器人链、A50/港股→风险偏好；2026-12-10T15:28:29）；风险雷达：公告风险规则（high=立案/监管函件/退市/重大风险；mid=异常波动/减持/解禁/质押/诉讼/业绩预警/终止），扫描范围=当日涨停+信号候选 78 只，items≤80（高风险股票 4 / 中风险股票 3，公告 41 条）；解禁数据来自东财 RPT_LIFT_STAGE（82 条，关注池 2 条）；财经日历当前仅含解禁（宏观日历暂无数据源）；涨停股关联最新风险公告 19/59 只",
    "龙虎榜/财经日历 v1.6：龙虎榜来自该日无入库龙虎榜数据（历史回看不回溯龙虎榜快照）；游资识别用营业部关键词表（可扩展），拉萨席位归为 quant/散户（不计游资）；财经日历共 113 条（解禁 107 / 新股 6 / 关注池财报预约 0；宏观数据日历暂无稳定免费接口，新股/解禁时间以交易所公告为准）",
    "席位胜率 v1.7：只统计龙虎榜**买入侧**席位（跟买视角），样本=(date,code) 出现次数；次日胜率 = 买入后次日涨幅>0 的比例（后 3/5 日为对应平均涨幅）；游资标签来自营业部关键词表（启发式）；最小样本 5，窗口 60 个交易日（2026-09-09 ~ 2026-12-09）；样本（上榜天数 60 / 席位样本 7650 行 / 席位 535 个 / 达标 132 个）；按类型 5 类、胜率榜 30 条、知名游资 4 条；历史席位明细来自 scripts/backfill_lhb.py 回补（样本仍在增长，小样本胜率会波动）",
-   "辨识度核心池 v1.8（减法）：候选池=当日涨停+近10日曾涨停且今日强势(≥3%)或今日≥7%且近15日板块成员；评分维度=连板高度/题材地位/资金聚焦/封板质量/历史龙头/成交额绝对值/市场记忆；主线题材=涨停家数≥5，每题材核心≤5（core_per_theme），市场级核心≤12；tier 定义：龙头(题材第1+连板/资金领先) / 核心(题材内前几) / 边缘(有辨识度但不强) / 杂毛(过滤对象)；当日：涨停 59 + 强势 68 → 主线题材 15 个、市场核心 11 只（龙头 15 / 核心 34 / 边缘 47 / 杂毛 31）；涨停明细关联核心 59/59 只，信号中龙头/核心 7/23 条；前端「只看核心」默认开启",
+   "辨识度核心池 v1.8（减法）：候选池=当日涨停+近10日曾涨停且今日强势(≥3%)或今日≥7%且近15日板块成员；评分维度=连板高度/题材地位/资金聚焦/封板质量/历史龙头/成交额绝对值/市场记忆；主线题材=涨停家数≥5，每题材核心≤5（core_per_theme），市场级核心≤12；tier 定义：龙头(题材第1+连板/资金领先) / 核心(题材内前几) / 边缘(有辨识度但不强) / 杂毛(过滤对象)；当日：涨停 59 + 强势 68 → 主线题材 14 个、市场核心 11 只（龙头 15 / 核心 34 / 边缘 48 / 杂毛 30）；涨停明细关联核心 59/59 只，信号中龙头/核心 7/23 条；前端「只看核心」默认开启",
    "弱市韧性/冰点领先 v1.9（核心机制修正）：缩量弱市（黑夜）投机资金向核心聚拢抱团 → 核心更抗跌、冰点反转先走出来；放量强市（白天）核心最亮、涨幅最大。韧性分 0-12 已并入核心池总分；weak_alpha=近20日市场下跌日（上证跌≥0.3%）中个股相对指数的平均超额（%），reversal_lead=市场20日低点出现在近10日时个股自低点相对指数的超额（%）；weak_alpha≥0.3 自动加「弱市抗跌」、reversal_lead≥2 加「冰点领涨」；验证（6,848 段主升浪）：弱市同期核心超额 +1.52% vs 其余 -0.16%；冰点反转周核心 +2.20% vs -0.27%（胜率 55.9% vs 42.7%）；放量强市 +1.82% vs -0.32%、市场上涨周 +2.21% vs -0.28%。当日市场核心中 11 只带韧性分；涨停明细中「弱市抗跌」13 只、「冰点领涨」48 只",
    "核心地位/卡位 v2.0（只加不改，方法源自淘股吧「卡位与晋级」）：role 地位标签（妖股/空间高度/总龙/情绪风标/趋势龙头/趋势中军/分支老大/权重核心/前排跟风）；卡位指标 = 首封时间 first_seal、早封 early_seal（首封≤10:00 记 True）、开板次数 open_times、封单质量 seal_quality（封单额/成交额）；评分构成 = score_base + kawei_bonus（早封+2、封单质量≥0.3 +3 / ≥0.1 +2、开板≥5 次 -1，区间[-1,5]）+ role_bonus（妖股/空间高度/总龙 +3、情绪风标/趋势龙头/趋势中军 +2、分支老大/权重核心 +1，加成上限 +8）；断板池 broken_pool = 前一日涨停→今日断板且跌幅>-5%、成交额较涨停日缩量（≤0.95 倍）、不破前一日低点（收盘≥前低×0.98），tag=良性断板；当日：市场核心中 11 只有 role；涨停明细入池股 role 覆盖 59 只；信号中带 core_role 13 条；断板池 6 只（友升股份、东方嘉盛、新泉股份、灵动股份、好当家、长虹美菱）",
    "涨停池剔除了 ST（东财池口径）；2026-11-11 涨停池已按实时接口复核（82→85）",
@@ -2636,7 +2636,7 @@
    ],
    "ladder_complete": 1,
    "amount": 5250233460.0,
-   "pct_chg": 3.43,
+   "pct_chg": 3.42,
    "leader": {
     "code": "002612",
     "name": "朗姿股份",
@@ -6714,7 +6714,7 @@
      "pct_60d_hist": -30.8912
     },
     "core_tier": "核心",
-    "core_score": 60.8,
+    "core_score": 56.8,
     "core_role": "前排跟风",
     "identity_source": "signal_leader"
    }
@@ -7017,7 +7017,7 @@
     },
     "text": "趋势低吸形态 64 分，行业「半导体」，大盘情绪配合",
     "core_tier": "边缘",
-    "core_score": 60.8,
+    "core_score": 56.8,
     "core_role": "前排跟风"
    }
   ]
@@ -7031,10 +7031,10 @@
    "theme": "预制菜",
    "theme_zt_count": 2,
    "theme_rel_pct": 1.87,
-   "reason": null,
-   "limit_up_type": null,
-   "ths_high_days": null,
-   "is_again_limit": null,
+   "reason": "餐饮+资产出售+中华老字号+国企改革",
+   "limit_up_type": "换手板",
+   "ths_high_days": "7天5板",
+   "is_again_limit": 0,
    "ths_industry": "旅游及酒店",
    "industry_source": "ths",
    "ths_concepts": [
@@ -7233,10 +7233,10 @@
    "theme": "特色小镇",
    "theme_zt_count": 1,
    "theme_rel_pct": 1.1,
-   "reason": null,
-   "limit_up_type": null,
-   "ths_high_days": null,
-   "is_again_limit": null,
+   "reason": "半导体存储+企业级SSD+嵌入式存储扩产",
+   "limit_up_type": "换手板",
+   "ths_high_days": "3天3板",
+   "is_again_limit": 1,
    "ths_industry": "半导体",
    "industry_source": "em",
    "ths_concepts": [
@@ -7302,10 +7302,10 @@
    "theme": "云办公",
    "theme_zt_count": 2,
    "theme_rel_pct": 0.43,
-   "reason": null,
-   "limit_up_type": null,
-   "ths_high_days": null,
-   "is_again_limit": null,
+   "reason": "海缆+数据中心+网络安全",
+   "limit_up_type": "换手板",
+   "ths_high_days": "3天3板",
+   "is_again_limit": 0,
    "ths_industry": "通信服务",
    "industry_source": "ths",
    "ths_concepts": [
@@ -7439,15 +7439,17 @@
    "theme": null,
    "theme_zt_count": null,
    "theme_rel_pct": null,
-   "reason": null,
-   "limit_up_type": null,
-   "ths_high_days": null,
-   "is_again_limit": null,
+   "reason": "董事长提议回购+人形机器人+关节电机铁芯",
+   "limit_up_type": "换手板",
+   "ths_high_days": "2天2板",
+   "is_again_limit": 0,
    "ths_industry": "电机",
    "industry_source": "ths",
    "ths_concepts": [],
    "ths_block": null,
-   "events": [],
+   "events": [
+    "回购增持"
+   ],
    "risk": null,
    "lhb": null,
    "core": {
@@ -7962,10 +7964,10 @@
    "theme": "芯片概念",
    "theme_zt_count": 5,
    "theme_rel_pct": 0.65,
-   "reason": null,
-   "limit_up_type": null,
-   "ths_high_days": null,
-   "is_again_limit": null,
+   "reason": "GPU芯片+港机订单+定增注册",
+   "limit_up_type": "T字板",
+   "ths_high_days": "首板",
+   "is_again_limit": 0,
    "ths_industry": "工程机械",
    "industry_source": "ths",
    "ths_concepts": [
@@ -7974,7 +7976,10 @@
     "DeepSeek概念"
    ],
    "ths_block": null,
-   "events": [],
+   "events": [
+    "订单中标",
+    "新股次新"
+   ],
    "risk": {
     "level": "mid",
     "level_text": "中",
@@ -8033,10 +8038,10 @@
    "theme": "芯片概念",
    "theme_zt_count": 5,
    "theme_rel_pct": 0.65,
-   "reason": null,
-   "limit_up_type": null,
-   "ths_high_days": null,
-   "is_again_limit": null,
+   "reason": "四足机器人+天宇经纬+手机游戏+物联网",
+   "limit_up_type": "换手板",
+   "ths_high_days": "首板",
+   "is_again_limit": 0,
    "ths_industry": "通信服务",
    "industry_source": "ths",
    "ths_concepts": [
@@ -8105,10 +8110,10 @@
    "theme": "AI应用",
    "theme_zt_count": 2,
    "theme_rel_pct": 0.85,
-   "reason": null,
-   "limit_up_type": null,
-   "ths_high_days": null,
-   "is_again_limit": null,
+   "reason": "精密减速器+人形机器人+曲轴",
+   "limit_up_type": "换手板",
+   "ths_high_days": "首板",
+   "is_again_limit": 1,
    "ths_industry": "汽车零部件",
    "industry_source": "ths",
    "ths_concepts": [
@@ -8174,10 +8179,10 @@
    "theme": "国企改革",
    "theme_zt_count": 4,
    "theme_rel_pct": 0.52,
-   "reason": null,
-   "limit_up_type": null,
-   "ths_high_days": null,
-   "is_again_limit": null,
+   "reason": "华为昇腾+存储设备集采+算力服务+网络安全",
+   "limit_up_type": "换手板",
+   "ths_high_days": "首板",
+   "is_again_limit": 0,
    "ths_industry": "IT服务",
    "industry_source": "ths",
    "ths_concepts": [
@@ -8388,10 +8393,10 @@
    "theme": "量子科技",
    "theme_zt_count": 5,
    "theme_rel_pct": 0.16,
-   "reason": null,
-   "limit_up_type": null,
-   "ths_high_days": null,
-   "is_again_limit": null,
+   "reason": "AI安全网关+网络安全+卫星互联网安全",
+   "limit_up_type": "换手板",
+   "ths_high_days": "首板",
+   "is_again_limit": 1,
    "ths_industry": "软件开发",
    "industry_source": "ths",
    "ths_concepts": [
@@ -8455,10 +8460,10 @@
    "theme": "AI PC",
    "theme_zt_count": 2,
    "theme_rel_pct": 0.17,
-   "reason": null,
-   "limit_up_type": null,
-   "ths_high_days": null,
-   "is_again_limit": null,
+   "reason": "数据中心液冷+人形机器人+股份回购",
+   "limit_up_type": "换手板",
+   "ths_high_days": "首板",
+   "is_again_limit": 0,
    "ths_industry": "消费电子",
    "industry_source": "ths",
    "ths_concepts": [
@@ -8467,11 +8472,13 @@
     "F5G概念"
    ],
    "ths_block": null,
-   "events": [],
+   "events": [
+    "回购增持"
+   ],
    "risk": null,
    "lhb": null,
    "core": {
-    "score": 14.0,
+    "score": 28.0,
     "tier": "杂毛",
     "status": "涨停",
     "tags": [
@@ -8481,7 +8488,7 @@
     "weak_alpha": -2.93,
     "reversal_lead": 9.23,
     "role": "前排跟风",
-    "score_base": 14.0,
+    "score_base": 28.0,
     "kawei_bonus": 0.0,
     "role_bonus": 0.0,
     "first_seal": null,
@@ -8576,10 +8583,10 @@
    "theme": null,
    "theme_zt_count": null,
    "theme_rel_pct": null,
-   "reason": null,
-   "limit_up_type": null,
-   "ths_high_days": null,
-   "is_again_limit": null,
+   "reason": "七腾机器人+超薄PCB纤维板+铝板带",
+   "limit_up_type": "换手板",
+   "ths_high_days": "首板",
+   "is_again_limit": 0,
    "ths_industry": "家居用品",
    "industry_source": "ths",
    "ths_concepts": [],
@@ -8588,8 +8595,8 @@
    "risk": null,
    "lhb": null,
    "core": {
-    "score": 31.0,
-    "tier": "杂毛",
+    "score": 45.0,
+    "tier": "核心",
     "status": "涨停",
     "tags": [
      "冰点领涨",
@@ -8599,7 +8606,7 @@
     "weak_alpha": -1.13,
     "reversal_lead": 12.02,
     "role": "前排跟风",
-    "score_base": 28.0,
+    "score_base": 42.0,
     "kawei_bonus": 3.0,
     "role_bonus": 0.0,
     "first_seal": null,
@@ -8632,10 +8639,10 @@
    "theme": "柔性屏(折叠屏)",
    "theme_zt_count": 2,
    "theme_rel_pct": 0.29,
-   "reason": null,
-   "limit_up_type": null,
-   "ths_high_days": null,
-   "is_again_limit": null,
+   "reason": "磷化铟+半导体设备+石墨烯",
+   "limit_up_type": "换手板",
+   "ths_high_days": "首板",
+   "is_again_limit": 0,
    "ths_industry": "家居用品",
    "industry_source": "ths",
    "ths_concepts": [
@@ -8695,10 +8702,10 @@
    "theme": null,
    "theme_zt_count": null,
    "theme_rel_pct": null,
-   "reason": null,
-   "limit_up_type": null,
-   "ths_high_days": null,
-   "is_again_limit": null,
+   "reason": "人形机器人+华为昇腾+传动轴",
+   "limit_up_type": "换手板",
+   "ths_high_days": "首板",
+   "is_again_limit": 0,
    "ths_industry": "汽车零部",
    "industry_source": "em",
    "ths_concepts": [],
@@ -8750,7 +8757,7 @@
    "theme": "西部大开发",
    "theme_zt_count": 11,
    "theme_rel_pct": 10.53,
-   "reason": "重卡超充+数据中心+取向硅钢",
+   "reason": "数据中心变压器+重卡超充+取向硅钢",
    "limit_up_type": "换手板",
    "ths_high_days": "首板",
    "is_again_limit": 1,
@@ -9338,10 +9345,10 @@
    "theme": "信创",
    "theme_zt_count": 3,
    "theme_rel_pct": 0.4,
-   "reason": null,
-   "limit_up_type": null,
-   "ths_high_days": null,
-   "is_again_limit": null,
+   "reason": "具身智能数据集+AI影视+AI营销+算力",
+   "limit_up_type": "换手板",
+   "ths_high_days": "首板",
+   "is_again_limit": 0,
    "ths_industry": "文化传媒",
    "industry_source": "ths",
    "ths_concepts": [
@@ -9397,10 +9404,10 @@
    "theme": "网约车",
    "theme_zt_count": 1,
    "theme_rel_pct": 1.06,
-   "reason": null,
-   "limit_up_type": null,
-   "ths_high_days": null,
-   "is_again_limit": null,
+   "reason": "景区运营+文旅科技+央企",
+   "limit_up_type": "换手板",
+   "ths_high_days": "首板",
+   "is_again_limit": 0,
    "ths_industry": "旅游及酒店",
    "industry_source": "ths",
    "ths_concepts": [
@@ -9720,10 +9727,10 @@
    "theme": "白酒概念",
    "theme_zt_count": 4,
    "theme_rel_pct": 1.83,
-   "reason": null,
-   "limit_up_type": null,
-   "ths_high_days": null,
-   "is_again_limit": null,
+   "reason": "白酒+胖东来合作+国企改革",
+   "limit_up_type": "换手板",
+   "ths_high_days": "首板",
+   "is_again_limit": 0,
    "ths_industry": "白酒",
    "industry_source": "ths",
    "ths_concepts": [
@@ -9983,10 +9990,10 @@
    "theme": "芯片概念",
    "theme_zt_count": 5,
    "theme_rel_pct": 0.65,
-   "reason": null,
-   "limit_up_type": null,
-   "ths_high_days": null,
-   "is_again_limit": null,
+   "reason": "高阶HDI+存储芯片+光模块PCB",
+   "limit_up_type": "换手板",
+   "ths_high_days": "首板",
+   "is_again_limit": 0,
    "ths_industry": "元件",
    "industry_source": "ths",
    "ths_concepts": [
@@ -10009,8 +10016,8 @@
    },
    "lhb": null,
    "core": {
-    "score": 58.0,
-    "tier": "核心",
+    "score": 56.0,
+    "tier": "边缘",
     "status": "涨停",
     "tags": [
      "近期涨停频繁",
@@ -10022,7 +10029,7 @@
     "weak_alpha": -1.28,
     "reversal_lead": -10.68,
     "role": "趋势中军",
-    "score_base": 56.0,
+    "score_base": 54.0,
     "kawei_bonus": 0.0,
     "role_bonus": 2.0,
     "first_seal": "10:31:24",
@@ -10055,10 +10062,10 @@
    "theme": "国企改革",
    "theme_zt_count": 4,
    "theme_rel_pct": 0.52,
-   "reason": null,
-   "limit_up_type": null,
-   "ths_high_days": null,
-   "is_again_limit": null,
+   "reason": "聚乳酸+3D打印+产能投产",
+   "limit_up_type": "换手板",
+   "ths_high_days": "首板",
+   "is_again_limit": 0,
    "ths_industry": "塑料制品",
    "industry_source": "ths",
    "ths_concepts": [
@@ -10112,10 +10119,10 @@
    "theme": "硅能源",
    "theme_zt_count": 2,
    "theme_rel_pct": 0.23,
-   "reason": null,
-   "limit_up_type": null,
-   "ths_high_days": null,
-   "is_again_limit": null,
+   "reason": "光伏一体化+硅料硅片+TOPCon组件+经营范围变更",
+   "limit_up_type": "换手板",
+   "ths_high_days": "首板",
+   "is_again_limit": 0,
    "ths_industry": "光伏设备",
    "industry_source": "ths",
    "ths_concepts": [
@@ -10170,10 +10177,10 @@
    "theme": "芯片概念",
    "theme_zt_count": 5,
    "theme_rel_pct": 0.65,
-   "reason": null,
-   "limit_up_type": null,
-   "ths_high_days": null,
-   "is_again_limit": null,
+   "reason": "光刻胶配套+电子化学品+半导体附属装备",
+   "limit_up_type": "换手板",
+   "ths_high_days": "首板",
+   "is_again_limit": 0,
    "ths_industry": "环保设备",
    "industry_source": "ths",
    "ths_concepts": [
@@ -10492,10 +10499,10 @@
    "theme": null,
    "theme_zt_count": null,
    "theme_rel_pct": null,
-   "reason": null,
-   "limit_up_type": null,
-   "ths_high_days": null,
-   "is_again_limit": null,
+   "reason": "调味品+酱油+电商",
+   "limit_up_type": "换手板",
+   "ths_high_days": "首板",
+   "is_again_limit": 1,
    "ths_industry": "食品加工制造",
    "industry_source": "ths",
    "ths_concepts": [],
@@ -10548,10 +10555,10 @@
    "theme": "垃圾分类",
    "theme_zt_count": 2,
    "theme_rel_pct": 0.82,
-   "reason": null,
-   "limit_up_type": null,
-   "ths_high_days": null,
-   "is_again_limit": null,
+   "reason": "高端家电+外销+大消费",
+   "limit_up_type": "换手板",
+   "ths_high_days": "4天2板",
+   "is_again_limit": 0,
    "ths_industry": "白色家电",
    "industry_source": "ths",
    "ths_concepts": [
@@ -10883,12 +10890,17 @@
   },
   {
    "type": "订单中标",
-   "count": 2,
+   "count": 3,
    "stocks": [
     {
      "code": "002248",
      "name": "华东数控",
      "reason": "半导体订单+圆台磨床+工业母机"
+    },
+    {
+     "code": "002685",
+     "name": "华东重机",
+     "reason": "GPU芯片+港机订单+定增注册"
     },
     {
      "code": "002123",
@@ -10906,6 +10918,34 @@
      "time": "2026-12-10 14:32",
      "level": "C",
      "brief": "【机构：2026年第三季全球前十大晶圆代工厂总产值季增13.9%至609.4亿美元 再创新高】财联社12月10日电，根据TrendForce集邦咨询最新晶圆代工产业研究，2026年第三季全球前十大晶圆代工厂总产值成长至609.4亿美元，再创新高，季增幅为13.9%。在先进制程，增长动能来自iPhone新机、高性能运算（HPC）两大需求刺激出货。成熟制程方面，iPhone新机备货带动周边IC需求，以及AI周边IC订单续强，支撑成熟制程产能利用率在高位。此外，部分代工厂商下半年涨价的晶圆于第三季起生效，皆有利营收表现。观察第四季营收动态，HPC客户对于TSMC（台积电）、Samsung（三星）5/"
+    }
+   ]
+  },
+  {
+   "type": "回购增持",
+   "count": 3,
+   "stocks": [
+    {
+     "code": "603370",
+     "name": "华新精科",
+     "reason": "董事长提议回购+人形机器人+关节电机铁芯"
+    },
+    {
+     "code": "603890",
+     "name": "春秋电子",
+     "reason": "数据中心液冷+人形机器人+股份回购"
+    },
+    {
+     "code": "688797",
+     "name": "臻宝科技",
+     "reason": "半导体设备零部件+存储芯片+股份回购"
+    }
+   ],
+   "news": [
+    {
+     "time": "2026-12-10 14:59",
+     "level": "C",
+     "brief": "【港股不同集团近三日累计跌超40%】财联社12月10日电，不同集团(06090.HK)午后继续下挫，截至发稿跌15.95%，报18.76港元，成交超7200万港元，近三日累计跌约43%，盘中最低见18.10港元创52周新低。公司12月8日、9日连续回购合共涉资约2034万港元，仍未止跌。"
     }
    ]
   },
@@ -10940,20 +10980,20 @@
    ]
   },
   {
-   "type": "回购增持",
+   "type": "新股次新",
    "count": 1,
    "stocks": [
     {
-     "code": "688797",
-     "name": "臻宝科技",
-     "reason": "半导体设备零部件+存储芯片+股份回购"
+     "code": "002685",
+     "name": "华东重机",
+     "reason": "GPU芯片+港机订单+定增注册"
     }
    ],
    "news": [
     {
-     "time": "2026-12-10 14:59",
+     "time": "2026-12-10 15:20",
      "level": "C",
-     "brief": "【港股不同集团近三日累计跌超40%】财联社12月10日电，不同集团(06090.HK)午后继续下挫，截至发稿跌15.95%，报18.76港元，成交超7200万港元，近三日累计跌约43%，盘中最低见18.10港元创52周新低。公司12月8日、9日连续回购合共涉资约2034万港元，仍未止跌。"
+     "brief": "【湖南省财信产业基金管理公司增资至约95.7亿】财联社12月10日电，天眼查显示，近日，湖南省财信产业基金管理有限公司发生工商变更，注册资本由69.28亿人民币增至约95.7亿人民币，增幅约38%。湖南省财信产业基金管理有限公司成立于2001年1月，法定代表人为刘天学，经营范围包括受托管理私募产业基金及股权投资基金，创业投资，股权投资等。股东信息显示，该公司由湖南财信金融控股集团有限公司全资持股。"
     }
    ]
   },
@@ -10971,18 +11011,6 @@
      "time": "2026-12-10 15:00",
      "level": "C",
      "brief": "【国家发改委：2026年12月10日国内成品油价格不作调整】财联社12月10日电，据国家发改委，11月26日国内成品油价格调整以来，国际市场原油价格震荡运行，按现行国内成品油价格机制测算，本次调价的前10个工作日平均价格与上次调价前10个工作日平均价格相比，调价金额每吨不足50元。根据《石油价格管理办法》第七条规定，本次汽、柴油价格不作调整，未调金额纳入下次调价时累加或冲抵。"
-    }
-   ]
-  },
-  {
-   "type": "新股次新",
-   "count": 0,
-   "stocks": [],
-   "news": [
-    {
-     "time": "2026-12-10 15:20",
-     "level": "C",
-     "brief": "【湖南省财信产业基金管理公司增资至约95.7亿】财联社12月10日电，天眼查显示，近日，湖南省财信产业基金管理有限公司发生工商变更，注册资本由69.28亿人民币增至约95.7亿人民币，增幅约38%。湖南省财信产业基金管理有限公司成立于2001年1月，法定代表人为刘天学，经营范围包括受托管理私募产业基金及股权投资基金，创业投资，股权投资等。股东信息显示，该公司由湖南财信金融控股集团有限公司全资持股。"
     }
    ]
   }
@@ -11113,7 +11141,7 @@
   "summary": "纳斯达克 +0.16%、道琼斯 -0.01%、富时A50期货 +0.46%、恒生科技 +1.18% → 外围分化，映射方向分化：AI算力/半导体、机器人/具身智能、大盘/风险偏好"
  },
  "risk": {
-  "generated_at": "2026-12-10T15:57:19",
+  "generated_at": "2026-12-10T16:29:37",
   "date": "2026-12-10",
   "summary": {
    "high": 4,
@@ -12995,7 +13023,7 @@
  },
  "lhb": null,
  "lhb_stats": {
-  "generated_at": "2026-12-10T15:57:19",
+  "generated_at": "2026-12-10T16:29:37",
   "window_days": 60,
   "date_range": [
    "2026-09-09",
@@ -15087,16 +15115,16 @@
  ],
  "core_pool": {
   "date": "2026-12-10",
-  "generated_at": "2026-12-10T15:57:19",
+  "generated_at": "2026-12-10T16:29:38",
   "summary": {
    "zt": 59,
    "strong": 68,
-   "mainline_themes": 15,
+   "mainline_themes": 14,
    "market_core": 11,
    "龙头": 15,
    "核心": 34,
-   "边缘": 47,
-   "杂毛": 31
+   "边缘": 48,
+   "杂毛": 30
   },
   "market_core": [
    {
@@ -15314,7 +15342,7 @@
     "score": 61.8,
     "tier": "核心",
     "theme": "芯片概念",
-    "theme_rank": 6,
+    "theme_rank": 5,
     "theme_high": "3天3板",
     "tags": [
      "冰点领涨",
@@ -15796,7 +15824,7 @@
       "seal_amount": 0.0,
       "open_times": 0,
       "theme": "芯片概念",
-      "theme_rank": 6,
+      "theme_rank": 5,
       "theme_limit_up": 9,
       "theme_high": "3天3板",
       "tags": [
@@ -15824,9 +15852,9 @@
       "theme_core_rank": 5
      }
     ],
-    "edge_count": 18,
+    "edge_count": 19,
     "junk_count": 1,
-    "total": 24
+    "total": 25
    },
    {
     "name": "一带一路",
@@ -16437,6 +16465,134 @@
     "total": 6
    },
    {
+    "name": "机器人概念",
+    "family": "机器人/具身智能",
+    "board_code": "885517",
+    "limit_up_num": 5,
+    "high": "3天3板",
+    "days": 4,
+    "rank": 17,
+    "core": [
+     {
+      "code": "300473",
+      "name": "德尔股份",
+      "score": 55.7,
+      "status": "强势",
+      "pct_chg": 12.94,
+      "consecutive": 0,
+      "amount": 8.93,
+      "turnover": 13.0,
+      "first_seal": null,
+      "seal_amount": 0.0,
+      "open_times": 0,
+      "theme": "机器人概念",
+      "theme_rank": 1,
+      "theme_limit_up": 5,
+      "theme_high": "3天3板",
+      "tags": [
+       "强势延续",
+       "近期涨停频繁",
+       "二波候选",
+       "放量反包",
+       "未破60日线"
+      ],
+      "weak_alpha": -2.73,
+      "reversal_lead": -0.22,
+      "resilience": 0.0,
+      "max_gain60": 121.3,
+      "boards60": 8,
+      "drawdown_from_high": -18.4,
+      "tier": "核心",
+      "first_seal_sec": null,
+      "early_seal": false,
+      "seal_quality": 0.0,
+      "kawei_bonus": 0.0,
+      "score_base": 53.7,
+      "recent_max_cons": 1,
+      "role": "趋势龙头",
+      "role_bonus": 2.0,
+      "theme_core_rank": 1
+     },
+     {
+      "code": "688729",
+      "name": "屹唐股份",
+      "score": 52.2,
+      "status": "强势",
+      "pct_chg": 5.25,
+      "consecutive": 0,
+      "amount": 26.29,
+      "turnover": 5.3,
+      "first_seal": null,
+      "seal_amount": 0.0,
+      "open_times": 0,
+      "theme": "机器人概念",
+      "theme_rank": 2,
+      "theme_limit_up": 5,
+      "theme_high": "3天3板",
+      "tags": [
+       "冰点领涨",
+       "强势延续"
+      ],
+      "weak_alpha": 0.06,
+      "reversal_lead": 41.66,
+      "resilience": 7.0,
+      "max_gain60": 0.0,
+      "boards60": 0,
+      "drawdown_from_high": 0.0,
+      "tier": "核心",
+      "first_seal_sec": null,
+      "early_seal": false,
+      "seal_quality": 0.0,
+      "kawei_bonus": 0.0,
+      "score_base": 52.2,
+      "recent_max_cons": 1,
+      "role": "前排跟风",
+      "role_bonus": 0.0,
+      "theme_core_rank": 2
+     },
+     {
+      "code": "000910",
+      "name": "大亚圣象",
+      "score": 45.0,
+      "status": "涨停",
+      "pct_chg": 9.98,
+      "consecutive": 1,
+      "amount": 0.37,
+      "turnover": 1.4,
+      "first_seal": null,
+      "seal_amount": 0.21,
+      "open_times": 0,
+      "theme": "机器人概念",
+      "theme_rank": 5,
+      "theme_limit_up": 5,
+      "theme_high": "3天3板",
+      "tags": [
+       "冰点领涨",
+       "近期涨停频繁"
+      ],
+      "weak_alpha": -1.13,
+      "reversal_lead": 12.02,
+      "resilience": 5.0,
+      "max_gain60": 49.0,
+      "boards60": 5,
+      "drawdown_from_high": -33.3,
+      "tier": "核心",
+      "first_seal_sec": null,
+      "early_seal": false,
+      "seal_quality": 0.568,
+      "kawei_bonus": 3.0,
+      "score_base": 42.0,
+      "recent_max_cons": 0,
+      "role": "前排跟风",
+      "role_bonus": 0.0,
+      "theme_core_rank": 3
+     }
+    ],
+    "edge_count": 8,
+    "junk_count": 7,
+    "total": 18
+   },
+   {
     "name": "量子科技",
     "family": "量子科技",
     "board_code": "885730",
@@ -16561,97 +16717,6 @@
     "edge_count": 4,
     "junk_count": 2,
     "total": 9
-   },
-   {
-    "name": "机器人概念",
-    "family": "机器人/具身智能",
-    "board_code": "885517",
-    "limit_up_num": 5,
-    "high": "3天3板",
-    "days": 4,
-    "rank": 17,
-    "core": [
-     {
-      "code": "300473",
-      "name": "德尔股份",
-      "score": 55.7,
-      "status": "强势",
-      "pct_chg": 12.94,
-      "consecutive": 0,
-      "amount": 8.93,
-      "turnover": 13.0,
-      "first_seal": null,
-      "seal_amount": 0.0,
-      "open_times": 0,
-      "theme": "机器人概念",
-      "theme_rank": 1,
-      "theme_limit_up": 5,
-      "theme_high": "3天3板",
-      "tags": [
-       "强势延续",
-       "近期涨停频繁",
-       "二波候选",
-       "放量反包",
-       "未破60日线"
-      ],
-      "weak_alpha": -2.73,
-      "reversal_lead": -0.22,
-      "resilience": 0.0,
-      "max_gain60": 121.3,
-      "boards60": 8,
-      "drawdown_from_high": -18.4,
-      "tier": "核心",
-      "first_seal_sec": null,
-      "early_seal": false,
-      "seal_quality": 0.0,
-      "kawei_bonus": 0.0,
-      "score_base": 53.7,
-      "recent_max_cons": 1,
-      "role": "趋势龙头",
-      "role_bonus": 2.0,
-      "theme_core_rank": 1
-     },
-     {
-      "code": "688729",
-      "name": "屹唐股份",
-      "score": 52.2,
-      "status": "强势",
-      "pct_chg": 5.25,
-      "consecutive": 0,
-      "amount": 26.29,
-      "turnover": 5.3,
-      "first_seal": null,
-      "seal_amount": 0.0,
-      "open_times": 0,
-      "theme": "机器人概念",
-      "theme_rank": 2,
-      "theme_limit_up": 5,
-      "theme_high": "3天3板",
-      "tags": [
-       "冰点领涨",
-       "强势延续"
-      ],
-      "weak_alpha": 0.06,
-      "reversal_lead": 41.66,
-      "resilience": 7.0,
-      "max_gain60": 0.0,
-      "boards60": 0,
-      "drawdown_from_high": 0.0,
-      "tier": "核心",
-      "first_seal_sec": null,
-      "early_seal": false,
-      "seal_quality": 0.0,
-      "kawei_bonus": 0.0,
-      "score_base": 52.2,
-      "recent_max_cons": 1,
-      "role": "前排跟风",
-      "role_bonus": 0.0,
-      "theme_core_rank": 2
-     }
-    ],
-    "edge_count": 8,
-    "junk_count": 6,
-    "total": 16
    },
    {
     "name": "车联网(车路协同)",
@@ -16810,59 +16875,6 @@
     "total": 1
    },
    {
-    "name": "比亚迪概念",
-    "family": "新能源/汽车",
-    "board_code": "885997",
-    "limit_up_num": 5,
-    "high": "3天3板",
-    "days": 3,
-    "rank": 18,
-    "core": [
-     {
-      "code": "002579",
-      "name": "中京电子",
-      "score": 58.0,
-      "status": "涨停",
-      "pct_chg": 10.01,
-      "consecutive": 1,
-      "amount": 32.41,
-      "turnover": 34.0,
-      "first_seal": "10:31:24",
-      "seal_amount": 0.65,
-      "open_times": 1,
-      "theme": "比亚迪概念",
-      "theme_rank": 1,
-      "theme_limit_up": 5,
-      "theme_high": "3天3板",
-      "tags": [
-       "近期涨停频繁",
-       "二波候选",
-       "放量反包",
-       "未破60日线"
-      ],
-      "weak_alpha": -1.28,
-      "reversal_lead": -10.68,
-      "resilience": 0.0,
-      "max_gain60": 105.2,
-      "boards60": 8,
-      "drawdown_from_high": -24.8,
-      "tier": "核心",
-      "first_seal_sec": 37884,
-      "early_seal": false,
-      "seal_quality": 0.02,
-      "kawei_bonus": 0.0,
-      "score_base": 56.0,
-      "recent_max_cons": 0,
-      "role": "趋势中军",
-      "role_bonus": 2.0,
-      "theme_core_rank": 1
-     }
-    ],
-    "edge_count": 0,
-    "junk_count": 0,
-    "total": 1
-   },
-   {
     "name": "IP经济(谷子经济)",
     "family": "其他题材",
     "board_code": "886095",
@@ -16916,7 +16928,7 @@
   ],
   "non_mainline": {
    "themes": 13,
-   "stocks": 41
+   "stocks": 39
   },
   "family_groups": [
    {
@@ -16965,13 +16977,13 @@
       "days": 1
      },
      {
-      "name": "无题材归属",
+      "name": "工业互联网",
       "limit_up_num": 0,
       "high": null,
       "days": null
      },
      {
-      "name": "工业互联网",
+      "name": "无题材归属",
       "limit_up_num": 0,
       "high": null,
       "days": null
@@ -17463,8 +17475,8 @@
      }
     ],
     "edge_count": 4,
-    "junk_count": 21,
-    "total": 44,
+    "junk_count": 19,
+    "total": 42,
     "leader_theme": "西部大开发",
     "limit_up_num": 11,
     "high": "3天2板",
@@ -17481,7 +17493,7 @@
       "role": "分支老大",
       "from_theme": "机器人概念",
       "to_theme": "车联网(车路协同)",
-      "reason": "四足机器人+物联网+手机游戏"
+      "reason": "四足机器人+天宇经纬+手机游戏+物联网"
      }
     ]
    },
@@ -17667,7 +17679,7 @@
       "seal_amount": 0.0,
       "open_times": 0,
       "theme": "芯片概念",
-      "theme_rank": 6,
+      "theme_rank": 5,
       "theme_limit_up": 9,
       "theme_high": "3天3板",
       "tags": [
@@ -17732,9 +17744,9 @@
       "origin_theme": "数据中心(AIDC)"
      }
     ],
-    "edge_count": 18,
+    "edge_count": 19,
     "junk_count": 1,
-    "total": 25,
+    "total": 26,
     "leader_theme": "芯片概念",
     "limit_up_num": 9,
     "high": "3天3板",
@@ -17742,6 +17754,17 @@
     "rank": 2,
     "theme_count": 2,
     "reassigned": [
+     {
+      "code": "002579",
+      "name": "中京电子",
+      "pct_chg": 10.01,
+      "amount": 32.4,
+      "tier": "边缘",
+      "role": "趋势中军",
+      "from_theme": "机器人概念",
+      "to_theme": "芯片概念",
+      "reason": "高阶HDI+存储芯片+光模块PCB"
+     },
      {
       "code": "688797",
       "name": "臻宝科技",
@@ -17773,7 +17796,7 @@
       "role": "前排跟风",
       "from_theme": "专精特新",
       "to_theme": "芯片概念",
-      "reason": "GPU芯片+港口装卸设备+定增注册"
+      "reason": "GPU芯片+港机订单+定增注册"
      },
      {
       "code": "603324",
@@ -18352,6 +18375,199 @@
     ]
    },
    {
+    "family": "机器人/具身智能",
+    "themes": [
+     {
+      "name": "机器人概念",
+      "limit_up_num": 5,
+      "high": "3天3板",
+      "days": 4
+     }
+    ],
+    "core": [
+     {
+      "code": "300473",
+      "name": "德尔股份",
+      "score": 55.7,
+      "status": "强势",
+      "pct_chg": 12.94,
+      "consecutive": 0,
+      "amount": 8.93,
+      "turnover": 13.0,
+      "first_seal": null,
+      "seal_amount": 0.0,
+      "open_times": 0,
+      "theme": "机器人概念",
+      "theme_rank": 1,
+      "theme_limit_up": 5,
+      "theme_high": "3天3板",
+      "tags": [
+       "强势延续",
+       "近期涨停频繁",
+       "二波候选",
+       "放量反包",
+       "未破60日线"
+      ],
+      "weak_alpha": -2.73,
+      "reversal_lead": -0.22,
+      "resilience": 0.0,
+      "max_gain60": 121.3,
+      "boards60": 8,
+      "drawdown_from_high": -18.4,
+      "tier": "核心",
+      "first_seal_sec": null,
+      "early_seal": false,
+      "seal_quality": 0.0,
+      "kawei_bonus": 0.0,
+      "score_base": 53.7,
+      "recent_max_cons": 1,
+      "role": "趋势龙头",
+      "role_bonus": 2.0,
+      "origin_theme": "机器人概念"
+     },
+     {
+      "code": "688729",
+      "name": "屹唐股份",
+      "score": 52.2,
+      "status": "强势",
+      "pct_chg": 5.25,
+      "consecutive": 0,
+      "amount": 26.29,
+      "turnover": 5.3,
+      "first_seal": null,
+      "seal_amount": 0.0,
+      "open_times": 0,
+      "theme": "机器人概念",
+      "theme_rank": 2,
+      "theme_limit_up": 5,
+      "theme_high": "3天3板",
+      "tags": [
+       "冰点领涨",
+       "强势延续"
+      ],
+      "weak_alpha": 0.06,
+      "reversal_lead": 41.66,
+      "resilience": 7.0,
+      "max_gain60": 0.0,
+      "boards60": 0,
+      "drawdown_from_high": 0.0,
+      "tier": "核心",
+      "first_seal_sec": null,
+      "early_seal": false,
+      "seal_quality": 0.0,
+      "kawei_bonus": 0.0,
+      "score_base": 52.2,
+      "recent_max_cons": 1,
+      "role": "前排跟风",
+      "role_bonus": 0.0,
+      "origin_theme": "机器人概念"
+     },
+     {
+      "code": "000910",
+      "name": "大亚圣象",
+      "score": 45.0,
+      "status": "涨停",
+      "pct_chg": 9.98,
+      "consecutive": 1,
+      "amount": 0.37,
+      "turnover": 1.4,
+      "first_seal": null,
+      "seal_amount": 0.21,
+      "open_times": 0,
+      "theme": "机器人概念",
+      "theme_rank": 5,
+      "theme_limit_up": 5,
+      "theme_high": "3天3板",
+      "tags": [
+       "冰点领涨",
+       "近期涨停频繁"
+      ],
+      "weak_alpha": -1.13,
+      "reversal_lead": 12.02,
+      "resilience": 5.0,
+      "max_gain60": 49.0,
+      "boards60": 5,
+      "drawdown_from_high": -33.3,
+      "tier": "核心",
+      "first_seal_sec": null,
+      "early_seal": false,
+      "seal_quality": 0.568,
+      "kawei_bonus": 3.0,
+      "score_base": 42.0,
+      "recent_max_cons": 0,
+      "role": "前排跟风",
+      "role_bonus": 0.0,
+      "origin_theme": "机器人概念"
+     }
+    ],
+    "edge_count": 8,
+    "junk_count": 7,
+    "total": 18,
+    "leader_theme": "机器人概念",
+    "limit_up_num": 5,
+    "high": "3天3板",
+    "days": 4,
+    "rank": 17,
+    "theme_count": 1,
+    "reassigned": [
+     {
+      "code": "688729",
+      "name": "屹唐股份",
+      "pct_chg": 5.25,
+      "amount": 26.3,
+      "tier": "核心",
+      "role": "前排跟风",
+      "from_theme": "芯片概念",
+      "to_theme": "机器人概念",
+      "reason": "半导体设备+干法去胶+存储芯片+人形机器人"
+     },
+     {
+      "code": "300473",
+      "name": "德尔股份",
+      "pct_chg": 12.94,
+      "amount": 8.9,
+      "tier": "核心",
+      "role": "趋势龙头",
+      "from_theme": "华为概念",
+      "to_theme": "机器人概念",
+      "reason": "机器人零部件+具身智能+固态电池"
+     },
+     {
+      "code": "301311",
+      "name": "昆船智能",
+      "pct_chg": 4.15,
+      "amount": 5.6,
+      "tier": "杂毛",
+      "role": "前排跟风",
+      "from_theme": "华为概念",
+      "to_theme": "机器人概念",
+      "reason": "烟草装备+机器人+智能物流+中船系"
+     },
+     {
+      "code": "002406",
+      "name": "远东传动",
+      "pct_chg": 10.06,
+      "amount": 3.2,
+      "tier": "边缘",
+      "role": "前排跟风",
+      "from_theme": "新能源汽车",
+      "to_theme": "机器人概念",
+      "reason": "人形机器人+华为昇腾+传动轴"
+     },
+     {
+      "code": "000030",
+      "name": "富奥股份",
+      "pct_chg": 10.09,
+      "amount": 0.7,
+      "tier": "边缘",
+      "role": "前排跟风",
+      "from_theme": "低空经济",
+      "to_theme": "机器人概念",
+      "reason": "机器人+电控减振器+智能底盘+控股股东变更"
+     }
+    ]
+   },
+   {
     "family": "量子科技",
     "themes": [
      {
@@ -18576,324 +18792,6 @@
     ]
    },
    {
-    "family": "新能源/汽车",
-    "themes": [
-     {
-      "name": "比亚迪概念",
-      "limit_up_num": 5,
-      "high": "3天3板",
-      "days": 3
-     },
-     {
-      "name": "储能",
-      "limit_up_num": 0,
-      "high": null,
-      "days": null
-     },
-     {
-      "name": "新能源汽车",
-      "limit_up_num": 0,
-      "high": null,
-      "days": null
-     }
-    ],
-    "core": [
-     {
-      "code": "000716",
-      "name": "黑芝麻",
-      "score": 74.6,
-      "status": "强势",
-      "pct_chg": 4.58,
-      "consecutive": 0,
-      "amount": 6.75,
-      "turnover": 15.5,
-      "first_seal": null,
-      "seal_amount": 0.0,
-      "open_times": 0,
-      "theme": "储能",
-      "theme_rank": 1,
-      "theme_limit_up": 41,
-      "theme_high": "6天4板",
-      "tags": [
-       "冰点领涨",
-       "强势延续",
-       "近10日3板",
-       "近期涨停频繁"
-      ],
-      "weak_alpha": 0.29,
-      "reversal_lead": 22.4,
-      "resilience": 7.0,
-      "max_gain60": 46.9,
-      "boards60": 4,
-      "drawdown_from_high": -12.3,
-      "tier": "龙头",
-      "first_seal_sec": null,
-      "early_seal": false,
-      "seal_quality": 0.0,
-      "kawei_bonus": 0.0,
-      "score_base": 73.6,
-      "recent_max_cons": 3,
-      "role": "分支老大",
-      "role_bonus": 1.0,
-      "origin_theme": "储能"
-     },
-     {
-      "code": "300991",
-      "name": "创益通",
-      "score": 63.2,
-      "status": "强势",
-      "pct_chg": 9.41,
-      "consecutive": 0,
-      "amount": 4.61,
-      "turnover": 16.8,
-      "first_seal": null,
-      "seal_amount": 0.0,
-      "open_times": 0,
-      "theme": "新能源汽车",
-      "theme_rank": 1,
-      "theme_limit_up": 27,
-      "theme_high": "4天2板",
-      "tags": [
-       "冰点领涨",
-       "强势延续"
-      ],
-      "weak_alpha": -3.71,
-      "reversal_lead": 32.04,
-      "resilience": 5.0,
-      "max_gain60": 0.0,
-      "boards60": 0,
-      "drawdown_from_high": 0.0,
-      "tier": "龙头",
-      "first_seal_sec": null,
-      "early_seal": false,
-      "seal_quality": 0.0,
-      "kawei_bonus": 0.0,
-      "score_base": 62.2,
-      "recent_max_cons": 1,
-      "role": "分支老大",
-      "role_bonus": 1.0,
-      "origin_theme": "新能源汽车"
-     },
-     {
-      "code": "002579",
-      "name": "中京电子",
-      "score": 58.0,
-      "status": "涨停",
-      "pct_chg": 10.01,
-      "consecutive": 1,
-      "amount": 32.41,
-      "turnover": 34.0,
-      "first_seal": "10:31:24",
-      "seal_amount": 0.65,
-      "open_times": 1,
-      "theme": "比亚迪概念",
-      "theme_rank": 1,
-      "theme_limit_up": 5,
-      "theme_high": "3天3板",
-      "tags": [
-       "近期涨停频繁",
-       "二波候选",
-       "放量反包",
-       "未破60日线"
-      ],
-      "weak_alpha": -1.28,
-      "reversal_lead": -10.68,
-      "resilience": 0.0,
-      "max_gain60": 105.2,
-      "boards60": 8,
-      "drawdown_from_high": -24.8,
-      "tier": "核心",
-      "first_seal_sec": 37884,
-      "early_seal": false,
-      "seal_quality": 0.02,
-      "kawei_bonus": 0.0,
-      "score_base": 56.0,
-      "recent_max_cons": 0,
-      "role": "趋势中军",
-      "role_bonus": 2.0,
-      "origin_theme": "比亚迪概念"
-     }
-    ],
-    "edge_count": 2,
-    "junk_count": 0,
-    "total": 5,
-    "leader_theme": "比亚迪概念",
-    "limit_up_num": 5,
-    "high": "3天3板",
-    "days": 3,
-    "rank": 18,
-    "theme_count": 3,
-    "reassigned": [
-     {
-      "code": "002579",
-      "name": "中京电子",
-      "pct_chg": 10.01,
-      "amount": 32.4,
-      "tier": "核心",
-      "role": "趋势中军",
-      "from_theme": "机器人概念",
-      "to_theme": "比亚迪概念",
-      "reason": "高阶HDI+算力+光模块PCB+人形机器人"
-     }
-    ]
-   },
-   {
-    "family": "机器人/具身智能",
-    "themes": [
-     {
-      "name": "机器人概念",
-      "limit_up_num": 5,
-      "high": "3天3板",
-      "days": 4
-     }
-    ],
-    "core": [
-     {
-      "code": "300473",
-      "name": "德尔股份",
-      "score": 55.7,
-      "status": "强势",
-      "pct_chg": 12.94,
-      "consecutive": 0,
-      "amount": 8.93,
-      "turnover": 13.0,
-      "first_seal": null,
-      "seal_amount": 0.0,
-      "open_times": 0,
-      "theme": "机器人概念",
-      "theme_rank": 1,
-      "theme_limit_up": 5,
-      "theme_high": "3天3板",
-      "tags": [
-       "强势延续",
-       "近期涨停频繁",
-       "二波候选",
-       "放量反包",
-       "未破60日线"
-      ],
-      "weak_alpha": -2.73,
-      "reversal_lead": -0.22,
-      "resilience": 0.0,
-      "max_gain60": 121.3,
-      "boards60": 8,
-      "drawdown_from_high": -18.4,
-      "tier": "核心",
-      "first_seal_sec": null,
-      "early_seal": false,
-      "seal_quality": 0.0,
-      "kawei_bonus": 0.0,
-      "score_base": 53.7,
-      "recent_max_cons": 1,
-      "role": "趋势龙头",
-      "role_bonus": 2.0,
-      "origin_theme": "机器人概念"
-     },
-     {
-      "code": "688729",
-      "name": "屹唐股份",
-      "score": 52.2,
-      "status": "强势",
-      "pct_chg": 5.25,
-      "consecutive": 0,
-      "amount": 26.29,
-      "turnover": 5.3,
-      "first_seal": null,
-      "seal_amount": 0.0,
-      "open_times": 0,
-      "theme": "机器人概念",
-      "theme_rank": 2,
-      "theme_limit_up": 5,
-      "theme_high": "3天3板",
-      "tags": [
-       "冰点领涨",
-       "强势延续"
-      ],
-      "weak_alpha": 0.06,
-      "reversal_lead": 41.66,
-      "resilience": 7.0,
-      "max_gain60": 0.0,
-      "boards60": 0,
-      "drawdown_from_high": 0.0,
-      "tier": "核心",
-      "first_seal_sec": null,
-      "early_seal": false,
-      "seal_quality": 0.0,
-      "kawei_bonus": 0.0,
-      "score_base": 52.2,
-      "recent_max_cons": 1,
-      "role": "前排跟风",
-      "role_bonus": 0.0,
-      "origin_theme": "机器人概念"
-     }
-    ],
-    "edge_count": 8,
-    "junk_count": 6,
-    "total": 16,
-    "leader_theme": "机器人概念",
-    "limit_up_num": 5,
-    "high": "3天3板",
-    "days": 4,
-    "rank": 17,
-    "theme_count": 1,
-    "reassigned": [
-     {
-      "code": "688729",
-      "name": "屹唐股份",
-      "pct_chg": 5.25,
-      "amount": 26.3,
-      "tier": "核心",
-      "role": "前排跟风",
-      "from_theme": "芯片概念",
-      "to_theme": "机器人概念",
-      "reason": "半导体设备+干法去胶+存储芯片+人形机器人"
-     },
-     {
-      "code": "300473",
-      "name": "德尔股份",
-      "pct_chg": 12.94,
-      "amount": 8.9,
-      "tier": "核心",
-      "role": "趋势龙头",
-      "from_theme": "华为概念",
-      "to_theme": "机器人概念",
-      "reason": "机器人零部件+具身智能+固态电池"
-     },
-     {
-      "code": "301311",
-      "name": "昆船智能",
-      "pct_chg": 4.15,
-      "amount": 5.6,
-      "tier": "杂毛",
-      "role": "前排跟风",
-      "from_theme": "华为概念",
-      "to_theme": "机器人概念",
-      "reason": "烟草装备+机器人+智能物流+中船系"
-     },
-     {
-      "code": "002406",
-      "name": "远东传动",
-      "pct_chg": 10.06,
-      "amount": 3.2,
-      "tier": "边缘",
-      "role": "前排跟风",
-      "from_theme": "新能源汽车",
-      "to_theme": "机器人概念",
-      "reason": "华为昇腾+参股黄河信产+机器人+传动轴"
-     },
-     {
-      "code": "000030",
-      "name": "富奥股份",
-      "pct_chg": 10.09,
-      "amount": 0.7,
-      "tier": "边缘",
-      "role": "前排跟风",
-      "from_theme": "低空经济",
-      "to_theme": "机器人概念",
-      "reason": "机器人+电控减振器+智能底盘+控股股东变更"
-     }
-    ]
-   },
-   {
     "family": "人工智能/大模型",
     "themes": [
      {
@@ -19070,6 +18968,111 @@
     "days": null,
     "rank": null,
     "theme_count": 1,
+    "reassigned": []
+   },
+   {
+    "family": "新能源/汽车",
+    "themes": [
+     {
+      "name": "储能",
+      "limit_up_num": 0,
+      "high": null,
+      "days": null
+     },
+     {
+      "name": "新能源汽车",
+      "limit_up_num": 0,
+      "high": null,
+      "days": null
+     }
+    ],
+    "core": [
+     {
+      "code": "000716",
+      "name": "黑芝麻",
+      "score": 74.6,
+      "status": "强势",
+      "pct_chg": 4.58,
+      "consecutive": 0,
+      "amount": 6.75,
+      "turnover": 15.5,
+      "first_seal": null,
+      "seal_amount": 0.0,
+      "open_times": 0,
+      "theme": "储能",
+      "theme_rank": 1,
+      "theme_limit_up": 41,
+      "theme_high": "6天4板",
+      "tags": [
+       "冰点领涨",
+       "强势延续",
+       "近10日3板",
+       "近期涨停频繁"
+      ],
+      "weak_alpha": 0.29,
+      "reversal_lead": 22.4,
+      "resilience": 7.0,
+      "max_gain60": 46.9,
+      "boards60": 4,
+      "drawdown_from_high": -12.3,
+      "tier": "龙头",
+      "first_seal_sec": null,
+      "early_seal": false,
+      "seal_quality": 0.0,
+      "kawei_bonus": 0.0,
+      "score_base": 73.6,
+      "recent_max_cons": 3,
+      "role": "分支老大",
+      "role_bonus": 1.0,
+      "origin_theme": "储能"
+     },
+     {
+      "code": "300991",
+      "name": "创益通",
+      "score": 63.2,
+      "status": "强势",
+      "pct_chg": 9.41,
+      "consecutive": 0,
+      "amount": 4.61,
+      "turnover": 16.8,
+      "first_seal": null,
+      "seal_amount": 0.0,
+      "open_times": 0,
+      "theme": "新能源汽车",
+      "theme_rank": 1,
+      "theme_limit_up": 27,
+      "theme_high": "4天2板",
+      "tags": [
+       "冰点领涨",
+       "强势延续"
+      ],
+      "weak_alpha": -3.71,
+      "reversal_lead": 32.04,
+      "resilience": 5.0,
+      "max_gain60": 0.0,
+      "boards60": 0,
+      "drawdown_from_high": 0.0,
+      "tier": "龙头",
+      "first_seal_sec": null,
+      "early_seal": false,
+      "seal_quality": 0.0,
+      "kawei_bonus": 0.0,
+      "score_base": 62.2,
+      "recent_max_cons": 1,
+      "role": "分支老大",
+      "role_bonus": 1.0,
+      "origin_theme": "新能源汽车"
+     }
+    ],
+    "edge_count": 2,
+    "junk_count": 0,
+    "total": 4,
+    "leader_theme": null,
+    "limit_up_num": 0,
+    "high": null,
+    "days": null,
+    "rank": null,
+    "theme_count": 2,
     "reassigned": []
    },
    {
@@ -19257,8 +19260,8 @@
   "date": "2026-12-10",
   "zt_pool": {
    "em": 59,
-   "ths": 38,
-   "diff": -21,
+   "ths": 60,
+   "diff": 1,
    "note": "东财/同花顺涨停池口径差异（ST/新股/退市整理等剔除规则不同）"
   },
   "blown": {
@@ -19270,31 +19273,31 @@
    {
     "height": 4,
     "ours": 2,
-    "ths": 1,
-    "ok": false
+    "ths": 2,
+    "ok": true
    },
    {
     "height": 3,
     "ours": 4,
-    "ths": 2,
-    "ok": false
+    "ths": 4,
+    "ok": true
    },
    {
     "height": 2,
     "ours": 7,
-    "ths": 6,
-    "ok": false
+    "ths": 7,
+    "ok": true
    }
   ]
  },
  "hot_rank": {
-  "generated_at": "2026-12-10T15:27:00",
+  "generated_at": "2026-12-10T16:28:00",
   "day": [
    {
     "rank": 1,
     "code": "000158",
     "name": "常山北明",
-    "hot": 8808670,
+    "hot": 8505090,
     "pct": 0.59,
     "reason": null,
     "tags": [
@@ -19306,7 +19309,7 @@
     "rank": 2,
     "code": "600839",
     "name": "四川长虹",
-    "hot": 6384463,
+    "hot": 6245833,
     "pct": 3.67,
     "reason": null,
     "tags": [
@@ -19318,7 +19321,7 @@
     "rank": 3,
     "code": "600410",
     "name": "华胜天成",
-    "hot": 6102161,
+    "hot": 5975000,
     "pct": -2.39,
     "reason": null,
     "tags": [
@@ -19330,7 +19333,7 @@
     "rank": 4,
     "code": "002242",
     "name": "九阳股份",
-    "hot": 5211892,
+    "hot": 4791693,
     "pct": 3.64,
     "reason": null,
     "tags": [
@@ -19342,7 +19345,7 @@
     "rank": 5,
     "code": "002086",
     "name": "东方海洋",
-    "hot": 4998260,
+    "hot": 4646668,
     "pct": 7.27,
     "reason": null,
     "tags": [
@@ -19354,67 +19357,67 @@
     "rank": 6,
     "code": "000066",
     "name": "中国长城",
-    "hot": 4712223,
+    "hot": 4566920,
     "pct": -1.78,
     "reason": null,
     "tags": [
-     "东数西算(算力)",
-     "AI PC"
+     "量子科技",
+     "国产操作系统"
     ]
    },
    {
     "rank": 7,
     "code": "002261",
     "name": "拓维信息",
-    "hot": 4478309,
+    "hot": 4383407,
     "pct": -5.3,
     "reason": null,
     "tags": [
-     "华为昇腾",
-     "华为欧拉"
+     "华为盘古",
+     "华为昇腾"
     ]
    },
    {
     "rank": 8,
     "code": "002642",
     "name": "荣联科技",
-    "hot": 3490483,
+    "hot": 3603888,
     "pct": 9.97,
     "reason": "1、据2026年12月1日官微，公司承建的全国海关信息中心智能算力平台项目入选《2026全国数字经济应用场景优秀案例》，平台覆盖AI算力集群、高速存储、智能算力调度全链路能力建设。 2、据2026年11月20日公告，公司收到A客户《成交通知…",
     "tags": [
      "华为鲲鹏",
-     "华为昇腾"
+     "数据安全"
     ]
    },
    {
     "rank": 9,
     "code": "002268",
     "name": "电科网安",
-    "hot": 3244359,
+    "hot": 3209613,
     "pct": 3.95,
     "reason": null,
     "tags": [
-     "财税数字化",
-     "数字货币"
+     "数字货币",
+     "跨境支付(CIPS)"
     ]
    },
    {
     "rank": 10,
-    "code": "002131",
-    "name": "利欧股份",
-    "hot": 3010448,
-    "pct": -1.91,
-    "reason": null,
+    "code": "002579",
+    "name": "中京电子",
+    "hot": 2940895,
+    "pct": 10.01,
+    "reason": "行业原因： 1、美联储加息与英伟达财报落地后，隔夜美股芯片股全线爆发，海外科技硬件链风险偏好修复。 2、海外AI服务器与高速互连需求带动PCB景气延续。 公司原因： 1、据2026年9月15日业绩说明会，公司9-11阶高阶HDI产品主要用于…",
     "tags": [
-     "小红书概念",
-     "快手概念"
+     "共封装光学(CPO)",
+     "PCB概念"
     ]
    },
    {
     "rank": 11,
     "code": "002685",
     "name": "华东重机",
-    "hot": 2915330,
+    "hot": 2916901,
     "pct": 10.0,
     "reason": "行业原因： 1、美联储12月议息会议加息25个基点落地、英伟达10-Q财报落地，隔夜美股芯片股全线爆发，美光科技涨超11%，全球半导体风险偏好修复。 2、三星电子确认四季度DRAM价格环比上涨约20%、AI算力需求持续拉动，存储、设备、材料…",
     "tags": [
@@ -19424,33 +19427,45 @@
    },
    {
     "rank": 12,
-    "code": "002579",
-    "name": "中京电子",
-    "hot": 2687903,
-    "pct": 10.01,
-    "reason": "行业原因： 1、美联储加息与英伟达财报落地后，隔夜美股芯片股全线爆发，海外科技硬件链风险偏好修复。 2、海外AI服务器与高速互连需求带动PCB景气延续。 公司原因： 1、据2026年9月15日业绩说明会，公司9-11阶高阶HDI产品主要用于…",
+    "code": "002456",
+    "name": "欧菲光",
+    "hot": 2727749,
+    "pct": 1.26,
+    "reason": null,
     "tags": [
-     "共封装光学(CPO)",
-     "PCB概念"
+     "星闪概念",
+     "长安汽车概念"
     ]
    },
    {
     "rank": 13,
-    "code": "002456",
-    "name": "欧菲光",
-    "hot": 2618851,
-    "pct": 1.26,
+    "code": "002131",
+    "name": "利欧股份",
+    "hot": 2689167,
+    "pct": -1.91,
     "reason": null,
     "tags": [
-     "虚拟现实",
-     "星闪概念"
+     "小红书概念",
+     "快手概念"
     ]
    },
    {
     "rank": 14,
+    "code": "000555",
+    "name": "神州信息",
+    "hot": 2438405,
+    "pct": 3.05,
+    "reason": null,
+    "tags": [
+     "数字货币",
+     "跨境支付(CIPS)"
+    ]
+   },
+   {
+    "rank": 15,
     "code": "300308",
     "name": "中际旭创",
-    "hot": 2453809,
+    "hot": 2385745,
     "pct": 2.23,
     "reason": null,
     "tags": [
@@ -19459,22 +19474,34 @@
     ]
    },
    {
-    "rank": 15,
-    "code": "000521",
-    "name": "长虹美菱",
-    "hot": 2394454,
-    "pct": -4.79,
+    "rank": 16,
+    "code": "300502",
+    "name": "新易盛",
+    "hot": 2322592,
+    "pct": 3.46,
     "reason": null,
     "tags": [
-     "高股息精选",
-     "冷链物流"
+     "共封装光学(CPO)",
+     "5G"
     ]
    },
    {
-    "rank": 16,
+    "rank": 17,
+    "code": "600198",
+    "name": "大唐电信",
+    "hot": 2259984,
+    "pct": 8.11,
+    "reason": null,
+    "tags": [
+     "量子科技",
+     "移动支付"
+    ]
+   },
+   {
+    "rank": 18,
     "code": "002197",
     "name": "证通电子",
-    "hot": 2393242,
+    "hot": 2249867,
     "pct": 1.36,
     "reason": null,
     "tags": [
@@ -19483,51 +19510,27 @@
     ]
    },
    {
-    "rank": 17,
-    "code": "300502",
-    "name": "新易盛",
-    "hot": 2338825,
-    "pct": 3.46,
-    "reason": null,
-    "tags": [
-     "共封装光学(CPO)",
-     "芯片概念"
-    ]
-   },
-   {
-    "rank": 18,
-    "code": "000555",
-    "name": "神州信息",
-    "hot": 2285553,
-    "pct": 3.05,
-    "reason": null,
-    "tags": [
-     "数字货币",
-     "华为鲲鹏"
-    ]
-   },
-   {
     "rank": 19,
-    "code": "688825",
-    "name": "长鑫科技",
-    "hot": 2104658,
-    "pct": 2.08,
+    "code": "000521",
+    "name": "长虹美菱",
+    "hot": 2172405,
+    "pct": -4.79,
     "reason": null,
     "tags": [
-     "国家大基金持股",
-     "存储芯片"
+     "高股息精选",
+     "血氧仪"
     ]
    },
    {
     "rank": 20,
-    "code": "600198",
-    "name": "大唐电信",
-    "hot": 2092284,
-    "pct": 8.11,
-    "reason": null,
+    "code": "601579",
+    "name": "会稽山",
+    "hot": 2128729,
+    "pct": 9.98,
+    "reason": "行业原因： 据国盛证券12月6日研报，白酒板块有望迎来“基本面筑底企稳+估值与筹码底+防御风格受益”三重共振，行业配置价值凸显。 公司原因： 1、据2026年10月30日互动易，公司第三季度中高端黄酒保持较好增长态势，产品结构持续向中高端优…",
     "tags": [
-     "网络安全",
-     "智慧政务"
+     "白酒概念",
+     "共同富裕示范区"
     ]
    }
   ],
@@ -19536,7 +19539,7 @@
     "rank": 1,
     "code": "600839",
     "name": "四川长虹",
-    "hot": 1766977,
+    "hot": 1568523,
     "pct": 3.67,
     "reason": null,
     "tags": [
@@ -19548,7 +19551,7 @@
     "rank": 2,
     "code": "000158",
     "name": "常山北明",
-    "hot": 1732441,
+    "hot": 1498296,
     "pct": 0.59,
     "reason": null,
     "tags": [
@@ -19560,7 +19563,7 @@
     "rank": 3,
     "code": "600410",
     "name": "华胜天成",
-    "hot": 966533,
+    "hot": 852281,
     "pct": -2.39,
     "reason": null,
     "tags": [
@@ -19570,21 +19573,9 @@
    },
    {
     "rank": 4,
-    "code": "002642",
-    "name": "荣联科技",
-    "hot": 848166,
-    "pct": 9.97,
-    "reason": "1、据2026年12月1日官微，公司承建的全国海关信息中心智能算力平台项目入选《2026全国数字经济应用场景优秀案例》，平台覆盖AI算力集群、高速存储、智能算力调度全链路能力建设。 2、据2026年11月20日公告，公司收到A客户《成交通知…",
-    "tags": [
-     "华为鲲鹏",
-     "华为昇腾"
-    ]
-   },
-   {
-    "rank": 5,
     "code": "002086",
     "name": "东方海洋",
-    "hot": 838061,
+    "hot": 818864,
     "pct": 7.27,
     "reason": null,
     "tags": [
@@ -19593,46 +19584,22 @@
     ]
    },
    {
+    "rank": 5,
+    "code": "002642",
+    "name": "荣联科技",
+    "hot": 689022,
+    "pct": 9.97,
+    "reason": "1、据2026年12月1日官微，公司承建的全国海关信息中心智能算力平台项目入选《2026全国数字经济应用场景优秀案例》，平台覆盖AI算力集群、高速存储、智能算力调度全链路能力建设。 2、据2026年11月20日公告，公司收到A客户《成交通知…",
+    "tags": [
+     "华为鲲鹏",
+     "数据安全"
+    ]
+   },
+   {
     "rank": 6,
-    "code": "002685",
-    "name": "华东重机",
-    "hot": 728972,
-    "pct": 10.0,
-    "reason": "行业原因： 1、美联储12月议息会议加息25个基点落地、英伟达10-Q财报落地，隔夜美股芯片股全线爆发，美光科技涨超11%，全球半导体风险偏好修复。 2、三星电子确认四季度DRAM价格环比上涨约20%、AI算力需求持续拉动，存储、设备、材料…",
-    "tags": [
-     "新型工业化",
-     "传感器"
-    ]
-   },
-   {
-    "rank": 7,
-    "code": "002579",
-    "name": "中京电子",
-    "hot": 612510,
-    "pct": 10.01,
-    "reason": "行业原因： 1、美联储加息与英伟达财报落地后，隔夜美股芯片股全线爆发，海外科技硬件链风险偏好修复。 2、海外AI服务器与高速互连需求带动PCB景气延续。 公司原因： 1、据2026年9月15日业绩说明会，公司9-11阶高阶HDI产品主要用于…",
-    "tags": [
-     "共封装光学(CPO)",
-     "PCB概念"
-    ]
-   },
-   {
-    "rank": 8,
-    "code": "002261",
-    "name": "拓维信息",
-    "hot": 604993,
-    "pct": -5.3,
-    "reason": null,
-    "tags": [
-     "华为昇腾",
-     "华为欧拉"
-    ]
-   },
-   {
-    "rank": 9,
     "code": "002242",
     "name": "九阳股份",
-    "hot": 603689,
+    "hot": 573309,
     "pct": 3.64,
     "reason": null,
     "tags": [
@@ -19641,22 +19608,58 @@
     ]
    },
    {
+    "rank": 7,
+    "code": "002261",
+    "name": "拓维信息",
+    "hot": 551779,
+    "pct": -5.3,
+    "reason": null,
+    "tags": [
+     "华为盘古",
+     "华为昇腾"
+    ]
+   },
+   {
+    "rank": 8,
+    "code": "002685",
+    "name": "华东重机",
+    "hot": 546687,
+    "pct": 10.0,
+    "reason": "行业原因： 1、美联储12月议息会议加息25个基点落地、英伟达10-Q财报落地，隔夜美股芯片股全线爆发，美光科技涨超11%，全球半导体风险偏好修复。 2、三星电子确认四季度DRAM价格环比上涨约20%、AI算力需求持续拉动，存储、设备、材料…",
+    "tags": [
+     "新型工业化",
+     "传感器"
+    ]
+   },
+   {
+    "rank": 9,
+    "code": "002579",
+    "name": "中京电子",
+    "hot": 494566,
+    "pct": 10.01,
+    "reason": "行业原因： 1、美联储加息与英伟达财报落地后，隔夜美股芯片股全线爆发，海外科技硬件链风险偏好修复。 2、海外AI服务器与高速互连需求带动PCB景气延续。 公司原因： 1、据2026年9月15日业绩说明会，公司9-11阶高阶HDI产品主要用于…",
+    "tags": [
+     "共封装光学(CPO)",
+     "PCB概念"
+    ]
+   },
+   {
     "rank": 10,
     "code": "000066",
     "name": "中国长城",
-    "hot": 586145,
+    "hot": 489128,
     "pct": -1.78,
     "reason": null,
     "tags": [
-     "东数西算(算力)",
-     "AI PC"
+     "量子科技",
+     "国产操作系统"
     ]
    },
    {
     "rank": 11,
     "code": "002197",
     "name": "证通电子",
-    "hot": 534863,
+    "hot": 457473,
     "pct": 1.36,
     "reason": null,
     "tags": [
@@ -19666,45 +19669,21 @@
    },
    {
     "rank": 12,
-    "code": "002148",
-    "name": "北纬科技",
-    "hot": 482214,
-    "pct": 10.05,
-    "reason": "1、据2026年11月13日报道，公司联营企业天宇经纬相关产品可适配多种负载，在艰难路面、崎岖地形等环境下代替人力完成搜寻、攀爬、负重等任务，形成地空协同作业模式。 2、据2026年9月3日互动易，公司自研AIOT平台具备多网智能切换、全生…",
+    "code": "002456",
+    "name": "欧菲光",
+    "hot": 380679,
+    "pct": 1.26,
+    "reason": null,
     "tags": [
-     "手机游戏",
-     "网络游戏"
+     "星闪概念",
+     "长安汽车概念"
     ]
    },
    {
     "rank": 13,
-    "code": "002456",
-    "name": "欧菲光",
-    "hot": 445359,
-    "pct": 1.26,
-    "reason": null,
-    "tags": [
-     "虚拟现实",
-     "星闪概念"
-    ]
-   },
-   {
-    "rank": 14,
-    "code": "000721",
-    "name": "西安饮食",
-    "hot": 425992,
-    "pct": 10.07,
-    "reason": "行业原因： 据新华社，中共中央政治局12月7日召开会议，分析研究2027年经济工作。针对明年的扩大内需工作，会议提到，要培育和激发内需潜力，推动消费扩容提质，促进投资止跌回稳。 公司原因： 1、据2026年12月3日公告，公司拟转让西安家和…",
-    "tags": [
-     "预制菜",
-     "职业教育"
-    ]
-   },
-   {
-    "rank": 15,
     "code": "002131",
     "name": "利欧股份",
-    "hot": 425765,
+    "hot": 371037,
     "pct": -1.91,
     "reason": null,
     "tags": [
@@ -19713,22 +19692,22 @@
     ]
    },
    {
-    "rank": 16,
-    "code": "002268",
-    "name": "电科网安",
-    "hot": 397610,
-    "pct": 3.95,
-    "reason": null,
+    "rank": 14,
+    "code": "002148",
+    "name": "北纬科技",
+    "hot": 352939,
+    "pct": 10.05,
+    "reason": "1、据2026年11月13日报道，公司联营企业天宇经纬相关产品可适配多种负载，在艰难路面、崎岖地形等环境下代替人力完成搜寻、攀爬、负重等任务，形成地空协同作业模式。 2、据2026年9月3日互动易，公司自研AIOT平台具备多网智能切换、全生…",
     "tags": [
-     "财税数字化",
-     "数字货币"
+     "手机游戏",
+     "网络游戏"
     ]
    },
    {
-    "rank": 17,
+    "rank": 15,
     "code": "002724",
     "name": "海洋王",
-    "hot": 371446,
+    "hot": 346082,
     "pct": 6.8,
     "reason": null,
     "tags": [
@@ -19737,22 +19716,10 @@
     ]
    },
    {
-    "rank": 18,
-    "code": "000888",
-    "name": "峨眉山A",
-    "hot": 350969,
-    "pct": 9.98,
-    "reason": "行业原因： 据新华社，中共中央政治局12月7日召开会议，分析研究2027年经济工作。针对明年的扩大内需工作，会议提到，要培育和激发内需潜力，推动消费扩容提质，促进投资止跌回稳。 公司原因： 1、2026年9月23日，爱奇艺以“AI向新，砺行…",
-    "tags": [
-     "冰雪产业",
-     "啤酒概念"
-    ]
-   },
-   {
-    "rank": 19,
+    "rank": 16,
     "code": "601579",
     "name": "会稽山",
-    "hot": 319308,
+    "hot": 342585,
     "pct": 9.98,
     "reason": "行业原因： 据国盛证券12月6日研报，白酒板块有望迎来“基本面筑底企稳+估值与筹码底+防御风格受益”三重共振，行业配置价值凸显。 公司原因： 1、据2026年10月30日互动易，公司第三季度中高端黄酒保持较好增长态势，产品结构持续向中高端优…",
     "tags": [
@@ -19761,143 +19728,179 @@
     ]
    },
    {
-    "rank": 20,
-    "code": "000521",
-    "name": "长虹美菱",
-    "hot": 318989,
-    "pct": -4.79,
+    "rank": 17,
+    "code": "002268",
+    "name": "电科网安",
+    "hot": 341120,
+    "pct": 3.95,
     "reason": null,
     "tags": [
-     "高股息精选",
-     "冷链物流"
+     "数字货币",
+     "跨境支付(CIPS)"
+    ]
+   },
+   {
+    "rank": 18,
+    "code": "000721",
+    "name": "西安饮食",
+    "hot": 329056,
+    "pct": 10.07,
+    "reason": "行业原因： 据新华社，中共中央政治局12月7日召开会议，分析研究2027年经济工作。针对明年的扩大内需工作，会议提到，要培育和激发内需潜力，推动消费扩容提质，促进投资止跌回稳。 公司原因： 1、据2026年12月3日公告，公司拟转让西安家和…",
+    "tags": [
+     "预制菜",
+     "职业教育"
+    ]
+   },
+   {
+    "rank": 19,
+    "code": "000888",
+    "name": "峨眉山A",
+    "hot": 291547,
+    "pct": 9.98,
+    "reason": "行业原因： 据新华社，中共中央政治局12月7日召开会议，分析研究2027年经济工作。针对明年的扩大内需工作，会议提到，要培育和激发内需潜力，推动消费扩容提质，促进投资止跌回稳。 公司原因： 1、2026年9月23日，爱奇艺以“AI向新，砺行…",
+    "tags": [
+     "冰雪产业",
+     "啤酒概念"
+    ]
+   },
+   {
+    "rank": 20,
+    "code": "600198",
+    "name": "大唐电信",
+    "hot": 276295,
+    "pct": 8.11,
+    "reason": null,
+    "tags": [
+     "量子科技",
+     "移动支付"
     ]
    }
   ],
   "skyrocket": [
    {
     "rank": 1,
-    "code": "600839",
-    "name": "四川长虹",
-    "hot": 218257,
-    "pct": 3.67,
+    "code": "001382",
+    "name": "新亚电缆",
+    "hot": 55.5,
+    "pct": 3.82,
     "reason": null,
     "tags": [
-     "华为欧拉",
-     "财税数字化"
+     "风电",
+     "核电"
     ]
    },
    {
     "rank": 2,
-    "code": "000158",
-    "name": "常山北明",
-    "hot": 205430,
-    "pct": 0.59,
+    "code": "300743",
+    "name": "天地数码",
+    "hot": 40.5,
+    "pct": 2.21,
     "reason": null,
     "tags": [
-     "华为昇腾",
-     "华为盘古"
+     "人民币贬值受益",
+     "专精特新"
     ]
    },
    {
     "rank": 3,
-    "code": "600410",
-    "name": "华胜天成",
-    "hot": 121270,
-    "pct": -2.39,
+    "code": "920275",
+    "name": "驱动力",
+    "hot": 40.1,
+    "pct": 2.99,
     "reason": null,
     "tags": [
-     "华为鲲鹏",
-     "网络安全"
+     "融资融券",
+     "合成生物"
     ]
    },
    {
     "rank": 4,
-    "code": "002086",
-    "name": "东方海洋",
-    "hot": 106562,
-    "pct": 7.27,
+    "code": "600007",
+    "name": "中国国贸",
+    "hot": 36.3,
+    "pct": -0.8,
     "reason": null,
     "tags": [
-     "预制菜",
-     "幽门螺杆菌概念"
+     "高股息精选",
+     "同花顺中特估100"
     ]
    },
    {
     "rank": 5,
-    "code": "002685",
-    "name": "华东重机",
-    "hot": 85251,
-    "pct": 10.0,
-    "reason": "行业原因： 1、美联储12月议息会议加息25个基点落地、英伟达10-Q财报落地，隔夜美股芯片股全线爆发，美光科技涨超11%，全球半导体风险偏好修复。 2、三星电子确认四季度DRAM价格环比上涨约20%、AI算力需求持续拉动，存储、设备、材料…",
+    "code": "920245",
+    "name": "威博液压",
+    "hot": 34.5,
+    "pct": 1.13,
+    "reason": null,
     "tags": [
-     "新型工业化",
-     "传感器"
+     "融资融券",
+     "中俄贸易概念"
     ]
    },
    {
     "rank": 6,
-    "code": "002242",
-    "name": "九阳股份",
-    "hot": 81137,
-    "pct": 3.64,
+    "code": "688299",
+    "name": "长阳科技",
+    "hot": 34.4,
+    "pct": 0.75,
     "reason": null,
     "tags": [
-     "净水概念",
-     "家用电器"
+     "固态电池",
+     "锂电池概念"
     ]
    },
    {
     "rank": 7,
-    "code": "002261",
-    "name": "拓维信息",
-    "hot": 75656,
-    "pct": -5.3,
+    "code": "688290",
+    "name": "景业智能",
+    "hot": 34.1,
+    "pct": 1.1,
     "reason": null,
     "tags": [
-     "华为昇腾",
-     "华为欧拉"
+     "人形机器人",
+     "专精特新"
     ]
    },
    {
     "rank": 8,
-    "code": "002579",
-    "name": "中京电子",
-    "hot": 71827,
-    "pct": 10.01,
-    "reason": "行业原因： 1、美联储加息与英伟达财报落地后，隔夜美股芯片股全线爆发，海外科技硬件链风险偏好修复。 2、海外AI服务器与高速互连需求带动PCB景气延续。 公司原因： 1、据2026年9月15日业绩说明会，公司9-11阶高阶HDI产品主要用于…",
+    "code": "300729",
+    "name": "乐歌股份",
+    "hot": 28.5,
+    "pct": 1.73,
+    "reason": null,
     "tags": [
-     "共封装光学(CPO)",
-     "PCB概念"
+     "三胎概念",
+     "跨境电商"
     ]
    },
    {
     "rank": 9,
-    "code": "000066",
-    "name": "中国长城",
-    "hot": 71101,
-    "pct": -1.78,
+    "code": "688291",
+    "name": "金橙子",
+    "hot": 28.0,
+    "pct": 6.31,
     "reason": null,
     "tags": [
-     "东数西算(算力)",
-     "AI PC"
+     "机器视觉",
+     "专精特新"
     ]
    },
    {
     "rank": 10,
-    "code": "002197",
-    "name": "证通电子",
-    "hot": 65158,
-    "pct": 1.36,
+    "code": "688051",
+    "name": "佳华科技",
+    "hot": 27.7,
+    "pct": 1.54,
     "reason": null,
     "tags": [
-     "数字水印",
-     "网络安全"
+     "华为鲲鹏",
+     "数据安全"
     ]
    }
   ]
  },
  "news": {
-  "generated_at": "2026-12-10T15:57:21",
+  "generated_at": "2026-12-10T16:29:39",
   "items": [
    {
     "time": "2026-12-10 15:27",
@@ -20273,7 +20276,7 @@
   }
  },
  "capacity_core": {
-  "generated_at": "2026-12-10T15:57:21",
+  "generated_at": "2026-12-10T16:29:39",
   "items": [
    {
     "code": "300308",
@@ -20868,7 +20871,7 @@
   "count": 29
  },
  "review_flow": {
-  "generated_at": "2026-12-10T15:57:21",
+  "generated_at": "2026-12-10T16:29:39",
   "date": "2026-12-10",
   "step1_index": {
    "items": [
