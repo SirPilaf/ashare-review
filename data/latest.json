@@ -1,6 +1,6 @@
 {
  "date": "2026-12-10",
- "generated_at": "2026-12-10T23:40:10",
+ "generated_at": "2026-12-10T23:46:02",
  "data_quality": {
   "kline_stocks": 4871,
   "kline_ratio": 0.9937,
@@ -12,7 +12,7 @@
   "notes": [
    "成交额：最新交易日为快照精确值；历史为 成交量(股)×均价 估算（中位误差约 1.5%）",
    "成交量已按快照 amount/price 校准量纲（手/股混用修正）；极端缩量日可能误判，属已知近似",
-   "形态扫描覆盖 4871 只（需≥100 根日K）；共发出 突破 45 / 二波 7 / 低吸 8 / 共振 20 条",
+   "形态扫描覆盖 4871 只（需≥100 根日K）；共发出 突破 45 / 二波 9 / 低吸 8 / 共振 20 条",
    "炸板按「最高价触及涨停价、收盘未封住」重建（快照/日K取高），剔除 ST / 北交所，与东财涨停池同口径；2026-11-20 炸板 12 只（若含 ST 异常涨跌幅则为 24 只）",
    "行业归属：涨停池 hybk（东财行业，优先）+ industry_map（新浪行业，2994 只）兜底；无行业归属的信号题材闸为灰色",
    "本快照源未含 主力净流入/多日涨幅（pct_5d~60d）字段：amount_rank.main_inflow 为 null、位置闸的阶段涨幅由日K历史自行计算，属数据源边界",
@@ -20,12 +20,12 @@
    "同花顺/财联社口径：涨停原因、涨停类型、是否反包、连板描述取自同花顺涨停池（28 个交易日）；炸板率为同花顺真实炸板池（28 个交易日），缺失日回退日K重建；人气榜/飙升榜为最近一次抓取快照；财联社快讯取最近 20 条（152 条入库）",
    "归因口径 v1.3：行业=同花顺行业优先（sectors.source=ths-industry，涨停股行业覆盖 59/59）；题材=同花顺官方涨停板块统计优先（themes 20 条：ths-block 20 / ths-concept 0 / tencent-concept 0）；涨停股板块归因 ths_block 覆盖 33/59、ths_concepts 覆盖 52/59；themes[].member_count 为同花顺概念成分口径（成分抓取不完整，仅供参考）",
    "题材评分 v1.4：强度 = 涨停家数×3 + 连板家数×1.5 + 梯队完整度×1 + 活跃天数×0.6 + 板块涨幅×0.5；环比 delta = 与上一交易日同板块强度差（新晋题材 delta=null，is_new=true）；题材族按关键词词典归类（大主题→细分分支）；事件标签规则：并购重组/控制权变更/摘帽ST修复/业绩/订单中标/涨价/政策催化/回购增持/新股次新（同花顺涨停原因+财联社快讯文本匹配）。当日最强主题 = 芯片概念（强度 43.3，Δ-22.9）；题材族 8 个、轮动候选 2 个、事件池 7 类（A/B 级快讯 9 条）",
-   "隔夜映射 v1.5：外围行情 12 个（美股指数/半导体/特斯拉/富时A50/黄金/原油/离岸人民币）+ 映射 3 条（美股与半导体阈值、特斯拉→机器人链、A50/港股→风险偏好；2026-12-10T15:28:29）；风险雷达：公告风险规则（high=立案/监管函件/退市/重大风险；mid=异常波动/减持/解禁/质押/诉讼/业绩预警/终止），扫描范围=当日涨停+信号候选 102 只，items≤80（高风险股票 4 / 中风险股票 3，公告 43 条）；解禁数据来自东财 RPT_LIFT_STAGE（82 条，关注池 2 条）；财经日历当前仅含解禁（宏观日历暂无数据源）；涨停股关联最新风险公告 19/59 只",
+   "隔夜映射 v1.5：外围行情 12 个（美股指数/半导体/特斯拉/富时A50/黄金/原油/离岸人民币）+ 映射 3 条（美股与半导体阈值、特斯拉→机器人链、A50/港股→风险偏好；2026-12-10T15:28:29）；风险雷达：公告风险规则（high=立案/监管函件/退市/重大风险；mid=异常波动/减持/解禁/质押/诉讼/业绩预警/终止），扫描范围=当日涨停+信号候选 101 只，items≤80（高风险股票 4 / 中风险股票 3，公告 41 条）；解禁数据来自东财 RPT_LIFT_STAGE（82 条，关注池 2 条）；财经日历当前仅含解禁（宏观日历暂无数据源）；涨停股关联最新风险公告 19/59 只",
    "龙虎榜/财经日历 v1.6：龙虎榜来自东财 RPT_DAILYBILLBOARD_DETAILS：59 只上榜，净买合计 1,923,779,598 元；机构 412,208,148 / 游资 20,631，前五营业部明细按买卖两侧去重，涨停股上榜 21 只；游资识别用营业部关键词表（可扩展），拉萨席位归为 quant/散户（不计游资）；财经日历共 113 条（解禁 107 / 新股 6 / 关注池财报预约 0；宏观数据日历暂无稳定免费接口，新股/解禁时间以交易所公告为准）",
    "席位胜率 v1.7：只统计龙虎榜**买入侧**席位（跟买视角），样本=(date,code) 出现次数；次日胜率 = 买入后次日涨幅>0 的比例（后 3/5 日为对应平均涨幅）；游资标签来自营业部关键词表（启发式）；最小样本 5，窗口 60 个交易日（2026-09-10 ~ 2026-12-10）；样本（上榜天数 60 / 席位样本 7725 行 / 席位 526 个 / 达标 133 个）；按类型 5 类、胜率榜 30 条、知名游资 5 条；历史席位明细来自 scripts/backfill_lhb.py 回补（样本仍在增长，小样本胜率会波动）",
-   "辨识度核心池 v1.8（减法）：候选池=当日涨停+近10日曾涨停且今日强势(≥3%)或今日≥7%且近15日板块成员；评分维度=连板高度/题材地位/资金聚焦/封板质量/历史龙头/成交额绝对值/市场记忆；主线题材=涨停家数≥5，每题材核心≤5（core_per_theme），市场级核心≤12；tier 定义：龙头(题材第1+连板/资金领先) / 核心(题材内前几) / 边缘(有辨识度但不强) / 杂毛(过滤对象)；当日：涨停 59 + 强势 68 → 主线题材 14 个、市场核心 10 只（龙头 16 / 核心 34 / 边缘 48 / 杂毛 29）；涨停明细关联核心 59/59 只，信号中龙头/核心 24/60 条；前端「只看核心」默认开启",
+   "辨识度核心池 v1.8（减法）：候选池=当日涨停+近10日曾涨停且今日强势(≥3%)或今日≥7%且近15日板块成员；评分维度=连板高度/题材地位/资金聚焦/封板质量/历史龙头/成交额绝对值/市场记忆；主线题材=涨停家数≥5，每题材核心≤5（core_per_theme），市场级核心≤12；tier 定义：龙头(题材第1+连板/资金领先) / 核心(题材内前几) / 边缘(有辨识度但不强) / 杂毛(过滤对象)；当日：涨停 59 + 强势 68 → 主线题材 14 个、市场核心 10 只（龙头 16 / 核心 34 / 边缘 48 / 杂毛 29）；涨停明细关联核心 59/59 只，信号中龙头/核心 26/62 条；前端「只看核心」默认开启",
    "弱市韧性/冰点领先 v1.9（核心机制修正）：缩量弱市（黑夜）投机资金向核心聚拢抱团 → 核心更抗跌、冰点反转先走出来；放量强市（白天）核心最亮、涨幅最大。韧性分 0-12 已并入核心池总分；weak_alpha=近20日市场下跌日（上证跌≥0.3%）中个股相对指数的平均超额（%），reversal_lead=市场20日低点出现在近10日时个股自低点相对指数的超额（%）；weak_alpha≥0.3 自动加「弱市抗跌」、reversal_lead≥2 加「冰点领涨」；验证（6,848 段主升浪）：弱市同期核心超额 +1.52% vs 其余 -0.16%；冰点反转周核心 +2.20% vs -0.27%（胜率 55.9% vs 42.7%）；放量强市 +1.82% vs -0.32%、市场上涨周 +2.21% vs -0.28%。当日市场核心中 10 只带韧性分；涨停明细中「弱市抗跌」13 只、「冰点领涨」49 只",
-   "核心地位/卡位 v2.0（只加不改，方法源自淘股吧「卡位与晋级」）：role 地位标签（妖股/空间高度/总龙/情绪风标/趋势龙头/趋势中军/分支老大/权重核心/前排跟风）；卡位指标 = 首封时间 first_seal、早封 early_seal（首封≤10:00 记 True）、开板次数 open_times、封单质量 seal_quality（封单额/成交额）；评分构成 = score_base + kawei_bonus（早封+2、封单质量≥0.3 +3 / ≥0.1 +2、开板≥5 次 -1，区间[-1,5]）+ role_bonus（妖股/空间高度/总龙 +3、情绪风标/趋势龙头/趋势中军 +2、分支老大/权重核心 +1，加成上限 +8）；断板池 broken_pool = 前一日涨停→今日断板且跌幅>-5%、成交额较涨停日缩量（≤0.95 倍）、不破前一日低点（收盘≥前低×0.98），tag=良性断板；当日：市场核心中 10 只有 role；涨停明细入池股 role 覆盖 59 只；信号中带 core_role 32 条；断板池 6 只（友升股份、东方嘉盛、新泉股份、灵动股份、好当家、长虹美菱）",
+   "核心地位/卡位 v2.0（只加不改，方法源自淘股吧「卡位与晋级」）：role 地位标签（妖股/空间高度/总龙/情绪风标/趋势龙头/趋势中军/分支老大/权重核心/前排跟风）；卡位指标 = 首封时间 first_seal、早封 early_seal（首封≤10:00 记 True）、开板次数 open_times、封单质量 seal_quality（封单额/成交额）；评分构成 = score_base + kawei_bonus（早封+2、封单质量≥0.3 +3 / ≥0.1 +2、开板≥5 次 -1，区间[-1,5]）+ role_bonus（妖股/空间高度/总龙 +3、情绪风标/趋势龙头/趋势中军 +2、分支老大/权重核心 +1，加成上限 +8）；断板池 broken_pool = 前一日涨停→今日断板且跌幅>-5%、成交额较涨停日缩量（≤0.95 倍）、不破前一日低点（收盘≥前低×0.98），tag=良性断板；当日：市场核心中 10 只有 role；涨停明细入池股 role 覆盖 59 只；信号中带 core_role 35 条；断板池 6 只（友升股份、东方嘉盛、新泉股份、灵动股份、好当家、长虹美菱）",
    "涨停池剔除了 ST（东财池口径）；2026-11-11 涨停池已按实时接口复核（82→85）",
    "行业归因：同花顺行业优先（industry_source=ths）；同花顺行业成分缺失时回退东财行业（industry_source=em），已在字段中标注来源",
    "财经日历 v3.1：窗口为近 7 日 + 未来 14 日（past=true 表示已发生，便于回溯新股/解禁）；新股/解禁/财报三类",
@@ -8101,7 +8101,7 @@
       "key": "position",
       "label": "位置闸",
       "status": "green",
-      "text": "连板龙头二波（回踩首波50%位不破、MA15不破）首波回撤 17% 后企稳、反包创新高"
+      "text": "连板龙头二波（回踩首波50%位不破、回踩MA15企稳、回踩MA30企稳、回踩MA60企稳）首波回撤 17% 后企稳、反包创新高"
      },
      {
       "key": "theme",
@@ -8134,12 +8134,15 @@
      "ma30": 107.266,
      "ma60": 109.1837,
      "wave_type": "连板龙头二波",
-     "support": "回踩首波50%位不破、MA15不破",
+     "support": "回踩首波50%位不破、回踩MA15企稳、回踩MA30企稳、回踩MA60企稳",
      "is_lianban_leader": true,
      "is_trend_leader": false,
+     "identity_score": 3.0,
+     "in_industry_core": false,
      "prior_main_gain": 198.8,
      "pct_120d": -2.5,
      "max_consec_recent": 2.0,
+     "theme_gate": "green",
      "pct_20d_hist": 87.5616,
      "pct_60d_hist": 34.2603
     },
@@ -8173,7 +8176,7 @@
       "key": "position",
       "label": "位置闸",
       "status": "yellow",
-      "text": "连板龙头二波、趋势龙头二波（MA60不破）首波回撤 34% 后企稳（未创新高）"
+      "text": "连板龙头二波、趋势龙头二波（回踩MA60企稳）首波回撤 34% 后企稳（未创新高）"
      },
      {
       "key": "theme",
@@ -8206,12 +8209,15 @@
      "ma30": 8.2903,
      "ma60": 7.2446,
      "wave_type": "连板龙头二波、趋势龙头二波",
-     "support": "MA60不破",
+     "support": "回踩MA60企稳",
      "is_lianban_leader": true,
      "is_trend_leader": true,
+     "identity_score": 4.0,
+     "in_industry_core": false,
      "prior_main_gain": 106.3,
      "pct_120d": 39.2,
      "max_consec_recent": 4.0,
+     "theme_gate": "green",
      "pct_20d_hist": 22.6833,
      "pct_60d_hist": 35.8346
     },
@@ -8244,7 +8250,7 @@
       "key": "position",
       "label": "位置闸",
       "status": "green",
-      "text": "连板龙头二波（回踩首波50%位不破）首波回撤 23% 后企稳、反包创新高，近60日涨 74%"
+      "text": "连板龙头二波（回踩首波50%位不破、回踩MA30企稳、回踩MA60企稳）首波回撤 23% 后企稳、反包创新高，近60日涨 74%"
      },
      {
       "key": "theme",
@@ -8277,12 +8283,15 @@
      "ma30": 6.6928,
      "ma60": 5.8927,
      "wave_type": "连板龙头二波",
-     "support": "回踩首波50%位不破",
+     "support": "回踩首波50%位不破、回踩MA30企稳、回踩MA60企稳",
      "is_lianban_leader": true,
      "is_trend_leader": false,
+     "identity_score": 2.0,
+     "in_industry_core": false,
      "prior_main_gain": 50.2,
      "pct_120d": 40.6,
      "max_consec_recent": 4.0,
+     "theme_gate": "green",
      "pct_20d_hist": 85.5159,
      "pct_60d_hist": 74.1155
     },
@@ -8316,7 +8325,7 @@
       "key": "position",
       "label": "位置闸",
       "status": "yellow",
-      "text": "连板龙头二波、趋势龙头二波（MA60不破）首波回撤 38% 后企稳（未创新高），近60日已涨 119%（末期风险）"
+      "text": "连板龙头二波、趋势龙头二波（回踩MA60企稳）首波回撤 38% 后企稳（未创新高），近60日已涨 119%（末期风险）"
      },
      {
       "key": "theme",
@@ -8349,12 +8358,15 @@
      "ma30": 11.6531,
      "ma60": 8.9641,
      "wave_type": "连板龙头二波、趋势龙头二波",
-     "support": "MA60不破",
+     "support": "回踩MA60企稳",
      "is_lianban_leader": true,
      "is_trend_leader": true,
+     "identity_score": 4.0,
+     "in_industry_core": false,
      "prior_main_gain": 258.5,
      "pct_120d": 109.3,
      "max_consec_recent": 2.0,
+     "theme_gate": "green",
      "pct_20d_hist": 7.032,
      "pct_60d_hist": 119.4757
     },
@@ -8387,7 +8399,7 @@
       "key": "position",
       "label": "位置闸",
       "status": "yellow",
-      "text": "趋势龙头二波（MA60不破）首波回撤 35% 后企稳（未创新高），近60日已涨 81%（末期风险）"
+      "text": "趋势龙头二波（回踩MA60企稳）首波回撤 35% 后企稳（未创新高），近60日已涨 81%（末期风险）"
      },
      {
       "key": "theme",
@@ -8420,18 +8432,95 @@
      "ma30": 46.9431,
      "ma60": 40.7573,
      "wave_type": "趋势龙头二波",
-     "support": "MA60不破",
+     "support": "回踩MA60企稳",
      "is_lianban_leader": false,
      "is_trend_leader": true,
+     "identity_score": 3.0,
+     "in_industry_core": false,
      "prior_main_gain": 190.6,
      "pct_120d": 53.8,
      "max_consec_recent": 1.0,
+     "theme_gate": "green",
      "pct_20d_hist": -15.878,
      "pct_60d_hist": 80.7229
     },
     "core_tier": "核心",
     "core_score": 55.7,
     "core_role": "趋势龙头"
+   },
+   {
+    "code": "605577",
+    "name": "龙版传媒",
+    "score": 65,
+    "industry": "出版",
+    "close": 18.48,
+    "pct_chg": 10.0,
+    "consecutive": 1,
+    "gates": [
+     {
+      "key": "volume",
+      "label": "量能闸",
+      "status": "yellow",
+      "text": "回踩缩量至首波均量 63%，缩量一般"
+     },
+     {
+      "key": "resonance",
+      "label": "共振闸",
+      "status": "yellow",
+      "text": "板块「出版」今日仅 1 家涨停，共振一般"
+     },
+     {
+      "key": "position",
+      "label": "位置闸",
+      "status": "yellow",
+      "text": "连板龙头二波（回踩MA30企稳、回踩MA60企稳）首波回撤 25% 后企稳（未创新高）"
+     },
+     {
+      "key": "theme",
+      "label": "题材闸",
+      "status": "green",
+      "text": "「一带一路」主线题材（板块第 3）：今日 9 家涨停、6 家连板，最高 3天2板，活跃 5 天"
+     },
+     {
+      "key": "confirm",
+      "label": "确认闸",
+      "status": "gray",
+      "text": "待次日确认：断板反包是否延续"
+     }
+    ],
+    "detail": {
+     "industry_source": "em",
+     "pct": 10.0,
+     "close": 18.48,
+     "wave_gain": 0.8974,
+     "peak": 22.2,
+     "retrace": 0.2536,
+     "pb_low": 16.57,
+     "pullback_days": 8.0,
+     "pb_vol_ratio": 0.626,
+     "rebound": 0.1153,
+     "new_high": false,
+     "ma5": 17.568,
+     "ma10": 18.3033,
+     "ma15": 18.3971,
+     "ma30": 16.8521,
+     "ma60": 16.2609,
+     "wave_type": "连板龙头二波",
+     "support": "回踩MA30企稳、回踩MA60企稳",
+     "is_lianban_leader": true,
+     "is_trend_leader": false,
+     "identity_score": 2.0,
+     "in_industry_core": false,
+     "prior_main_gain": null,
+     "pct_120d": 89.5,
+     "max_consec_recent": 3.0,
+     "theme_gate": "green",
+     "pct_20d_hist": 12.4772,
+     "pct_60d_hist": null
+    },
+    "core_tier": "核心",
+    "core_score": 51.0,
+    "core_role": "前排跟风"
    },
    {
     "code": "688030",
@@ -8458,7 +8547,7 @@
       "key": "position",
       "label": "位置闸",
       "status": "yellow",
-      "text": "连板龙头二波（回踩首波50%位不破、MA15不破）首波回撤 20% 后企稳（未创新高）"
+      "text": "连板龙头二波（回踩首波50%位不破、回踩MA10企稳、回踩MA15企稳、回踩MA30企稳、回踩MA60企稳）首波回撤 20% 后企稳（未创新高）"
      },
      {
       "key": "theme",
@@ -8491,12 +8580,15 @@
      "ma30": 14.7814,
      "ma60": 16.4995,
      "wave_type": "连板龙头二波",
-     "support": "回踩首波50%位不破、MA15不破",
+     "support": "回踩首波50%位不破、回踩MA10企稳、回踩MA15企稳、回踩MA30企稳、回踩MA60企稳",
      "is_lianban_leader": true,
      "is_trend_leader": false,
+     "identity_score": 2.0,
+     "in_industry_core": false,
      "prior_main_gain": 14.3,
      "pct_120d": 23.2,
      "max_consec_recent": 2.0,
+     "theme_gate": "green",
      "pct_20d_hist": 39.8752,
      "pct_60d_hist": 24.1231
     },
@@ -8505,37 +8597,37 @@
     "core_role": "前排跟风"
    },
    {
-    "code": "000545",
-    "name": "金浦钛业",
-    "score": 48,
-    "industry": "化工行业",
-    "close": 2.25,
-    "pct_chg": 3.21,
-    "consecutive": 0,
+    "code": "002579",
+    "name": "中京电子",
+    "score": 61,
+    "industry": "元件",
+    "close": 16.82,
+    "pct_chg": 10.01,
+    "consecutive": 1,
     "gates": [
      {
       "key": "volume",
       "label": "量能闸",
       "status": "yellow",
-      "text": "回踩缩量至首波均量 84%，缩量不充分"
+      "text": "回踩缩量至首波均量 61%，缩量一般"
      },
      {
       "key": "resonance",
       "label": "共振闸",
       "status": "yellow",
-      "text": "行业「化工行业」平均 +1.12%，同步性一般"
+      "text": "板块「元件」今日仅 1 家涨停，共振一般"
      },
      {
       "key": "position",
       "label": "位置闸",
       "status": "yellow",
-      "text": "连板龙头二波（回踩首波50%位不破、MA15不破）首波回撤 16% 后企稳（未创新高）"
+      "text": "连板龙头二波（回踩MA30企稳、回踩MA60企稳）首波回撤 33% 后企稳（未创新高）"
      },
      {
       "key": "theme",
       "label": "题材闸",
-      "status": "red",
-      "text": "「钛白粉概念」题材偏弱：0 家涨停，平均 +1.1%（相对 -0.2%）"
+      "status": "green",
+      "text": "「芯片概念」题材发酵：今日 6 家涨停，平均 +2.6%（强于全市场中位 +1.3%）"
      },
      {
       "key": "confirm",
@@ -8545,35 +8637,113 @@
      }
     ],
     "detail": {
-     "industry_source": "sina",
-     "pct": 3.211,
-     "close": 2.25,
-     "wave_gain": 0.513,
-     "peak": 2.33,
-     "retrace": 0.1588,
-     "pb_low": 1.96,
-     "pullback_days": 2.0,
-     "pb_vol_ratio": 0.8383,
-     "rebound": 0.148,
+     "industry_source": "em",
+     "pct": 10.0065,
+     "close": 16.82,
+     "wave_gain": 1.1112,
+     "peak": 22.4,
+     "retrace": 0.3304,
+     "pb_low": 15.0,
+     "pullback_days": 4.0,
+     "pb_vol_ratio": 0.6136,
+     "rebound": 0.1213,
      "new_high": false,
-     "ma5": 2.178,
-     "ma10": 2.0267,
-     "ma15": 1.8921,
-     "ma30": 1.9172,
-     "ma60": 2.0202,
+     "ma5": 16.522,
+     "ma10": 18.5456,
+     "ma15": 17.7343,
+     "ma30": 14.6959,
+     "ma60": 15.6244,
      "wave_type": "连板龙头二波",
-     "support": "回踩首波50%位不破、MA15不破",
+     "support": "回踩MA30企稳、回踩MA60企稳",
      "is_lianban_leader": true,
      "is_trend_leader": false,
-     "prior_main_gain": 47.8,
-     "pct_120d": -14.1,
-     "max_consec_recent": 2.0,
-     "pct_20d_hist": 10.2941,
-     "pct_60d_hist": -1.3158
+     "identity_score": 3.0,
+     "in_industry_core": false,
+     "prior_main_gain": 114.3,
+     "pct_120d": 0.2,
+     "max_consec_recent": 5.0,
+     "theme_gate": "green",
+     "pct_20d_hist": 35.7546,
+     "pct_60d_hist": 0.0595
     },
     "core_tier": "龙头",
-    "core_score": null,
-    "core_role": null,
+    "core_score": 56.0,
+    "core_role": "趋势中军",
+    "identity_source": "signal_leader"
+   },
+   {
+    "code": "603324",
+    "name": "盛剑科技",
+    "score": 61,
+    "industry": "环保设备",
+    "close": 29.23,
+    "pct_chg": 10.01,
+    "consecutive": 1,
+    "gates": [
+     {
+      "key": "volume",
+      "label": "量能闸",
+      "status": "yellow",
+      "text": "回踩缩量至首波均量 62%，缩量一般"
+     },
+     {
+      "key": "resonance",
+      "label": "共振闸",
+      "status": "yellow",
+      "text": "板块「环保设备」今日仅 1 家涨停，共振一般"
+     },
+     {
+      "key": "position",
+      "label": "位置闸",
+      "status": "yellow",
+      "text": "连板龙头二波（回踩MA30企稳、回踩MA60企稳）首波回撤 38% 后企稳（未创新高）"
+     },
+     {
+      "key": "theme",
+      "label": "题材闸",
+      "status": "green",
+      "text": "「芯片概念」题材发酵：今日 6 家涨停，平均 +2.6%（强于全市场中位 +1.3%）"
+     },
+     {
+      "key": "confirm",
+      "label": "确认闸",
+      "status": "gray",
+      "text": "待次日确认：断板反包是否延续"
+     }
+    ],
+    "detail": {
+     "industry_source": "em",
+     "pct": 10.0113,
+     "close": 29.23,
+     "wave_gain": 1.3273,
+     "peak": 42.73,
+     "retrace": 0.3847,
+     "pb_low": 26.29,
+     "pullback_days": 5.0,
+     "pb_vol_ratio": 0.6158,
+     "rebound": 0.1118,
+     "new_high": false,
+     "ma5": 28.848,
+     "ma10": 32.8167,
+     "ma15": 32.1893,
+     "ma30": 26.119,
+     "ma60": 24.7375,
+     "wave_type": "连板龙头二波",
+     "support": "回踩MA30企稳、回踩MA60企稳",
+     "is_lianban_leader": true,
+     "is_trend_leader": false,
+     "identity_score": 1.0,
+     "in_industry_core": false,
+     "prior_main_gain": null,
+     "pct_120d": -17.9,
+     "max_consec_recent": 5.0,
+     "theme_gate": "green",
+     "pct_20d_hist": 43.0739,
+     "pct_60d_hist": 13.7354
+    },
+    "core_tier": "龙头",
+    "core_score": 38.0,
+    "core_role": "前排跟风",
     "identity_source": "signal_leader"
    }
   ],
@@ -13742,17 +13912,17 @@
   "summary": "纳斯达克 +0.16%、道琼斯 -0.01%、富时A50期货 +0.46%、恒生科技 +1.18% → 外围分化，映射方向分化：AI算力/半导体、机器人/具身智能、大盘/风险偏好"
  },
  "risk": {
-  "generated_at": "2026-12-10T23:40:08",
+  "generated_at": "2026-12-10T23:46:00",
   "date": "2026-12-10",
   "summary": {
    "high": 4,
    "mid": 3,
-   "low": 15,
-   "stocks": 22,
-   "items": 43,
+   "low": 14,
+   "stocks": 21,
+   "items": 41,
    "unlock_count": 82,
    "unlock_watch_count": 2,
-   "universe": 102
+   "universe": 101
   },
   "items": [
    {
@@ -13926,28 +14096,6 @@
     "dates": [
      "2026-11-27",
      "2026-12-02"
-    ]
-   },
-   {
-    "code": "000545",
-    "name": "金浦钛业",
-    "risk_score": 20.0,
-    "risk_level": "低",
-    "level_code": "low",
-    "risk_tags": [
-     "质押冻结",
-     "异常波动"
-    ],
-    "count": 2,
-    "latest_title": "金浦钛业:关于公司股票交易异常波动的公告",
-    "latest_date": "2026-12-05",
-    "titles": [
-     "金浦钛业:关于公司股票交易异常波动的公告",
-     "金浦钛业:关于公司控股股东所持公司股份被轮候冻结的公告"
-    ],
-    "dates": [
-     "2026-12-05",
-     "2026-11-28"
     ]
    },
    {
@@ -19595,7 +19743,7 @@
   ]
  },
  "lhb_stats": {
-  "generated_at": "2026-12-10T23:40:08",
+  "generated_at": "2026-12-10T23:46:00",
   "window_days": 60,
   "date_range": [
    "2026-09-10",
@@ -21701,7 +21849,7 @@
  ],
  "core_pool": {
   "date": "2026-12-10",
-  "generated_at": "2026-12-10T23:40:08",
+  "generated_at": "2026-12-10T23:46:00",
   "summary": {
    "zt": 59,
    "strong": 68,
@@ -26528,7 +26676,7 @@
   ]
  },
  "news": {
-  "generated_at": "2026-12-10T23:40:10",
+  "generated_at": "2026-12-10T23:46:02",
   "items": [
    {
     "time": "2026-12-10 15:27",
@@ -26904,7 +27052,7 @@
   }
  },
  "capacity_core": {
-  "generated_at": "2026-12-10T23:40:10",
+  "generated_at": "2026-12-10T23:46:02",
   "items": [
    {
     "code": "300308",
@@ -27699,7 +27847,7 @@
   "count": 39
  },
  "review_flow": {
-  "generated_at": "2026-12-10T23:40:10",
+  "generated_at": "2026-12-10T23:46:02",
   "date": "2026-12-10",
   "step1_index": {
    "items": [
