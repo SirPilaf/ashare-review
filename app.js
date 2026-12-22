@@ -3272,6 +3272,7 @@
    * 19. 信息架构：Tab 路由 / 页面切换 / 折叠记忆（v1.4）
    * ============================================================ */
   const PAGES = ['overview', 'review', 'themes', 'events', 'signals', 'detail', 'stats', 'risk', 'help'];
+  const ALL_PAGES = PAGES.concat(['self-review']);
 
   function uiPref(key, fallback) {
     try {
@@ -3293,11 +3294,11 @@
 
   function hashPage() {
     const raw = String((typeof location !== 'undefined' && location.hash) || '').replace(/^#\/?/, '');
-    return PAGES.indexOf(raw) >= 0 ? raw : 'overview';
+    return ALL_PAGES.indexOf(raw) >= 0 ? raw : 'overview';
   }
 
   function activatePage(page, opts) {
-    const target = PAGES.indexOf(page) >= 0 ? page : 'overview';
+    const target = ALL_PAGES.indexOf(page) >= 0 ? page : 'overview';
     state.activePage = target;
     Array.prototype.forEach.call(document.querySelectorAll('.page'), function (el) {
       el.classList.toggle('active', el.dataset.page === target);
@@ -5577,6 +5578,7 @@
     signals: { name: '信号', sub: '五道闸 · 形态信号', related: 'detail' },
     detail: { name: '明细', sub: '涨停明细表', related: 'stats' },
     stats: { name: '统计', sub: '情绪 / 成交额 / 龙虎榜', related: 'risk' },
+    'self-review': { name: '自省', sub: '每日自我复盘 · 5/10/15/30 日', related: 'review' },
     risk: { name: '风险', sub: '风险雷达 · 解禁 · 日历', related: 'detail' },
     help: { name: '帮助', sub: '功能说明 · 快捷键', related: 'overview' }
   };
@@ -5673,6 +5675,28 @@
       const rs = (d.risk || {}).summary || {};
       return '风险股票 <b>' + fmtInt(rs.stocks) + ' 只</b> — 高风险 ' + fmtInt(rs.high) + ' / 中风险 ' + fmtInt(rs.mid) +
         ' · 风险公告 ' + fmtInt(rs.items) + ' 条';
+    }
+    if (page === 'self-review') {
+      const sr = state.selfReview;
+      if (!sr || typeof sr !== 'object') return '正在读取自省数据…';
+      const win5 = (sr.windows || {})['5d'] || {};
+      const st = win5.stage || {};
+      const names = Object.keys(st).sort(function (a, b) { return (toNum(st[b].n) || 0) - (toNum(st[a].n) || 0); });
+      let total = 0; let medHits = 0; let ztHits = 0;
+      names.forEach(function (k) { const n = toNum(st[k].n) || 0; total += n; medHits += n * (toNum(st[k].median_hit_rate) || 0); ztHits += n * (toNum(st[k].zt_hit_rate) || 0); });
+      let windowLabel = '';
+      names.forEach(function (k) {
+        const row = st[k] || {};
+        if (!windowLabel && toNum(row.n1_median_avg) != null && toNum(row.n1_median_avg) < 0 && (toNum(row.median_hit_rate) || 0) >= 0.8) {
+          windowLabel = srStageName(k) + '=兑现窗口';
+        }
+      });
+      const pred = sr.prediction || {};
+      return '今日<b>' + esc(srStageName(sr.stage || pred.stage)) + '</b>' +
+        (windowLabel ? ' · <b>' + esc(windowLabel) + '</b>' : '') +
+        ' — 近5日节点中位命中 ' + (total ? Math.round(medHits / total * 100) + '%' : '—') +
+        ' / 涨停命中 ' + (total ? Math.round(ztHits / total * 100) + '%' : '—') +
+        ' · 台账 ' + fmtInt((sr.ledger_eval || []).length) + ' 条';
     }
     if (page === 'events') {
       const evs = Array.isArray(d.events) ? d.events : [];
@@ -5780,6 +5804,7 @@
 
   function v4PanelDefaultCollapsed(card) {
     if (!card) return false;
+    if (card.classList.contains('sr-window')) return true;
     if (card.dataset.page === 'overview' || (card.closest && card.closest('.page') && card.closest('.page').dataset.page === 'overview')) {
       const keep = { 'ov-market': 1, 'panel-theme-pulse': 1, 'panel-core': 1 };
       if (card.classList.contains('ov-market') || card.classList.contains('ov-pulse')) return false;
@@ -6192,6 +6217,266 @@
     v4SyncNav(state.activePage || 'overview');
   }
 
+  /* ============================================================
+   * 26. v5 自省页（每日自我复盘：5/10/15/30 日评估 + 预测台账 + 迭代）
+   * ============================================================ */
+  const SR_STAGE_NAMES = { freeze: '冰点', start: '启动', ferment: '发酵', climax: '高潮', diverge: '分化', ebb: '退潮' };
+  const SR_SIGNAL_NAMES = { breakout: '突破', second_wave: '二波', dip: '低吸', resonance: '共振' };
+  const SR_WINDOWS = ['5d', '10d', '15d', '30d'];
+
+  function srStageName(code) {
+    if (!code) return '—';
+    return SR_STAGE_NAMES[code] || String(code);
+  }
+  function srSignalName(code) {
+    if (!code) return '—';
+    return SR_SIGNAL_NAMES[code] || String(code);
+  }
+  function srFixed(value, digits) {
+    const n = toNum(value);
+    if (n == null) return '—';
+    return n.toFixed(digits == null ? 2 : digits);
+  }
+  function srSigned(value, digits, suffix) {
+    const n = toNum(value);
+    if (n == null) return '—';
+    return (n > 0 ? '+' : '') + n.toFixed(digits == null ? 2 : digits) + (suffix || '');
+  }
+  function srRate(value) {
+    const n = toNum(value);
+    if (n == null) return '—';
+    return Math.round(n * 100) + '%';
+  }
+  function srDecimal(value) {
+    const n = toNum(value);
+    if (n == null) return '—';
+    return n.toFixed(1);
+  }
+  function srPctCell(value) {
+    const n = toNum(value);
+    if (n == null) return '—';
+    const cls = n > 0 ? 'up' : n < 0 ? 'down' : '';
+    return '<span class="' + cls + '">' + srSigned(n, 2, '%') + '</span>';
+  }
+  function srNumCell(value, digits) {
+    const n = toNum(value);
+    if (n == null) return '—';
+    const cls = n > 0 ? 'up' : n < 0 ? 'down' : '';
+    return '<span class="' + cls + '">' + srSigned(n, digits == null ? 1 : digits) + '</span>';
+  }
+  function srRateCell(value) {
+    const n = toNum(value);
+    if (n == null) return '—';
+    return srRate(n);
+  }
+
+  function srWindowSummary(win) {
+    const w = win || {};
+    const st = w.stage || {};
+    const stageKeys = Object.keys(st).sort(function (a, b) { return (toNum(st[b].n) || 0) - (toNum(st[a].n) || 0); });
+    const stagePart = stageKeys.length
+      ? stageKeys.map(function (k) { return srStageName(k) + ' ' + srDecimal(st[k].median_hit_rate); }).join(' / ')
+      : '节点 —';
+    const cap = w.capacity_wind || {};
+    const capKey = ['强', '中性', '弱'].filter(function (k) { return cap[k]; })[0] || Object.keys(cap)[0];
+    const sig = w.signals || {};
+    const sigKey = ['breakout', 'resonance', 'second_wave', 'dip'].filter(function (k) { return sig[k]; })[0] || Object.keys(sig)[0];
+    const themeRate = toNum(w.theme_top1_next_top5);
+    return stagePart +
+      ' · 容量 ' + (capKey ? capKey + ' ' + srSigned(cap[capKey].n1_excess_avg, 2, '%') : '—') +
+      ' · 信号 ' + (sigKey ? sigKey + ' ' + srSigned(sig[sigKey].excess_avg, 2, '%') : '—') +
+      ' · 主线延续 ' + (themeRate == null ? '—' : Math.round(themeRate * 100) + '%');
+  }
+
+  function srWindowTables(key, win) {
+    const w = win || {};
+    const stage = w.stage || {};
+    const cap = w.capacity_wind || {};
+    const sig = w.signals || {};
+    const stageRows = Object.keys(stage).sort(function (a, b) { return (toNum(stage[b].n) || 0) - (toNum(stage[a].n) || 0); }).map(function (code) {
+      const row = stage[code] || {};
+      return '<tr><td>' + esc(srStageName(code)) + '</td><td class="num">' + fmtInt(row.n) + '</td><td class="num">' + srPctCell(row.n1_median_avg) + '</td>' +
+        '<td class="num">' + srNumCell(row.n1_zt_chg_avg, 1) + '</td><td class="num">' + srRateCell(row.median_hit_rate) + '</td><td class="num">' + srRateCell(row.zt_hit_rate) + '</td></tr>';
+    }).join('') || '<tr><td colspan="6" class="sr-empty-cell">暂无数据</td></tr>';
+    const capRows = Object.keys(cap).map(function (state) {
+      const row = cap[state] || {};
+      return '<tr><td>' + esc(state) + '</td><td class="num">' + fmtInt(row.n) + '</td><td class="num">' + srPctCell(row.n1_excess_avg) + '</td><td class="num">' + srPctCell(row.n1_avg_avg) + '</td></tr>';
+    }).join('') || '<tr><td colspan="4" class="sr-empty-cell">暂无数据</td></tr>';
+    const sigRows = Object.keys(sig).sort(function (a, b) { return (toNum(sig[b].excess_avg) || -999) - (toNum(sig[a].excess_avg) || -999); }).map(function (kind) {
+      const row = sig[kind] || {};
+      return '<tr><td>' + esc(srSignalName(kind)) + '<small>' + esc(kind) + '</small></td><td class="num">' + fmtInt(row.n) + '</td>' +
+        '<td class="num">' + srPctCell(row.ret_avg) + '</td><td class="num">' + srPctCell(row.excess_avg) + '</td><td class="num">' + srRateCell(row.win_rate) + '</td></tr>';
+    }).join('') || '<tr><td colspan="5" class="sr-empty-cell">暂无数据</td></tr>';
+    const themeRow = '<tr><td>最热题材 → 次日 Top5</td><td class="num">' + fmtInt(w.theme_n) + '</td><td class="num">' + (toNum(w.theme_top1_next_top5) == null ? '—' : Math.round(toNum(w.theme_top1_next_top5) * 100) + '%') + '</td></tr>';
+    return '<div class="sr-tables">' +
+      '<div class="sr-table-wrap"><h4>情绪节点 <small>次日中位 / 涨停变化 / 命中率</small></h4>' +
+      '<table class="sr-table"><thead><tr><th>节点</th><th>样本</th><th>次日中位</th><th>涨停变化</th><th>中位命中</th><th>涨停命中</th></tr></thead><tbody>' + stageRows + '</tbody></table></div>' +
+      '<div class="sr-table-wrap"><h4>容量核心 <small>状态 → 次日超额</small></h4>' +
+      '<table class="sr-table"><thead><tr><th>状态</th><th>样本</th><th>次日超额</th><th>次日均值</th></tr></thead><tbody>' + capRows + '</tbody></table></div>' +
+      '<div class="sr-table-wrap"><h4>形态信号 <small>次日收益 / 超额 / 胜率</small></h4>' +
+      '<table class="sr-table"><thead><tr><th>类型</th><th>样本</th><th>平均收益</th><th>超额</th><th>胜率</th></tr></thead><tbody>' + sigRows + '</tbody></table></div>' +
+      '<div class="sr-table-wrap"><h4>主线延续 <small>最热题材 → 次日 Top5</small></h4>' +
+      '<table class="sr-table"><thead><tr><th>口径</th><th>样本</th><th>延续率</th></tr></thead><tbody>' + themeRow + '</tbody></table></div>' +
+      '</div>';
+  }
+
+  function srLedgerHits(ledger, win) {
+    const rows = Array.isArray(ledger) ? ledger : [];
+    const dates = (win && Array.isArray(win.dates)) ? win.dates : [];
+    if (!rows.length || !dates.length) return null;
+    const set = {};
+    dates.forEach(function (day) { set[day] = true; });
+    const inWin = rows.filter(function (row) { return row && set[row.date]; });
+    if (!inWin.length) return null;
+    const hits = inWin.filter(function (row) { return row.median_hit === true && row.zt_hit === true; }).length;
+    return { hits: hits, total: inWin.length };
+  }
+
+  function renderSelfReview() {
+    const pageEl = $('page-self-review');
+    if (!pageEl) return;
+    const sr = state.selfReview;
+    const kpisEl = $('sr-kpis');
+    const windowsEl = $('sr-windows');
+    const ledgerMeta = $('sr-ledger-meta');
+    const ledgerBody = $('sr-ledger-body');
+    const hitratesEl = $('sr-hitrates');
+    const iterMeta = $('sr-iterations-meta');
+    const iterBody = $('sr-iterations-body');
+    const setKpi = function (id, value, sub) {
+      const el = $(id);
+      if (el) el.textContent = value == null ? '—' : String(value);
+      const card = el && el.closest ? el.closest('.sr-kpi') : null;
+      const subEl = card ? card.querySelector('.sr-kpi-sub') : null;
+      if (subEl) subEl.textContent = sub == null ? '--' : String(sub);
+    };
+    if (!sr || typeof sr !== 'object' || (!sr.date && !sr.windows && !sr.prediction)) {
+      setKpi('sr-kpi-stage', '—', '暂无自省数据');
+      setKpi('sr-kpi-pred', '—', '--');
+      setKpi('sr-kpi-cap', '—', '--');
+      setKpi('sr-kpi-theme', '—', '--');
+      setKpi('sr-kpi-hit', '—', '--');
+      if (windowsEl) {
+        windowsEl.innerHTML = '<div class="panel sr-empty"><div class="panel-body"><div class="empty-state">' +
+          '<div class="empty-title">暂无自省数据</div><div class="empty-sub">data/self_review.json 尚未生成或不可用，生成后刷新即可展示 5/10/15/30 日自省评估。</div></div></div></div>';
+      }
+      if (hitratesEl) hitratesEl.innerHTML = '';
+      if (ledgerMeta) ledgerMeta.textContent = '--';
+      if (ledgerBody) ledgerBody.innerHTML = '<div class="empty-state"><div class="empty-title">暂无预测台账</div><div class="empty-sub">self_review.json 就绪后展示。</div></div>';
+      if (iterMeta) iterMeta.textContent = '暂无';
+      if (iterBody) iterBody.innerHTML = '<div class="empty-state"><div class="empty-title">暂无</div></div>';
+      v4StatusRenderSafe();
+      return;
+    }
+    const pred = sr.prediction || {};
+    const ledger = Array.isArray(sr.ledger_eval) ? sr.ledger_eval : [];
+    const stageCode = sr.stage || pred.stage || '';
+    const amountWan = toNum(sr.amount_yi);
+    const amountText = amountWan != null ? (amountWan / 10000).toFixed(2) + '万亿' : '—';
+    const stageHits = ledger.filter(function (row) { return row && row.median_hit === true; }).length;
+    const ztHits = ledger.filter(function (row) { return row && row.zt_hit === true; }).length;
+    setKpi('sr-kpi-stage', srStageName(stageCode), (sr.date || '--') + ' · 涨停 ' + fmtInt(sr.zt) + ' / 跌停 ' + fmtInt(sr.dt));
+    setKpi('sr-kpi-pred', '中位 ' + (pred.expect_median || '—') + ' · 涨停 ' + (pred.expect_zt || '—'),
+      '容量 ' + (pred.capacity_state || '—') + ' · 最热 ' + (pred.top_theme || '—'));
+    setKpi('sr-kpi-cap', sr.capacity_state || '—', amountText + ' · ' + (sr.zone || '—') + ' · 中位 ' + (toNum(sr.median_pct) == null ? '—' : srSigned(sr.median_pct, 2, '%')));
+    setKpi('sr-kpi-theme', sr.top_theme || '—', '最热板块 · 延续率见下方窗口');
+    setKpi('sr-kpi-hit', ledger.length ? (ledger.filter(function (row) { return row.median_hit === true && row.zt_hit === true; }).length + ' / ' + ledger.length) : '0 / 0',
+      ledger.length ? ('中位命中 ' + stageHits + ' · 涨停命中 ' + ztHits) : '尚无已验证预测');
+
+    // 4 个窗口：默认折叠，面板头保留一行摘要
+    const windows = sr.windows || {};
+    if (windowsEl) {
+      windowsEl.innerHTML = SR_WINDOWS.map(function (key) {
+        const win = windows[key] || {};
+        const label = key.replace('d', '');
+        const metaBits = [];
+        if (win.start || win.end) metaBits.push((win.start || '--') + ' ~ ' + (win.end || '--'));
+        if (Array.isArray(win.dates)) metaBits.push(win.dates.length + ' 个交易日');
+        return '<section class="panel sr-window" id="sr-window-' + key + '" data-window="' + key + '" aria-label="' + label + ' 日窗口">' +
+          '<header class="panel-head">' +
+          '<h2>' + esc(label) + ' 日窗口</h2>' +
+          '<span class="panel-meta">' + esc(metaBits.join(' · ') || '--') + '</span>' +
+          '<span class="sr-win-summary">' + esc(srWindowSummary(win)) + '</span>' +
+          '</header>' +
+          '<div class="panel-body sr-window-body">' + srWindowTables(key, win) + '</div>' +
+          '</section>';
+      }).join('');
+    }
+
+    // 预测台账
+    if (hitratesEl) {
+      hitratesEl.innerHTML = SR_WINDOWS.map(function (key) {
+        const stat = srLedgerHits(ledger, windows[key]);
+        const label = key.replace('d', '');
+        return '<span class="sr-hit-chip" title="台账在最近 ' + label + ' 个交易日内的已验证命中率">' + label + '日 <b>' +
+          (stat ? stat.hits + '/' + stat.total : '—') + '</b></span>';
+      }).join('');
+    }
+    if (ledgerMeta) {
+      ledgerMeta.textContent = ledger.length
+        ? ledger.length + ' 条 · 最近 ' + Math.min(15, ledger.length) + ' 条'
+        : '0 条 · 待次日验证';
+    }
+    if (ledgerBody) {
+      const predLine = '<div class="sr-pred-line"><span class="sr-pred-tag">今日预写</span>' +
+        '<b>' + esc(srStageName(pred.stage || stageCode)) + '</b> → 次日中位 <b>' + esc(pred.expect_median || '—') + '</b> · 涨停 <b>' + esc(pred.expect_zt || '—') + '</b>' +
+        ' <small>容量 ' + esc(pred.capacity_state || '—') + ' · 最热 ' + esc(pred.top_theme || '—') + (pred.date ? ' · ' + esc(pred.date) : '') + '</small></div>';
+      if (!ledger.length) {
+        ledgerBody.innerHTML = predLine + '<div class="empty-state sr-ledger-empty"><div class="empty-title">暂无已验证记录</div>' +
+          '<div class="empty-sub">首日运行：预测已预写，次日收盘后自动评估中位方向与涨停变化是否命中。</div></div>';
+      } else {
+        const recent = ledger.slice(-15).reverse();
+        ledgerBody.innerHTML = predLine +
+          '<div class="sr-table-wrap"><table class="sr-table sr-ledger-table"><thead><tr><th>日期</th><th>节点</th><th>次日中位</th><th>涨停变化</th><th>中位命中</th><th>涨停命中</th></tr></thead><tbody>' +
+          recent.map(function (row) {
+            row = row || {};
+            const mHit = row.median_hit === true ? '<span class="sr-hit yes">✓</span>' : row.median_hit === false ? '<span class="sr-hit no">✗</span>' : '—';
+            const zHit = row.zt_hit === true ? '<span class="sr-hit yes">✓</span>' : row.zt_hit === false ? '<span class="sr-hit no">✗</span>' : '—';
+            return '<tr><td class="num">' + esc(row.date || '—') + '</td><td>' + esc(srStageName(row.stage)) + '</td>' +
+              '<td class="num">' + srPctCell(row.n1_median) + '</td><td class="num">' + srNumCell(row.n1_zt_chg, 1) + '</td>' +
+              '<td class="num">' + mHit + '</td><td class="num">' + zHit + '</td></tr>';
+          }).join('') + '</tbody></table></div>';
+      }
+    }
+
+    // 累计迭代记录（details 折叠 + 300px 滚动）
+    const iterations = typeof sr.iterations === 'string' ? sr.iterations : '';
+    if (iterMeta) iterMeta.textContent = iterations ? (iterations.length + ' 字符 · 更新 ' + (sr.date || '--')) : '暂无';
+    if (iterBody) {
+      iterBody.innerHTML = iterations
+        ? '<pre class="sr-iterations-pre" tabindex="0" aria-label="累计迭代记录">' + esc(iterations) + '</pre>'
+        : '<div class="empty-state"><div class="empty-title">暂无</div><div class="empty-sub">累计迭代记录将在首轮复盘后生成。</div></div>';
+    }
+    v4StatusRenderSafe();
+  }
+
+  function v4StatusRenderSafe() {
+    // 自省渲染后重算页头结论 / 折叠组件（v4 模块存在时）
+    if (typeof v4UpdatePageHeads === 'function') v4UpdatePageHeads();
+    if (typeof v4AfterRender === 'function') setTimeout(v4AfterRender, 0);
+  }
+
+  async function loadSelfReview() {
+    state.selfReview = null;
+    let data = null;
+    try {
+      const resp = await fetch('data/self_review.json?t=' + Date.now(), { cache: 'no-store' });
+      if (resp && resp.ok) data = await resp.json();
+    } catch (err) {
+      data = null;
+    }
+    if (!data) {
+      try {
+        const resp2 = await fetch('data/self_review.json', { cache: 'no-store' });
+        if (resp2 && resp2.ok) data = await resp2.json();
+      } catch (err) {
+        data = null;
+      }
+    }
+    state.selfReview = (data && typeof data === 'object' && !Array.isArray(data)) ? data : null;
+    safe('自省', function () { renderSelfReview(); });
+  }
+
   function bindEvents() {
     if (typeof v4InitShell === 'function') v4InitShell();
     $('detail-body').addEventListener('click', function (event) {
@@ -6572,6 +6857,7 @@
     bindEvents();
     initV3Interactions();
     initRefresh();
+    loadSelfReview();
     const extrasPromise = loadExtras().catch(function (err) {
       state.extrasLoaded = true;
       console.error('[ashare] P1 扩展数据加载失败：', err);
