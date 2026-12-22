@@ -1,0 +1,565 @@
+{
+ "date": "2026-12-22",
+ "stage": "ebb",
+ "median_pct": -1.35,
+ "zt": 32,
+ "dt": 23,
+ "amount_yi": 13292.2670922677,
+ "zone": "枯竭",
+ "capacity_state": "弱",
+ "top_theme": "新能源汽车",
+ "windows": {
+  "5d": {
+   "dates": [
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-21"
+   ],
+   "stage": {
+    "ebb": {
+     "n": 2,
+     "n1_median_avg": -0.45,
+     "n1_zt_chg_avg": 3.5,
+     "median_hit_rate": 0.5,
+     "zt_hit_rate": 0.5
+    },
+    "start": {
+     "n": 2,
+     "n1_median_avg": 0.61,
+     "n1_zt_chg_avg": 19.0,
+     "median_hit_rate": 0.5,
+     "zt_hit_rate": 1.0
+    },
+    "ferment": {
+     "n": 1,
+     "n1_median_avg": -1.35,
+     "n1_zt_chg_avg": -54.0,
+     "median_hit_rate": 1.0,
+     "zt_hit_rate": 1.0
+    }
+   },
+   "capacity_wind": {
+    "中性": {
+     "n": 4,
+     "n1_excess_avg": -1.17,
+     "n1_avg_avg": -1.21
+    },
+    "强": {
+     "n": 1,
+     "n1_excess_avg": 1.6,
+     "n1_avg_avg": 0.7
+    }
+   },
+   "signals": {
+    "resonance": {
+     "n": 100,
+     "ret_avg": 0.13,
+     "excess_avg": 0.34,
+     "win_rate": 0.46
+    },
+    "second_wave": {
+     "n": 41,
+     "ret_avg": -0.67,
+     "excess_avg": 0.1,
+     "win_rate": 0.39
+    },
+    "breakout": {
+     "n": 133,
+     "ret_avg": -0.01,
+     "excess_avg": 0.46,
+     "win_rate": 0.48
+    },
+    "dip": {
+     "n": 25,
+     "ret_avg": -1.12,
+     "excess_avg": -0.53,
+     "win_rate": 0.36
+    }
+   },
+   "theme_top1_next_top5": 0.4,
+   "theme_n": 5,
+   "start": "2026-12-15",
+   "end": "2026-12-21"
+  },
+  "10d": {
+   "dates": [
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-21"
+   ],
+   "stage": {
+    "ferment": {
+     "n": 2,
+     "n1_median_avg": -1.36,
+     "n1_zt_chg_avg": -54.5,
+     "median_hit_rate": 1.0,
+     "zt_hit_rate": 1.0
+    },
+    "start": {
+     "n": 5,
+     "n1_median_avg": 0.7,
+     "n1_zt_chg_avg": 7.2,
+     "median_hit_rate": 0.8,
+     "zt_hit_rate": 0.6
+    },
+    "diverge": {
+     "n": 1,
+     "n1_median_avg": -0.41,
+     "n1_zt_chg_avg": -10.0,
+     "median_hit_rate": 1.0,
+     "zt_hit_rate": 1.0
+    },
+    "ebb": {
+     "n": 2,
+     "n1_median_avg": -0.45,
+     "n1_zt_chg_avg": 3.5,
+     "median_hit_rate": 0.5,
+     "zt_hit_rate": 0.5
+    }
+   },
+   "capacity_wind": {
+    "中性": {
+     "n": 8,
+     "n1_excess_avg": -0.61,
+     "n1_avg_avg": -0.65
+    },
+    "弱": {
+     "n": 1,
+     "n1_excess_avg": -1.23,
+     "n1_avg_avg": -0.57
+    },
+    "强": {
+     "n": 1,
+     "n1_excess_avg": 1.6,
+     "n1_avg_avg": 0.7
+    }
+   },
+   "signals": {
+    "second_wave": {
+     "n": 73,
+     "ret_avg": -0.28,
+     "excess_avg": 0.2,
+     "win_rate": 0.44
+    },
+    "breakout": {
+     "n": 296,
+     "ret_avg": 0.09,
+     "excess_avg": 0.22,
+     "win_rate": 0.46
+    },
+    "resonance": {
+     "n": 200,
+     "ret_avg": 0.31,
+     "excess_avg": 0.36,
+     "win_rate": 0.48
+    },
+    "dip": {
+     "n": 48,
+     "ret_avg": -0.97,
+     "excess_avg": -0.59,
+     "win_rate": 0.4
+    }
+   },
+   "theme_top1_next_top5": 0.5,
+   "theme_n": 10,
+   "start": "2026-12-08",
+   "end": "2026-12-21"
+  },
+  "15d": {
+   "dates": [
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-21"
+   ],
+   "stage": {
+    "ebb": {
+     "n": 4,
+     "n1_median_avg": -0.36,
+     "n1_zt_chg_avg": 10.2,
+     "median_hit_rate": 0.5,
+     "zt_hit_rate": 0.75
+    },
+    "diverge": {
+     "n": 3,
+     "n1_median_avg": -1.31,
+     "n1_zt_chg_avg": -19.3,
+     "median_hit_rate": 0.67,
+     "zt_hit_rate": 0.67
+    },
+    "start": {
+     "n": 6,
+     "n1_median_avg": 1.14,
+     "n1_zt_chg_avg": 15.5,
+     "median_hit_rate": 0.83,
+     "zt_hit_rate": 0.67
+    },
+    "ferment": {
+     "n": 2,
+     "n1_median_avg": -1.36,
+     "n1_zt_chg_avg": -54.5,
+     "median_hit_rate": 1.0,
+     "zt_hit_rate": 1.0
+    }
+   },
+   "capacity_wind": {
+    "中性": {
+     "n": 10,
+     "n1_excess_avg": -0.48,
+     "n1_avg_avg": -0.84
+    },
+    "强": {
+     "n": 2,
+     "n1_excess_avg": 0.52,
+     "n1_avg_avg": 0.38
+    },
+    "弱": {
+     "n": 3,
+     "n1_excess_avg": -1.32,
+     "n1_avg_avg": -0.44
+    }
+   },
+   "signals": {
+    "breakout": {
+     "n": 394,
+     "ret_avg": 0.22,
+     "excess_avg": 0.26,
+     "win_rate": 0.46
+    },
+    "resonance": {
+     "n": 298,
+     "ret_avg": 0.25,
+     "excess_avg": 0.26,
+     "win_rate": 0.47
+    },
+    "dip": {
+     "n": 72,
+     "ret_avg": -1.11,
+     "excess_avg": -0.66,
+     "win_rate": 0.4
+    },
+    "second_wave": {
+     "n": 80,
+     "ret_avg": -0.37,
+     "excess_avg": -0.04,
+     "win_rate": 0.42
+    }
+   },
+   "theme_top1_next_top5": 0.53,
+   "theme_n": 15,
+   "start": "2026-12-01",
+   "end": "2026-12-21"
+  },
+  "30d": {
+   "dates": [
+    "2026-11-10",
+    "2026-11-11",
+    "2026-11-12",
+    "2026-11-13",
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-20",
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-21"
+   ],
+   "stage": {
+    "ferment": {
+     "n": 4,
+     "n1_median_avg": -0.93,
+     "n1_zt_chg_avg": -41.2,
+     "median_hit_rate": 0.75,
+     "zt_hit_rate": 1.0
+    },
+    "diverge": {
+     "n": 6,
+     "n1_median_avg": -1.68,
+     "n1_zt_chg_avg": -8.0,
+     "median_hit_rate": 0.5,
+     "zt_hit_rate": 0.83
+    },
+    "ebb": {
+     "n": 9,
+     "n1_median_avg": -0.68,
+     "n1_zt_chg_avg": 16.1,
+     "median_hit_rate": 0.67,
+     "zt_hit_rate": 0.67
+    },
+    "freeze": {
+     "n": 1,
+     "n1_median_avg": -4.91,
+     "n1_zt_chg_avg": 5.0,
+     "median_hit_rate": 1.0,
+     "zt_hit_rate": 1.0
+    },
+    "climax": {
+     "n": 3,
+     "n1_median_avg": 0.97,
+     "n1_zt_chg_avg": -147.7,
+     "median_hit_rate": 0.5,
+     "zt_hit_rate": 1.0
+    },
+    "start": {
+     "n": 7,
+     "n1_median_avg": 1.89,
+     "n1_zt_chg_avg": 63.6,
+     "median_hit_rate": 0.86,
+     "zt_hit_rate": 0.71
+    }
+   },
+   "capacity_wind": {
+    "强": {
+     "n": 5,
+     "n1_excess_avg": 2.38,
+     "n1_avg_avg": 3.95
+    },
+    "中性": {
+     "n": 14,
+     "n1_excess_avg": 0.02,
+     "n1_avg_avg": -0.44
+    },
+    "弱": {
+     "n": 3,
+     "n1_excess_avg": -1.32,
+     "n1_avg_avg": -0.44
+    }
+   },
+   "signals": {
+    "dip": {
+     "n": 221,
+     "ret_avg": 0.07,
+     "excess_avg": 0.54,
+     "win_rate": 0.54
+    },
+    "resonance": {
+     "n": 475,
+     "ret_avg": 0.4,
+     "excess_avg": 0.58,
+     "win_rate": 0.51
+    },
+    "second_wave": {
+     "n": 142,
+     "ret_avg": -0.05,
+     "excess_avg": 0.43,
+     "win_rate": 0.49
+    },
+    "breakout": {
+     "n": 448,
+     "ret_avg": 0.24,
+     "excess_avg": 0.39,
+     "win_rate": 0.48
+    }
+   },
+   "theme_top1_next_top5": 0.47,
+   "theme_n": 30,
+   "start": "2026-11-10",
+   "end": "2026-12-21"
+  }
+ },
+ "all_stage": {
+  "freeze": {
+   "n": 11,
+   "n1_median_avg": -0.61,
+   "median_hit_rate": 0.45,
+   "zt_hit_rate": 0.91
+  },
+  "ebb": {
+   "n": 41,
+   "n1_median_avg": -0.36,
+   "median_hit_rate": 0.51,
+   "zt_hit_rate": 0.8
+  },
+  "ferment": {
+   "n": 35,
+   "n1_median_avg": -0.47,
+   "median_hit_rate": 0.63,
+   "zt_hit_rate": 0.8
+  },
+  "diverge": {
+   "n": 52,
+   "n1_median_avg": -0.53,
+   "median_hit_rate": 0.44,
+   "zt_hit_rate": 0.52
+  },
+  "start": {
+   "n": 16,
+   "n1_median_avg": 0.67,
+   "median_hit_rate": 0.62,
+   "zt_hit_rate": 0.56
+  },
+  "climax": {
+   "n": 4,
+   "n1_median_avg": 0.48,
+   "median_hit_rate": 0.75,
+   "zt_hit_rate": 1.0
+  }
+ },
+ "signal_stage": {
+  "dip|freeze": {
+   "n": 21,
+   "excess_avg": 2.31,
+   "win_rate": 0.9
+  },
+  "resonance|freeze": {
+   "n": 28,
+   "excess_avg": 2.15,
+   "win_rate": 0.86
+  },
+  "breakout|freeze": {
+   "n": 9,
+   "excess_avg": 1.53,
+   "win_rate": 0.78
+  },
+  "resonance|ebb": {
+   "n": 81,
+   "excess_avg": 0.76,
+   "win_rate": 0.51
+  },
+  "second_wave|ebb": {
+   "n": 16,
+   "excess_avg": 3.48,
+   "win_rate": 0.81
+  },
+  "dip|ebb": {
+   "n": 25,
+   "excess_avg": -0.12,
+   "win_rate": 0.4
+  },
+  "breakout|ebb": {
+   "n": 61,
+   "excess_avg": 0.92,
+   "win_rate": 0.49
+  },
+  "dip|climax": {
+   "n": 42,
+   "excess_avg": 2.56,
+   "win_rate": 0.74
+  },
+  "breakout|climax": {
+   "n": 19,
+   "excess_avg": 3.15,
+   "win_rate": 0.63
+  },
+  "resonance|climax": {
+   "n": 39,
+   "excess_avg": 3.33,
+   "win_rate": 0.69
+  },
+  "second_wave|climax": {
+   "n": 24,
+   "excess_avg": 2.85,
+   "win_rate": 0.71
+  },
+  "dip|diverge": {
+   "n": 74,
+   "excess_avg": 0.77,
+   "win_rate": 0.57
+  },
+  "resonance|diverge": {
+   "n": 127,
+   "excess_avg": 0.5,
+   "win_rate": 0.5
+  },
+  "second_wave|diverge": {
+   "n": 28,
+   "excess_avg": -1.61,
+   "win_rate": 0.36
+  },
+  "breakout|diverge": {
+   "n": 98,
+   "excess_avg": 0.77,
+   "win_rate": 0.52
+  },
+  "resonance|start": {
+   "n": 160,
+   "excess_avg": -0.21,
+   "win_rate": 0.41
+  },
+  "second_wave|start": {
+   "n": 41,
+   "excess_avg": -1.31,
+   "win_rate": 0.34
+  },
+  "dip|start": {
+   "n": 45,
+   "excess_avg": -1.92,
+   "win_rate": 0.27
+  },
+  "breakout|start": {
+   "n": 194,
+   "excess_avg": -0.15,
+   "win_rate": 0.42
+  },
+  "second_wave|ferment": {
+   "n": 29,
+   "excess_avg": 1.04,
+   "win_rate": 0.45
+  },
+  "breakout|ferment": {
+   "n": 67,
+   "excess_avg": 0.02,
+   "win_rate": 0.46
+  },
+  "resonance|ferment": {
+   "n": 40,
+   "excess_avg": -0.15,
+   "win_rate": 0.47
+  },
+  "dip|ferment": {
+   "n": 14,
+   "excess_avg": -0.26,
+   "win_rate": 0.43
+  }
+ },
+ "ledger_eval": [],
+ "prediction": {
+  "date": "2026-12-22",
+  "stage": "ebb",
+  "expect_median": "-",
+  "expect_zt": "+",
+  "capacity_state": "弱",
+  "top_theme": "新能源汽车",
+  "made_at": "2026-12-22"
+ },
+ "iterations": "### 2026-12-22（第 1 次迭代）\n- **建立自省机制**：`scripts/self_review.py`（5/10/15/30 日窗口：情绪节点→次日、容量核心→次日超额、形态信号→次日超额/胜率、最热板块延续、预测台账）；信号每日入库、latest/auction 归档、`data/self_review/predictions.jsonl` 预测台账；15:05 定时任务改为「先自省再日报」。\n- **已验证（有效）**：\n  - 启动节点：30 日窗口 7 次，次日中位 +1.89%、方向命中 86%；全历史 +0.67%/62%（正向有效）。\n  - 容量核心 wind：30 日窗口 强 → 次日超额 +2.38%（n=5）、弱 → -1.32%（n=3）；近 5 日强 +1.60%、中性 -1.17%（有效，中性无优势）。\n  - 二波/共振：30 日超额 +0.50%/50%、+0.41%/50%，但近 5-15 日收窄（待验证）。\n- **已推翻/纠正偏差**：\n  - 「发酵=可积极」→ 发酵全历史次日中位 -0.47%、涨停 -22.7；30 日 -0.93%/-41.2、命中 75%/100%；12-21 发酵 77 后 12-22 退潮 27。**发酵/高潮=兑现窗口**，次日默认防分歧；冰点次日上涨占比仅约 15%，不抄第一天；退潮次日涨停弱修复但指数偏弱（反弹减仓/观察）。\n  - 「最热板块=主线」→ 最热板块次日仍在 Top5 仅 47%（30 日）/40%（5 日）；以后须 3 日连续活跃+资金连续流入才称主线。\n  - 突破信号整体 -0.15%/42%；拆解题材闸：green +1.94%/50%、yellow -2.50%/25%、gray -0.26%/43% → **突破只保留 green**。\n  - 低吸：按题材闸 gray -0.76%/41%（green +1.91/67%、yellow +0.53/62%）→ 剔除普通低吸 gray（产业核心趋势大票保留）。\n- **本轮新增优化（已上线代码）**：\n  - 低吸信号在「启动」节点剔除：全样本 dip×start 超额 -2.69%/胜率 22%（11 月 -2.80%/22%、12 月 -2.56%/22%；趋势大票回踩MA60 在启动日 -3.74%/9%，n=11）→ 两月一致，启动日不做低吸。\n  - 新发现（待验证/观察）：趋势大票「回踩MA60」整体 -0.76%/39%（n=31），而「深跌放量确认」+1.53%/75%（n=4）→ 回踩MA60 口径可能偏松（尤其发酵日 -0.47%/43%），后续需收紧或加入量能/企稳确认；先继续跟踪，不改用户明确要求的路径。\n- **明日验证**：12-22 预写预测（退潮→次日中位 `-`、涨停变化 `+`；容量核心弱；最热板块 新能源汽车）；观察被剔除的突破/低吸信号与保留信号的差异。\n\n### 2026-12-22 补充（全样本重算 · 11-03~12-22，35 个交易日，规则一致化后）\n- **一致化**：把 11-03~12-21 的信号按**当前规则**全部重算入库（含题材闸过滤、启动日不做低吸、二波综合辨识度、低位突破等），此后 5/10/15/30 窗口与全样本口径一致。\n- **信号 30 日表现（重算后）**：breakout **+0.39%/48%**（n=448；过滤前 -0.15%/42%）→ 题材闸 green 过滤有效；resonance **+0.58%/51%**（n=475）；dip **+0.54%/54%**（n=221）但近 5/10/15 日 -0.53/-0.59/-0.66；second_wave **+0.43%/49%**（n=142）但 15 日 -0.04 → **二波/低吸在 12 月这波退潮里优势明显收窄**，待继续验证。\n- **验证**：跨月一致（11 月 vs 12 月）的偏差只有「dip×启动」与「突破×题材非green」；两者已过滤。\n- **待验证清单（按优先级）**：\n  1. 低吸的 regime 门槛：近 20 日 dip 在启动日 -2.69%/22%、中性容量 -0.95%/33%、弱容量 +0.90%/50%；是否应只在「容量核心非中性+情绪非启动」时做低吸？\n  2. 趋势大票「回踩MA60」：全样本 -0.76%/39%（n=31），「深跌放量确认」+1.53%/75%（n=4）→ 回踩MA60 是否要加「放量/站回MA20」确认？\n  3. 二波在「启动」日 -1.03%/33%（12 月 n=33）→ 是否也要避开启动日追二波？\n  4. 容量核心「中性」近 5/10 日超额 -1.17/-0.61 → 中性不作为看多依据（已写入复盘口径）。\n- **竞价预判验证（12-23 起）**：`data/review_archive/auction-*.json` 已开始归档盘前竞价，后续可统计「竞价红盘率/平均高开 → 当日涨停/中位」的预测力。"
+}
