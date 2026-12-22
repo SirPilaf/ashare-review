@@ -4387,3 +4387,90 @@ body.drawer-open { overflow: hidden; }
   .signal-drawer { width: 100vw; top: auto; height: 68vh; border-left: 0; border-top: 1px solid var(--line); border-radius: 12px 12px 0 0; }
   @keyframes sd-in { from { transform: translateY(24px); opacity: 0.6; } to { transform: none; opacity: 1; } }
 }
+
+/* ============================================================
+ * v5 自省页：每日自我复盘（5/10/15/30 日）
+ * ============================================================ */
+.sr-kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; flex: none; }
+.sr-kpi {
+  display: flex; flex-direction: column; gap: 0; min-width: 0;
+  padding: 7px 10px; border: 1px solid var(--line-soft); border-radius: 8px;
+  background: linear-gradient(180deg, #101a26, #0c141d);
+}
+.sr-kpi-label { font-size: 8.5px; color: var(--text-3); letter-spacing: 0.3px; }
+.sr-kpi-value {
+  font-family: var(--mono); font-size: 17px; font-weight: 800; color: var(--text);
+  line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+}
+.sr-kpi-sub { font-size: 8.5px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+
+.sr-windows { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.sr-window { flex: none; }
+.sr-window .panel-head { flex-wrap: wrap; row-gap: 2px; }
+.sr-win-summary {
+  flex: 1 1 100%; order: 9; min-width: 0;
+  font-family: var(--mono); font-size: 9.5px; color: var(--text-2);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.sr-window-body { padding-top: 6px; }
+.sr-tables { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 10px; }
+.sr-table-wrap { min-width: 0; overflow-x: auto; }
+.sr-table-wrap h4 { font-size: 9.5px; color: var(--text-2); margin-bottom: 3px; }
+.sr-table-wrap h4 small { font-weight: 400; color: var(--text-3); margin-left: 4px; font-size: 8.5px; }
+.sr-table { width: 100%; border-collapse: collapse; font-size: 9.5px; }
+.sr-table th {
+  text-align: left; font-weight: 600; color: var(--text-3); font-size: 8.5px;
+  padding: 2px 4px; border-bottom: 1px solid var(--line-soft); white-space: nowrap;
+}
+.sr-table td { padding: 2px 4px; border-bottom: 1px solid rgba(255, 255, 255, 0.035); color: var(--text-2); white-space: nowrap; }
+.sr-table td.num, .sr-table th.num { text-align: right; font-family: var(--mono); }
+.sr-table td small { margin-left: 3px; font-size: 8px; color: var(--text-3); }
+.sr-table .up { color: var(--red); }
+.sr-table .down { color: var(--green); }
+.sr-empty-cell { text-align: center; color: var(--text-3); padding: 8px 0 !important; }
+.sr-table td:first-child { font-weight: 600; color: var(--text); }
+
+.sr-ledger .panel-head { flex-wrap: wrap; }
+.sr-hitrates { display: flex; gap: 4px; flex-wrap: wrap; }
+.sr-hit-chip {
+  display: inline-flex; align-items: baseline; gap: 3px;
+  padding: 1px 7px; border-radius: 9px; font-size: 9px; color: var(--text-3);
+  border: 1px solid var(--line-soft); background: rgba(255, 255, 255, 0.025);
+}
+.sr-hit-chip b { font-family: var(--mono); font-size: 9.5px; color: var(--amber); }
+.sr-pred-line {
+  display: flex; align-items: baseline; gap: 5px; flex-wrap: wrap;
+  padding: 5px 9px; margin-bottom: 6px; border-radius: 6px;
+  border: 1px solid rgba(59, 156, 255, 0.24); background: rgba(59, 156, 255, 0.06);
+  font-size: 10px; color: var(--text-2);
+}
+.sr-pred-tag { font-size: 8.5px; padding: 0 5px; border-radius: 8px; color: #cfe3ff; background: rgba(59, 156, 255, 0.16); border: 1px solid rgba(59, 156, 255, 0.32); }
+.sr-pred-line b { color: var(--text); font-family: var(--mono); }
+.sr-pred-line small { color: var(--text-3); font-size: 9px; }
+.sr-ledger-empty { padding: 8px 0 4px; }
+.sr-hit { display: inline-block; width: 16px; height: 16px; line-height: 15px; text-align: center; border-radius: 50%; font-size: 9px; }
+.sr-hit.yes { color: #86efac; background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.4); }
+.sr-hit.no { color: #ffb3bd; background: rgba(242, 73, 92, 0.14); border: 1px solid rgba(242, 73, 92, 0.4); }
+
+.sr-iterations { flex: none; }
+.sr-iterations-body { padding: 8px 10px 10px; }
+.sr-iterations-pre {
+  max-height: 300px; overflow-y: auto; margin: 0;
+  padding: 8px 10px; border-radius: 6px;
+  border: 1px solid var(--line-soft); background: rgba(0, 0, 0, 0.22);
+  font-family: var(--mono); font-size: 9.5px; line-height: 1.65; color: var(--text-2);
+  white-space: pre-wrap; word-break: break-word;
+}
+
+@media (max-width: 900px) {
+  .sr-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sr-kpi-value { font-size: 15px; }
+  .sr-tables { grid-template-columns: 1fr; }
+  .sr-win-summary { white-space: normal; }
+  .sr-ledger .panel-head { row-gap: 4px; }
+}
+
+/* v5 修复：移动端页头第一列不按 320px 高度拉伸（v4 的 flex-basis 在 column 方向会变成高度） */
+@media (max-width: 900px) {
+  .page-head > div:first-child { flex: 0 0 auto; width: 100%; }
+}
