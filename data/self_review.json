@@ -41,15 +41,15 @@
     }
    },
    "capacity_wind": {
-    "中性": {
-     "n": 4,
-     "n1_excess_avg": -1.17,
-     "n1_avg_avg": -1.21
-    },
     "强": {
      "n": 1,
      "n1_excess_avg": 1.6,
      "n1_avg_avg": 0.7
+    },
+    "中性": {
+     "n": 4,
+     "n1_excess_avg": -1.17,
+     "n1_avg_avg": -1.21
     }
    },
    "signals": {
@@ -127,6 +127,11 @@
     }
    },
    "capacity_wind": {
+    "强": {
+     "n": 1,
+     "n1_excess_avg": 1.6,
+     "n1_avg_avg": 0.7
+    },
     "中性": {
      "n": 8,
      "n1_excess_avg": -0.61,
@@ -136,11 +141,6 @@
      "n": 1,
      "n1_excess_avg": -1.23,
      "n1_avg_avg": -0.57
-    },
-    "强": {
-     "n": 1,
-     "n1_excess_avg": 1.6,
-     "n1_avg_avg": 0.7
     }
    },
    "signals": {
@@ -223,15 +223,15 @@
     }
    },
    "capacity_wind": {
-    "强": {
-     "n": 2,
-     "n1_excess_avg": 0.52,
-     "n1_avg_avg": 0.38
-    },
     "中性": {
      "n": 10,
      "n1_excess_avg": -0.48,
      "n1_avg_avg": -0.84
+    },
+    "强": {
+     "n": 2,
+     "n1_excess_avg": 0.52,
+     "n1_avg_avg": 0.38
     },
     "弱": {
      "n": 3,
