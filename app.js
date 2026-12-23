@@ -5804,7 +5804,7 @@
 
   function v4PanelDefaultCollapsed(card) {
     if (!card) return false;
-    if (card.classList.contains('sr-picks') || card.classList.contains('sr-quality')) return true;
+    if (card.classList.contains('sr-auctionred') || card.classList.contains('sr-picks') || card.classList.contains('sr-quality')) return true;
     if (card.classList.contains('sr-window')) return true;
     if (card.dataset.page === 'overview' || (card.closest && card.closest('.page') && card.closest('.page').dataset.page === 'overview')) {
       const keep = { 'ov-market': 1, 'panel-theme-pulse': 1, 'panel-core': 1 };
@@ -6493,6 +6493,120 @@
     }
   }
 
+  function renderSrSignalEnv(sr) {
+    const has = !!(sr && typeof sr === 'object');
+    const todayEl = $('sr-today-body');
+    const todayMeta = $('sr-today-meta');
+    const arEl = $('sr-auctionred-body');
+    const arMeta = $('sr-auctionred-meta');
+    const arSum = $('sr-auctionred-summary');
+
+    // 1) 今日信号 · 历史条件胜率（默认展开）
+    const today = has && sr.today_signals && typeof sr.today_signals === 'object' ? sr.today_signals : {};
+    const kindOrder = ['breakout', 'second_wave', 'resonance', 'dip'];
+    const kinds = Object.keys(today).filter(function (k) { return today[k] && typeof today[k] === 'object'; })
+      .sort(function (a, b) {
+        const ia = kindOrder.indexOf(a); const ib = kindOrder.indexOf(b);
+        return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+      });
+    if (todayEl) {
+      if (!kinds.length) {
+        if (todayMeta) todayMeta.textContent = '--';
+        todayEl.innerHTML = '<div class="empty-state"><div class="empty-title">今日无信号</div>' +
+          '<div class="empty-sub">今日未命中形态信号，或今日信号数据尚未生成。</div></div>';
+      } else {
+        const total = kinds.reduce(function (n, k) { return n + (toNum(today[k].n) || 0); }, 0);
+        if (todayMeta) {
+          todayMeta.textContent = '今日信号 ' + fmtInt(total) + ' 条（' +
+            kinds.map(function (k) { return srSignalName(k) + ' ' + fmtInt(today[k].n); }).join(' / ') + '）';
+        }
+        const histCell = function (h) {
+          if (!h || typeof h !== 'object') return '—';
+          return '<span class="sr-hist">n ' + fmtInt(h.n) + ' · ' + srSigned(h.excess_avg, 2, '%') + ' · 胜率 ' + srRateCell(h.win_rate) + '</span>';
+        };
+        const rows = kinds.map(function (kind) {
+          const row = today[kind] || {};
+          const names = Array.isArray(row.names) ? row.names.filter(Boolean) : [];
+          const namesText = names.join('、');
+          const namesCell = names.length
+            ? '<span class="sr-names-cell" title="' + esc(namesText) + '">' + esc(namesText) + '</span>'
+            : '—';
+          return '<tr><td>' + esc(srSignalName(kind)) + '<small>' + esc(kind) + '</small></td>' +
+            '<td class="num">' + fmtInt(row.n) + '</td>' +
+            '<td>' + namesCell + '</td>' +
+            '<td class="num">' + histCell(row.hist_stage) + '</td>' +
+            '<td class="num">' + histCell(row.hist_wind) + '</td></tr>';
+        }).join('');
+        todayEl.innerHTML = '<div class="sr-table-wrap"><table class="sr-table sr-today-table"><thead><tr>' +
+          '<th>信号</th><th>数量</th><th>名称</th><th>历史·同节点</th><th>历史·同容量</th>' +
+          '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
+          '<div class="sr-foot-note">历史同环境样本，仅作概率参考（同节点=历史同一情绪节点；同容量=历史同一容量核心状态）。</div>';
+      }
+    }
+
+    // 2) 竞价红盘率 × 昨日节点（默认折叠，头部保留摘要行）
+    const ar = has && sr.auction_red_hist && typeof sr.auction_red_hist === 'object' ? sr.auction_red_hist : null;
+    if (arEl) {
+      const buckets = ar && ar.buckets && typeof ar.buckets === 'object' ? ar.buckets : {};
+      const byStage = ar && ar.by_stage && typeof ar.by_stage === 'object' ? ar.by_stage : {};
+      const bLabels = Object.keys(buckets);
+      const sKeys = Object.keys(byStage);
+      if (!ar || (!bLabels.length && !sKeys.length)) {
+        if (arMeta) arMeta.textContent = '--';
+        if (arSum) arSum.textContent = '';
+        arEl.innerHTML = '<div class="empty-state"><div class="empty-title">暂无</div>' +
+          '<div class="empty-sub">竞价红盘率历史统计尚未生成。</div></div>';
+      } else {
+        const normLabel = function (label) { return String(label || '').replace(/>=/g, '≥'); };
+        if (arSum) {
+          arSum.textContent = bLabels.map(function (label) {
+            const row = buckets[label] || {};
+            return normLabel(label) + '：n=' + fmtInt(row.n) + '，' + srSigned(row.median_avg, 2, '%') + '，' + srRate(row.positive_share) + ' 收涨';
+          }).join('；');
+        }
+        const bRows = bLabels.map(function (label) {
+          const row = buckets[label] || {};
+          return '<tr><td>' + esc(normLabel(label)) + '</td><td class="num">' + fmtInt(row.n) + '</td>' +
+            '<td class="num">' + srPctCell(row.median_avg) + '</td><td class="num">' + srRateCell(row.positive_share) + '</td></tr>';
+        }).join('');
+        const stageOrder = ['发酵', '高潮', '启动', '分歧', '退潮', '冰点'];
+        const orderedStages = sKeys.slice().sort(function (a, b) {
+          const ia = stageOrder.findIndex(function (s) { return String(a).indexOf(s) === 0; });
+          const ib = stageOrder.findIndex(function (s) { return String(b).indexOf(s) === 0; });
+          return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+        });
+        const sRows = orderedStages.map(function (label) {
+          const row = byStage[label] || {};
+          return '<tr><td>' + esc(normLabel(label)) + '</td><td class="num">' + fmtInt(row.n) + '</td>' +
+            '<td class="num">' + srPctCell(row.median_avg) + '</td><td class="num">' + srRateCell(row.positive_share) + '</td></tr>';
+        }).join('');
+        const detail = ar && Array.isArray(ar.detail) ? ar.detail.filter(Boolean) : [];
+        let detailHTML = '';
+        if (detail.length) {
+          const recent = detail.slice(-10).reverse();
+          const dRows = recent.map(function (row) {
+            row = row || {};
+            const red = toNum(row.red);
+            return '<tr><td class="num">' + esc(row.date || '—') + '</td><td class="num">' + (red == null ? '—' : Math.round(red * 100) + '%') + '</td>' +
+              '<td class="num">' + srPctCell(row.avg_gap) + '</td><td class="num">' + srPctCell(row.median) + '</td><td>' + esc(srStageName(row.stage)) + '</td></tr>';
+          }).join('');
+          detailHTML = '<details class="sr-auction-detail"><summary>历史明细（最近 ' + Math.min(10, detail.length) + ' 条，共 ' + fmtInt(detail.length) + ' 条）</summary>' +
+            '<div class="sr-table-wrap"><table class="sr-table"><thead><tr><th>日期</th><th>红盘率</th><th>竞价均值</th><th>当日中位</th><th>节点</th></tr></thead><tbody>' + dRows + '</tbody></table></div></details>';
+        }
+        if (arMeta) arMeta.textContent = '样本 ' + fmtInt(detail.length) + ' 个交易日';
+        arEl.innerHTML =
+          '<div class="sr-auction-grid">' +
+          '<div><h4>红盘率分组 <small>阈值 50%</small></h4><div class="sr-table-wrap"><table class="sr-table"><thead><tr>' +
+          '<th>分组</th><th>n</th><th>当日中位均值</th><th>收涨占比</th></tr></thead><tbody>' + bRows + '</tbody></table></div></div>' +
+          '<div><h4>按昨日节点 <small>红盘率≥50%</small></h4><div class="sr-table-wrap"><table class="sr-table"><thead><tr>' +
+          '<th>分组</th><th>n</th><th>当日中位均值</th><th>收涨占比</th></tr></thead><tbody>' + sRows + '</tbody></table></div></div>' +
+          '</div>' +
+          '<div class="sr-conclusion">红盘率是「<b>否决条件</b>」；高红盘率须结合昨日节点（<b>发酵/高潮=真强</b>，<b>退潮=诱多</b>）。</div>' +
+          detailHTML;
+      }
+    }
+  }
+
   function renderSelfReview() {
     const pageEl = $('page-self-review');
     if (!pageEl) return;
@@ -6527,6 +6641,7 @@
       if (iterMeta) iterMeta.textContent = '暂无';
       if (iterBody) iterBody.innerHTML = '<div class="empty-state"><div class="empty-title">暂无</div></div>';
       renderSrExtras(null);
+      renderSrSignalEnv(null);
       v4StatusRenderSafe();
       return;
     }
@@ -6610,6 +6725,7 @@
         : '<div class="empty-state"><div class="empty-title">暂无</div><div class="empty-sub">累计迭代记录将在首轮复盘后生成。</div></div>';
     }
     renderSrExtras(sr);
+    renderSrSignalEnv(sr);
     v4StatusRenderSafe();
   }
 
