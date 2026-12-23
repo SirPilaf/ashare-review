@@ -1,6 +1,6 @@
 {
  "date": "2026-12-23",
- "generated_at": "2026-12-23T18:48:59",
+ "generated_at": "2026-12-24T00:15:05",
  "data_quality": {
   "kline_stocks": 4873,
   "kline_ratio": 0.9941,
@@ -7947,7 +7947,7 @@
   "summary": "纳斯达克 -1.08%、道琼斯 -0.04%、富时A50期货 +0.57%、恒生科技 +1.58% → 外围分化，映射方向分化：AI算力/半导体、大盘/风险偏好"
  },
  "risk": {
-  "generated_at": "2026-12-23T18:48:57",
+  "generated_at": "2026-12-24T00:15:02",
   "date": "2026-12-23",
   "summary": {
    "high": 1,
@@ -13874,7 +13874,7 @@
   ]
  },
  "lhb_stats": {
-  "generated_at": "2026-12-23T18:48:57",
+  "generated_at": "2026-12-24T00:15:02",
   "window_days": 60,
   "date_range": [
    "2026-09-23",
@@ -16226,7 +16226,7 @@
  ],
  "core_pool": {
   "date": "2026-12-23",
-  "generated_at": "2026-12-23T18:48:57",
+  "generated_at": "2026-12-24T00:15:02",
   "summary": {
    "zt": 32,
    "strong": 22,
@@ -19960,7 +19960,7 @@
   ]
  },
  "news": {
-  "generated_at": "2026-12-23T18:48:59",
+  "generated_at": "2026-12-24T00:15:05",
   "items": [
    {
     "time": "2026-12-23 15:25",
@@ -20372,7 +20372,7 @@
   }
  },
  "capacity_core": {
-  "generated_at": "2026-12-23T18:48:59",
+  "generated_at": "2026-12-24T00:15:05",
   "items": [
    {
     "code": "300308",
@@ -20867,7 +20867,7 @@
   "count": 24
  },
  "review_flow": {
-  "generated_at": "2026-12-23T18:48:59",
+  "generated_at": "2026-12-24T00:15:05",
   "date": "2026-12-23",
   "step1_index": {
    "items": [
