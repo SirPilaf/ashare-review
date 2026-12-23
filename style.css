@@ -4634,3 +4634,45 @@ body.drawer-open { overflow: hidden; }
   .sr-lhb-chip { max-width: 190px; }
   .sr-signallhb-table td:nth-child(1) { white-space: nowrap; }
 }
+
+/* ============================================================
+ * v5.5 自省页：昨日观察清单核对（watch_eval）
+ * ============================================================ */
+.sr-watch .panel-head .panel-meta { margin-left: auto; }
+.sr-watch-body .sr-foot-note { margin-top: 6px; }
+.sr-watch-table th:nth-child(1), .sr-watch-table td:nth-child(1) { width: 42%; }
+.sr-watch-table th:nth-child(2), .sr-watch-table td:nth-child(2) { width: 92px; white-space: nowrap; }
+.sr-watch-table td { white-space: normal; }
+.sr-watch-question {
+  display: block; font-size: 9.5px; font-weight: 700; color: var(--text);
+  line-height: 1.45; white-space: normal; word-break: break-word;
+}
+.sr-watch-sub {
+  display: block; margin-top: 1px;
+  font-family: var(--mono); font-size: 8px; color: var(--text-3);
+  white-space: normal; word-break: break-word;
+}
+.sr-watch-chip {
+  display: inline-block; padding: 1px 7px; border-radius: 9px;
+  font-size: 8.5px; font-weight: 700; white-space: nowrap; cursor: help;
+}
+.sr-watch-chip.zt { color: #ffe2b0; background: rgba(245, 176, 66, 0.14); border: 1px solid rgba(245, 176, 66, 0.36); }
+.sr-watch-chip.pct { color: #cfe3ff; background: rgba(59, 156, 255, 0.12); border: 1px solid rgba(59, 156, 255, 0.32); }
+.sr-watch-chip.avg { color: #7ff3ff; background: rgba(34, 211, 238, 0.1); border: 1px solid rgba(34, 211, 238, 0.3); }
+.sr-watch-chip.amt { color: #b8c7dd; background: rgba(148, 163, 184, 0.12); border: 1px solid rgba(148, 163, 184, 0.32); }
+.sr-watch-chip.other { color: var(--text-3); background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line-soft); }
+.sr-watch-result {
+  display: block; font-size: 9px; color: var(--text-2); line-height: 1.5;
+  white-space: normal; word-break: break-word;
+}
+.sr-watch-empty {
+  display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap;
+  padding: 2px 0; font-size: 10px; color: var(--text-2);
+}
+.sr-watch-empty .sr-watch-dot { color: var(--text-3); font-family: var(--mono); }
+.sr-watch-empty .sr-watch-sub { display: inline; margin-top: 0; }
+@media (max-width: 900px) {
+  .sr-watch .panel-head { flex-wrap: wrap; row-gap: 2px; }
+  .sr-watch-table th:nth-child(1), .sr-watch-table td:nth-child(1) { width: auto; min-width: 150px; }
+  .sr-watch-table th:nth-child(2), .sr-watch-table td:nth-child(2) { width: 70px; }
+}
