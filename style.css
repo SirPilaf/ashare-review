@@ -4552,3 +4552,41 @@ body.drawer-open { overflow: hidden; }
   .sr-today .panel-head, .sr-auctionred .panel-head { flex-wrap: wrap; row-gap: 2px; }
   .sr-today-body .sr-table td:nth-child(3) { max-width: 180px; }
 }
+
+/* ============================================================
+ * v5.3 自省页：规则台账（R1–R16 可审计）
+ * ============================================================ */
+.sr-rules .panel-head .panel-meta { margin-left: auto; }
+.sr-rules-body .sr-table { width: 100%; }
+.sr-rules .sr-table-wrap { overflow-x: auto; }
+.sr-rules-table th:nth-child(1), .sr-rules-table td:nth-child(1) { width: 40px; }
+.sr-rules-table th:nth-child(3), .sr-rules-table td:nth-child(3) { width: 64px; }
+.sr-rules-table th:nth-child(4), .sr-rules-table td:nth-child(4) { width: 82px; white-space: nowrap; }
+.sr-rules-table th:nth-child(5), .sr-rules-table td:nth-child(5) { min-width: 240px; max-width: 380px; }
+.sr-rule-name { display: block; font-weight: 700; color: var(--text); font-size: 9.5px; }
+.sr-rule-text { display: block; margin-top: 1px; font-size: 8.5px; color: var(--text-3); line-height: 1.45; white-space: normal; }
+.sr-rule-id { font-family: var(--mono); font-size: 9px; color: var(--amber); }
+.sr-rule-chip {
+  display: inline-flex; align-items: center; gap: 3px;
+  padding: 1px 7px; border-radius: 9px; font-size: 8.5px; font-weight: 700; white-space: nowrap;
+}
+.sr-rule-chip.verified { color: #86efac; background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.36); }
+.sr-rule-chip.watch { color: #ffe2b0; background: rgba(245, 176, 66, 0.12); border: 1px solid rgba(245, 176, 66, 0.36); }
+.sr-rule-chip.pending { color: #b8c7dd; background: rgba(148, 163, 184, 0.12); border: 1px solid rgba(148, 163, 184, 0.34); }
+.sr-rule-chip.other { color: var(--text-3); background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line-soft); }
+.sr-evidence {
+  display: block; max-width: 100%;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-size: 8.5px; color: var(--text-2);
+}
+.sr-rule-note {
+  display: block; margin-top: 2px; padding-left: 5px;
+  border-left: 2px solid rgba(245, 176, 66, 0.35);
+  font-size: 8px; color: var(--text-3); line-height: 1.45; white-space: normal;
+}
+.sr-rules-body .sr-foot-note { margin-top: 6px; }
+@media (max-width: 900px) {
+  .sr-rules .panel-head { flex-wrap: wrap; row-gap: 2px; }
+  .sr-rules-table th:nth-child(5), .sr-rules-table td:nth-child(5) { min-width: 200px; max-width: 240px; }
+  .sr-rule-text { font-size: 8px; }
+}
