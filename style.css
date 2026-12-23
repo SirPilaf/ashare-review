@@ -4515,3 +4515,40 @@ body.drawer-open { overflow: hidden; }
   .sr-q-row { align-items: flex-start; }
   .sr-q-label { width: 64px; padding-top: 2px; }
 }
+
+/* ============================================================
+ * v5.2 自省页补充：今日信号条件胜率 / 竞价红盘率×昨日节点
+ * ============================================================ */
+.sr-today .panel-meta, .sr-auctionred .panel-meta { margin-left: auto; }
+.sr-today-body .sr-table td:nth-child(3) { max-width: 360px; }
+.sr-names-cell {
+  display: block; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  color: var(--text-2);
+}
+.sr-today-body .sr-foot-note { margin-top: 6px; }
+.sr-auction-summary {
+  flex: 1 1 100%; order: 8; min-width: 0;
+  font-family: var(--mono); font-size: 9.5px; color: var(--text-2);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.sr-auction-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 8px 12px; }
+.sr-auction-grid h4 { font-size: 9.5px; color: var(--text-2); margin-bottom: 3px; }
+.sr-auction-grid h4 small { font-weight: 400; font-size: 8.5px; color: var(--text-3); margin-left: 4px; }
+.sr-conclusion {
+  margin-top: 6px; padding: 5px 9px; border-radius: 6px;
+  font-size: 10px; color: #ffe2b0; line-height: 1.5;
+  border: 1px solid rgba(245, 176, 66, 0.3); background: rgba(245, 176, 66, 0.07);
+}
+.sr-conclusion b { color: #fff; }
+.sr-auction-detail { margin-top: 6px; }
+.sr-auction-detail summary { cursor: pointer; font-size: 9px; color: var(--text-3); list-style: none; }
+.sr-auction-detail summary::-webkit-details-marker { display: none; }
+.sr-auction-detail summary::before { content: "▸ "; color: var(--amber); }
+.sr-auction-detail[open] summary::before { content: "▾ "; }
+.sr-auction-detail .sr-table-wrap { margin-top: 4px; }
+@media (max-width: 900px) {
+  .sr-auction-summary { white-space: normal; }
+  .sr-auction-grid { grid-template-columns: 1fr; }
+  .sr-today .panel-head, .sr-auctionred .panel-head { flex-wrap: wrap; row-gap: 2px; }
+  .sr-today-body .sr-table td:nth-child(3) { max-width: 180px; }
+}
