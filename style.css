@@ -4474,3 +4474,44 @@ body.drawer-open { overflow: hidden; }
 @media (max-width: 900px) {
   .page-head > div:first-child { flex: 0 0 auto; width: 100%; }
 }
+
+/* ============================================================
+ * v5.1 自省页补充：策略累计 / 用户选股台账 / 数据质量自检
+ * ============================================================ */
+.sr-strategy .panel-head .panel-meta, .sr-picks .panel-head .panel-meta, .sr-quality .panel-head .panel-meta { margin-left: auto; }
+.sr-pick-summary { font-family: var(--mono); font-size: 9px; color: var(--text-3); margin-left: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sr-foot-note { margin-top: 5px; font-size: 8.5px; color: var(--text-3); line-height: 1.5; }
+.sr-strategy-body .sr-table td:nth-child(6) b { font-family: var(--mono); }
+.sr-cats { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+.sr-cat-chip {
+  display: inline-flex; align-items: baseline; gap: 4px;
+  padding: 2px 7px; border-radius: 9px; font-size: 9px; color: var(--text-2);
+  border: 1px solid var(--line-soft); background: rgba(255, 255, 255, 0.025);
+}
+.sr-cat-chip small { font-family: var(--mono); font-size: 8px; color: var(--amber); }
+.sr-cat-chip span { font-family: var(--mono); font-size: 8px; color: var(--text-3); }
+.sr-flags { white-space: normal !important; }
+.sr-flag {
+  display: inline-block; margin: 1px 2px 1px 0; padding: 0 4px; border-radius: 2px;
+  font-size: 8px; color: #cfe3ff; background: rgba(59, 156, 255, 0.12); border: 1px solid rgba(59, 156, 255, 0.28);
+}
+.sr-muted { color: var(--text-3); }
+.sr-q-row { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; padding: 3px 0; border-bottom: 1px dashed rgba(255, 255, 255, 0.045); }
+.sr-q-row:last-child { border-bottom: 0; }
+.sr-q-label { flex: none; width: 76px; font-size: 9px; color: var(--text-3); }
+.sr-q-chip {
+  display: inline-flex; align-items: baseline; gap: 3px;
+  padding: 1px 7px; border-radius: 8px; font-size: 9px; color: var(--text-2);
+  border: 1px solid var(--line-soft); background: rgba(255, 255, 255, 0.025);
+}
+.sr-q-chip b { font-family: var(--mono); font-size: 9px; color: var(--text); }
+.sr-q-chip.ok b { color: #86efac; }
+.sr-q-chip.warn { border-color: rgba(245, 176, 66, 0.32); background: rgba(245, 176, 66, 0.07); }
+.sr-q-chip.warn b { color: var(--amber); }
+.sr-q-note { font-size: 9px; color: var(--text-3); padding-left: 4px; }
+@media (max-width: 900px) {
+  .sr-picks .panel-head, .sr-strategy .panel-head, .sr-quality .panel-head { flex-wrap: wrap; row-gap: 2px; }
+  .sr-pick-summary { margin-left: 0; flex: 1 1 100%; order: 8; white-space: normal; }
+  .sr-q-row { align-items: flex-start; }
+  .sr-q-label { width: 64px; padding-top: 2px; }
+}
