@@ -5804,7 +5804,7 @@
 
   function v4PanelDefaultCollapsed(card) {
     if (!card) return false;
-    if (card.classList.contains('sr-auctionred') || card.classList.contains('sr-picks') || card.classList.contains('sr-quality') || card.classList.contains('sr-rules') || card.classList.contains('sr-signallhb')) return true;
+    if (card.classList.contains('sr-auctionred') || card.classList.contains('sr-picks') || card.classList.contains('sr-quality') || card.classList.contains('sr-rules') || card.classList.contains('sr-signallhb') || card.classList.contains('sr-rsi')) return true;
     if (card.classList.contains('sr-window')) return true;
     if (card.dataset.page === 'overview' || (card.closest && card.closest('.page') && card.closest('.page').dataset.page === 'overview')) {
       const keep = { 'ov-market': 1, 'panel-theme-pulse': 1, 'panel-core': 1 };
@@ -5931,7 +5931,7 @@
 
   function v4LimitTables() {
     Array.prototype.forEach.call(document.querySelectorAll('.page.active table'), function (table, ti) {
-      if (table.classList.contains('sr-rules-table') || table.classList.contains('sr-today-table') || table.classList.contains('sr-signallhb-table')) return;
+      if (table.classList.contains('sr-rules-table') || table.classList.contains('sr-today-table') || table.classList.contains('sr-signallhb-table') || table.classList.contains('sr-rsi-table')) return;
       const tbody = table.querySelector('tbody');
       if (!tbody) return;
       const rows = Array.prototype.slice.call(tbody.querySelectorAll(':scope > tr'));
@@ -6539,11 +6539,19 @@
                 return '<span class="sr-lhb-chip" title="' + esc(item) + '">' + esc(item) + '</span>';
               }).join('') + '</span></td></tr>'
             : '';
+          const rsiBits = [];
+          if (toNum(row.rsi14_med) != null) rsiBits.push('RSI14 中位 ' + Number(row.rsi14_med).toFixed(1));
+          if (toNum(row.rsi6_med) != null) rsiBits.push('RSI6 中位 ' + Number(row.rsi6_med).toFixed(1));
+          if (toNum(row.rsi6_chg3_med) != null) rsiBits.push('dRSI6(3日) ' + rsiSignedText(row.rsi6_chg3_med, 1));
+          const rsiRow = rsiBits.length
+            ? '<tr class="sr-rsi-row"><td></td><td colspan="4"><span class="sr-rsi-label">RSI：</span>' +
+              '<span class="sr-rsi-text">' + esc(rsiBits.join(' · ')) + '</span></td></tr>'
+            : '';
           return '<tr><td>' + esc(srSignalName(kind)) + '<small>' + esc(kind) + '</small></td>' +
             '<td class="num">' + fmtInt(row.n) + '</td>' +
             '<td>' + namesCell + '</td>' +
             '<td class="num">' + histCell(row.hist_stage) + '</td>' +
-            '<td class="num">' + histCell(row.hist_wind) + '</td></tr>' + lhbRow;
+            '<td class="num">' + histCell(row.hist_wind) + '</td></tr>' + rsiRow + lhbRow;
         }).join('');
         todayEl.innerHTML = '<div class="sr-table-wrap"><table class="sr-table sr-today-table"><thead><tr>' +
           '<th>信号</th><th>数量</th><th>名称</th><th>历史·同节点</th><th>历史·同容量</th>' +
@@ -6663,6 +6671,154 @@
       '<th>信号</th><th>分组</th><th>n</th><th>次日超额</th><th>胜率</th>' +
       '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
       '<div class="sr-foot-note">龙虎榜为信号当日盘后发布（次日可交易前已知）；机构净买非利好（R19）；二波×LHB 分节点差异大（R18 待验证）。</div>';
+  }
+
+  function rsiNumText(value) {
+    const n = toNum(value);
+    if (n == null) return '—';
+    return Number.isInteger(n) ? String(n) : n.toFixed(1);
+  }
+  function rsiSignedText(value, digits) {
+    const n = toNum(value);
+    if (n == null) return '—';
+    return (n > 0 ? '+' : '') + n.toFixed(digits == null ? 1 : digits);
+  }
+  function rsiMonthCell(avg, n) {
+    const a = toNum(avg);
+    if (a == null) return '—';
+    const cls = a > 0 ? 'up' : a < 0 ? 'down' : '';
+    return '<span class="sr-rsi-month"><b class="' + cls + '">' + srSigned(a, 2, '%') + '</b>' + (toNum(n) == null ? '' : ' n' + fmtInt(n)) + '</span>';
+  }
+  function renderSrRsi(sr) {
+    const el = $('sr-rsi-body');
+    const meta = $('sr-rsi-meta');
+    if (!el) return;
+    const has = !!(sr && typeof sr === 'object');
+    const rm = has && sr.rsi_market && typeof sr.rsi_market === 'object' ? sr.rsi_market : null;
+    const rs = has && sr.rsi_signal && typeof sr.rsi_signal === 'object' ? sr.rsi_signal : null;
+    const sigEntries = rs ? Object.keys(rs).map(function (key) {
+      const parts = String(key).split('|');
+      return { kind: parts[0] || '', tag: parts[1] || '', bucket: parts.slice(2).join('|') || '', row: rs[key] || {} };
+    }).filter(function (e) { return e.row && typeof e.row === 'object'; }) : [];
+    const today = (rm && rm.today && typeof rm.today === 'object') ? rm.today : {};
+    const b14 = rm && rm.buckets14 && typeof rm.buckets14 === 'object' ? rm.buckets14 : {};
+    const b6 = rm && rm.buckets6 && typeof rm.buckets6 === 'object' ? rm.buckets6 : {};
+    const hasMarket = !!(rm && (Object.keys(b14).length || Object.keys(b6).length || toNum(today.rsi14) != null || toNum(today.rsi6) != null));
+    const hasSignal = sigEntries.length > 0;
+    if (!hasMarket && !hasSignal) {
+      if (meta) meta.textContent = '--';
+      el.innerHTML = '<div class="empty-state"><div class="empty-title">暂无 RSI 数据</div>' +
+        '<div class="empty-sub">rsi_market / rsi_signal 字段尚未生成。</div></div>';
+      return;
+    }
+    const bucketDesc14 = { '<30': '超卖档', '30-50': '弱势档', '50-70': '中性偏强档', '>70': '超买档' };
+    const bucketDesc6 = { '<30': '超卖', '30-60': '中性', '>60': '超买' };
+    if (meta) {
+      if (hasMarket && toNum(today.rsi14) != null) {
+        let text = '上证 RSI14 ' + rsiNumText(today.rsi14);
+        if (today.bucket14) text += '（' + today.bucket14 + (bucketDesc14[today.bucket14] ? ' ' + bucketDesc14[today.bucket14] : '') + '）';
+        if (toNum(today.rsi6) != null) text += '· RSI6 ' + rsiNumText(today.rsi6);
+        meta.textContent = text;
+      } else {
+        meta.textContent = '信号 × RSI ' + fmtInt(sigEntries.length) + ' 组';
+      }
+    }
+    const normBucket = function (k) { return String(k).replace(/^RSI14/, '').replace(/^RSI6/, ''); };
+    const bucketTable = function (map, order, current, dateLabel) {
+      const keys = Object.keys(map).filter(function (k) { return map[k] && typeof map[k] === 'object'; });
+      keys.sort(function (a, b) {
+        const ia = order.indexOf(normBucket(a)); const ib = order.indexOf(normBucket(b));
+        return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+      });
+      const rows = keys.map(function (key) {
+        const row = map[key] || {};
+        const isCur = current != null && normBucket(key) === current;
+        return '<tr class="' + (isCur ? 'rsi-current' : '') + '"><td>' + esc(key) +
+          (isCur ? '<span class="rsi-now-chip">当前</span>' : '') + '</td>' +
+          '<td class="num">' + fmtInt(row.n) + '</td>' +
+          '<td class="num">' + srPctCell(row.next_median_avg) + '</td>' +
+          '<td class="num">' + srNumCell(row.next_zt_avg, 1) + '</td></tr>';
+      }).join('') || '<tr><td colspan="4" class="sr-empty-cell">暂无数据</td></tr>';
+      return '<div class="sr-table-wrap"><table class="sr-table sr-rsi-table"><thead><tr><th>分档</th><th>n</th><th>' + esc(dateLabel || '次日中位') +
+        '</th><th>涨停变化</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+    };
+    const marketHTML = hasMarket
+      ? '<section class="sr-rsi-section"><h4>市场 RSI（上证）<small>历史分档 → 次日中位 / 涨停变化；当前档高亮</small></h4>' +
+        '<div class="sr-rsi-today">' +
+        (toNum(today.rsi14) != null ? '<span class="sr-rsi-today-chip">RSI14 <b>' + rsiNumText(today.rsi14) + '</b><small>' + esc((today.bucket14 || '—') + (bucketDesc14[today.bucket14] ? ' ' + bucketDesc14[today.bucket14] : '')) + '</small></span>' : '') +
+        (toNum(today.rsi6) != null ? '<span class="sr-rsi-today-chip">RSI6 <b>' + rsiNumText(today.rsi6) + '</b><small>' + esc((today.bucket6 || '—') + (bucketDesc6[today.bucket6] ? ' ' + bucketDesc6[today.bucket6] : '')) + '</small></span>' : '') +
+        '</div>' +
+        '<div class="sr-rsi-grid">' +
+        '<div><h4>RSI14 分档</h4>' + bucketTable(b14, ['<30', '30-50', '50-70', '>70'], today.bucket14) + '</div>' +
+        '<div><h4>RSI6 分档</h4>' + bucketTable(b6, ['<30', '30-60', '>60'], today.bucket6) + '</div>' +
+        '</div>' +
+        '<div class="sr-foot-note">RSI14<30 超卖→次日反弹偏多（n 小），但分节点后无稳定增量 → R22 已降级为「参考、不作预测」；30-50 弱势档仅作背景。</div></section>'
+      : '';
+    // 信号 × RSI：tag=RSI14 与 tag=dRSI6 两张表
+    const kindOrder = ['second_wave', 'breakout', 'resonance', 'all', 'dip'];
+    const bucketOrders = {
+      RSI14: ['<30', '<40', '<50', '40-50', '50-60', '60-70', '>70'],
+      dRSI6: ['dn<-10', 'dn-10-0', 'up0-10', 'up>10']
+    };
+    const todaySignals = has && sr.today_signals && typeof sr.today_signals === 'object' ? sr.today_signals : {};
+    const todayRsiOf = function (kind, tag) {
+      const t = todaySignals[kind] || {};
+      return tag === 'RSI14' ? toNum(t.rsi14_med) : (tag === 'dRSI6' ? toNum(t.rsi6_chg3_med) : null);
+    };
+    const rsiBucketOf = function (tag, val) {
+      if (val == null) return '';
+      if (tag === 'RSI14') {
+        if (val < 50) return '<50';
+        if (val < 60) return '50-60';
+        if (val < 70) return '60-70';
+        return '>70';
+      }
+      if (val > 10) return 'up>10';
+      if (val > 0) return 'up0-10';
+      if (val >= -10) return 'dn-10-0';
+      return 'dn<-10';
+    };
+    const rsiTable = function (tag, title, hint) {
+      const list = sigEntries.filter(function (e) { return e.tag === tag; });
+      if (!list.length) return '';
+      const order = bucketOrders[tag] || [];
+      list.sort(function (a, b) {
+        const ka = kindOrder.indexOf(a.kind); const kb = kindOrder.indexOf(b.kind);
+        if (ka !== kb) return (ka < 0 ? 99 : ka) - (kb < 0 ? 99 : kb);
+        if (a.kind !== b.kind) return String(a.kind).localeCompare(String(b.kind));
+        const ga = order.indexOf(a.bucket); const gb = order.indexOf(b.bucket);
+        if (ga !== gb) return (ga < 0 ? 99 : ga) - (gb < 0 ? 99 : gb);
+        return String(a.bucket).localeCompare(String(b.bucket));
+      });
+      const rows = list.map(function (e) {
+        const row = e.row || {};
+        const todayVal = todayRsiOf(e.kind, tag);
+        const isCur = todayVal != null && rsiBucketOf(tag, todayVal) === e.bucket;
+        return '<tr class="' + (isCur ? 'rsi-current' : '') + '">' +
+          '<td><span class="sr-lhb-kind">' + esc(srSignalName(e.kind)) + '<small>' + esc(e.kind) + '</small></span></td>' +
+          '<td>' + esc(e.bucket) + (isCur ? '<span class="rsi-now-chip sub">今日</span>' : '') + '</td>' +
+          '<td class="num">' + fmtInt(row.n) + '</td>' +
+          '<td class="num">' + srPctCell(row.excess_avg) + '</td>' +
+          '<td class="num">' + srRateCell(row.win_rate) + '</td>' +
+          '<td class="num">' + rsiMonthCell(row.nov_avg, row.nov_n) + '</td>' +
+          '<td class="num">' + rsiMonthCell(row.dec_avg, row.dec_n) + '</td></tr>';
+      }).join('');
+      return '<div class="sr-rsi-sub"><h4>' + esc(title) + '<small>' + esc(hint || '') + '</small></h4>' +
+        '<div class="sr-table-wrap"><table class="sr-table sr-rsi-table"><thead><tr>' +
+        '<th>信号</th><th>分档</th><th>n</th><th>次日超额</th><th>胜率</th><th>11月</th><th>12月</th>' +
+        '</tr></thead><tbody>' + rows + '</tbody></table></div></div>';
+    };
+    const rsi14Table = rsiTable('RSI14', 'RSI14 分档（按信号）', '次日超额 / 胜率 / 11月与12月均值');
+    const drsiTable = rsiTable('dRSI6', 'dRSI6 分档（按信号）', 'RSI6 3 日变化：dn<-10 / dn-10-0 / up0-10 / up>10');
+    const signalHTML = (rsi14Table || drsiTable)
+      ? '<section class="sr-rsi-section"><h4>信号 × RSI<small>按 kind：二波 → 突破 → 共振 → all → 低吸；今日信号所属档位高亮</small></h4>' +
+        rsi14Table + drsiTable +
+        '<div class="sr-foot-note">RSI 超买≠利空（R21 观察）；dRSI6 温和>急升但分型不稳定（R23 观察）；RSI 对低吸无优势；R22 已降级（不作预测）；</div></section>'
+      : '';
+    const rsiOverallNote = (!signalHTML && hasMarket)
+      ? '<div class="sr-foot-note sr-rsi-card-note">R22 已降级（不作预测）；</div>'
+      : '';
+    el.innerHTML = marketHTML + signalHTML + rsiOverallNote;
   }
 
   function renderSrWatch(sr) {
@@ -6789,6 +6945,7 @@
       renderSrRules(null);
       renderSrSignalLhb(null);
       renderSrWatch(null);
+      renderSrRsi(null);
       v4StatusRenderSafe();
       return;
     }
@@ -6876,6 +7033,7 @@
     renderSrRules(sr);
     renderSrSignalLhb(sr);
     renderSrWatch(sr);
+    renderSrRsi(sr);
     v4StatusRenderSafe();
   }
 
