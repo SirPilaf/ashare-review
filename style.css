@@ -4590,3 +4590,47 @@ body.drawer-open { overflow: hidden; }
   .sr-rules-table th:nth-child(5), .sr-rules-table td:nth-child(5) { min-width: 200px; max-width: 240px; }
   .sr-rule-text { font-size: 8px; }
 }
+
+/* ============================================================
+ * v5.4 自省页：今日信号龙虎榜 chips + 信号 × 龙虎榜
+ * ============================================================ */
+.sr-lhb-row td {
+  padding-top: 2px !important; padding-bottom: 5px !important;
+  border-bottom: 1px solid var(--line-soft);
+  background: rgba(245, 176, 66, 0.025);
+}
+.sr-lhb-label {
+  display: inline-block; margin-right: 5px; vertical-align: middle;
+  font-size: 8.5px; color: var(--amber); font-weight: 700;
+}
+.sr-lhb-chips { display: inline-flex; flex-wrap: wrap; gap: 3px; vertical-align: middle; }
+.sr-lhb-chip {
+  display: inline-block; max-width: 250px;
+  padding: 1px 6px; border-radius: 8px;
+  font-size: 8.5px; color: var(--text-2);
+  border: 1px solid rgba(245, 176, 66, 0.26); background: rgba(245, 176, 66, 0.06);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  vertical-align: middle; cursor: help;
+}
+.sr-lhb-chip:hover { border-color: rgba(245, 176, 66, 0.5); color: var(--text); }
+.sr-signallhb .panel-head .panel-meta { margin-left: auto; }
+.sr-signallhb-table td:nth-child(1) { font-weight: 700; color: var(--text); }
+.sr-signallhb-table tbody tr.lhb-hit > td { background: rgba(245, 176, 66, 0.07); }
+.sr-signallhb-table tbody tr.lhb-hit > td:first-child { box-shadow: inset 2px 0 0 var(--amber); }
+.sr-signallhb-table tbody tr.lhb-no > td { background: rgba(148, 163, 184, 0.035); }
+.sr-signallhb-table tbody tr.lhb-group-start > td { border-top: 1px solid var(--line-soft); }
+.sr-lhb-gchip {
+  display: inline-block; margin-left: 4px; padding: 0 5px; border-radius: 8px;
+  font-size: 8px; font-weight: 700; vertical-align: middle;
+}
+.sr-lhb-gchip.hit { color: #ffe2b0; background: rgba(245, 176, 66, 0.14); border: 1px solid rgba(245, 176, 66, 0.36); }
+.sr-lhb-gchip.no { color: #b8c7dd; background: rgba(148, 163, 184, 0.1); border: 1px solid rgba(148, 163, 184, 0.3); }
+.sr-lhb-gchip.sub { color: #cfe3ff; background: rgba(59, 156, 255, 0.1); border: 1px solid rgba(59, 156, 255, 0.28); }
+.sr-lhb-kind { display: block; font-size: 9.5px; }
+.sr-lhb-kind small { display: block; font-family: var(--mono); font-size: 8px; color: var(--text-3); font-weight: 400; }
+.sr-signallhb-body .sr-foot-note { margin-top: 6px; }
+@media (max-width: 900px) {
+  .sr-signallhb .panel-head { flex-wrap: wrap; row-gap: 2px; }
+  .sr-lhb-chip { max-width: 190px; }
+  .sr-signallhb-table td:nth-child(1) { white-space: nowrap; }
+}
