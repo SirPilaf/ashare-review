@@ -5804,7 +5804,7 @@
 
   function v4PanelDefaultCollapsed(card) {
     if (!card) return false;
-    if (card.classList.contains('sr-auctionred') || card.classList.contains('sr-picks') || card.classList.contains('sr-quality') || card.classList.contains('sr-rules')) return true;
+    if (card.classList.contains('sr-auctionred') || card.classList.contains('sr-picks') || card.classList.contains('sr-quality') || card.classList.contains('sr-rules') || card.classList.contains('sr-signallhb')) return true;
     if (card.classList.contains('sr-window')) return true;
     if (card.dataset.page === 'overview' || (card.closest && card.closest('.page') && card.closest('.page').dataset.page === 'overview')) {
       const keep = { 'ov-market': 1, 'panel-theme-pulse': 1, 'panel-core': 1 };
@@ -5931,7 +5931,7 @@
 
   function v4LimitTables() {
     Array.prototype.forEach.call(document.querySelectorAll('.page.active table'), function (table, ti) {
-      if (table.classList.contains('sr-rules-table')) return;
+      if (table.classList.contains('sr-rules-table') || table.classList.contains('sr-today-table') || table.classList.contains('sr-signallhb-table')) return;
       const tbody = table.querySelector('tbody');
       if (!tbody) return;
       const rows = Array.prototype.slice.call(tbody.querySelectorAll(':scope > tr'));
@@ -6532,11 +6532,18 @@
           const namesCell = names.length
             ? '<span class="sr-names-cell" title="' + esc(namesText) + '">' + esc(namesText) + '</span>'
             : '—';
+          const lhbList = Array.isArray(row.lhb) ? row.lhb.filter(Boolean) : [];
+          const lhbRow = lhbList.length
+            ? '<tr class="sr-lhb-row"><td></td><td colspan="4"><span class="sr-lhb-label">龙虎榜：</span>' +
+              '<span class="sr-lhb-chips">' + lhbList.map(function (item) {
+                return '<span class="sr-lhb-chip" title="' + esc(item) + '">' + esc(item) + '</span>';
+              }).join('') + '</span></td></tr>'
+            : '';
           return '<tr><td>' + esc(srSignalName(kind)) + '<small>' + esc(kind) + '</small></td>' +
             '<td class="num">' + fmtInt(row.n) + '</td>' +
             '<td>' + namesCell + '</td>' +
             '<td class="num">' + histCell(row.hist_stage) + '</td>' +
-            '<td class="num">' + histCell(row.hist_wind) + '</td></tr>';
+            '<td class="num">' + histCell(row.hist_wind) + '</td></tr>' + lhbRow;
         }).join('');
         todayEl.innerHTML = '<div class="sr-table-wrap"><table class="sr-table sr-today-table"><thead><tr>' +
           '<th>信号</th><th>数量</th><th>名称</th><th>历史·同节点</th><th>历史·同容量</th>' +
@@ -6606,6 +6613,56 @@
           detailHTML;
       }
     }
+  }
+
+  function renderSrSignalLhb(sr) {
+    const el = $('sr-signallhb-body');
+    const meta = $('sr-signallhb-meta');
+    if (!el) return;
+    const raw = !!(sr && typeof sr === 'object') && sr.signal_lhb && typeof sr.signal_lhb === 'object' ? sr.signal_lhb : {};
+    const entries = Object.keys(raw).map(function (key) {
+      const parts = String(key).split('|');
+      return { kind: parts[0] || '', group: parts.slice(1).join('|') || '', row: raw[key] || {} };
+    }).filter(function (e) { return e.row && typeof e.row === 'object'; });
+    if (!entries.length) {
+      if (meta) meta.textContent = '--';
+      el.innerHTML = '<div class="empty-state"><div class="empty-title">暂无信号 × 龙虎榜数据</div>' +
+        '<div class="empty-sub">signal_lhb 字段尚未生成。</div></div>';
+      return;
+    }
+    const kindOrder = ['second_wave', 'breakout', 'resonance', 'all'];
+    const groupOrder = ['LHB命中', '未上LHB', 'LHB·机构净买', 'LHB·机构净卖', 'LHB·机构0', 'LHB·净买>0', 'LHB·净卖<0'];
+    const kindRank = function (k) { const i = kindOrder.indexOf(k); return i < 0 ? 90 : i; };
+    const groupRank = function (g) { const i = groupOrder.indexOf(g); return i < 0 ? 90 : i; };
+    entries.sort(function (a, b) {
+      const ka = kindRank(a.kind); const kb = kindRank(b.kind);
+      if (ka !== kb) return ka - kb;
+      if (a.kind !== b.kind) return String(a.kind).localeCompare(String(b.kind));
+      const ga = groupRank(a.group); const gb = groupRank(b.group);
+      if (ga !== gb) return ga - gb;
+      return String(a.group).localeCompare(String(b.group));
+    });
+    const kinds = [];
+    entries.forEach(function (e) { if (kinds.indexOf(e.kind) < 0) kinds.push(e.kind); });
+    if (meta) meta.textContent = fmtInt(entries.length) + ' 组 · ' + fmtInt(kinds.length) + ' 类信号';
+    const rows = entries.map(function (e) {
+      const row = e.row || {};
+      const isHit = e.group === 'LHB命中';
+      const isNo = e.group === '未上LHB';
+      const rowCls = [isHit ? 'lhb-hit' : '', isNo ? 'lhb-no' : ''].filter(Boolean).join(' ');
+      const gCls = isHit ? 'hit' : isNo ? 'no' : 'sub';
+      const gLabel = isHit ? '命中' : isNo ? '未上' : '细分';
+      return '<tr class="' + rowCls + '">' +
+        '<td><span class="sr-lhb-kind">' + esc(srSignalName(e.kind)) + '<small>' + esc(e.kind) + '</small></span></td>' +
+        '<td>' + esc(e.group) + '<span class="sr-lhb-gchip ' + gCls + '">' + gLabel + '</span></td>' +
+        '<td class="num">' + fmtInt(row.n) + '</td>' +
+        '<td class="num">' + srPctCell(row.excess_avg) + '</td>' +
+        '<td class="num">' + srRateCell(row.win_rate) + '</td></tr>';
+    }).join('');
+    el.innerHTML = '<div class="sr-table-wrap"><table class="sr-table sr-signallhb-table"><thead><tr>' +
+      '<th>信号</th><th>分组</th><th>n</th><th>次日超额</th><th>胜率</th>' +
+      '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '<div class="sr-foot-note">龙虎榜为信号当日盘后发布（次日可交易前已知）；机构净买非利好（R19）；二波×LHB 分节点差异大（R18 待验证）。</div>';
   }
 
   function renderSrRules(sr) {
@@ -6691,6 +6748,7 @@
       renderSrExtras(null);
       renderSrSignalEnv(null);
       renderSrRules(null);
+      renderSrSignalLhb(null);
       v4StatusRenderSafe();
       return;
     }
@@ -6776,6 +6834,7 @@
     renderSrExtras(sr);
     renderSrSignalEnv(sr);
     renderSrRules(sr);
+    renderSrSignalLhb(sr);
     v4StatusRenderSafe();
   }
 
