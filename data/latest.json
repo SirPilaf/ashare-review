@@ -1,15 +1,19 @@
 {
  "date": "2026-12-23",
- "generated_at": "2026-12-24T00:15:05",
+ "generated_at": "2026-12-24T00:34:13",
  "data_quality": {
   "kline_stocks": 4873,
   "kline_ratio": 0.9941,
-  "kline_any_stocks": 4902,
+  "kline_any_stocks": 4899,
   "pool_window": [
    "2026-11-03",
    "2026-12-23"
   ],
   "notes": [
+   "池子覆盖 2026-11-03 ~ 2026-12-23：涨停/跌停/连板为东财精确口径",
+   "其余交易日为日K重建口径（主板9.7%/创业板科创板19.5%/主板ST4.8%）",
+   "炸板口径：36 个交易日为同花顺真实炸板池，其余为日K重建（blown_rate = 炸板数/(炸板数+封板数)，封板数取东财涨停池）",
+   "形态/涨跌停主用前复权日K（qfq 优先、raw 兜底）：qfq 4899 只 / raw 4899 只 / merged 4899 只",
    "成交额：最新交易日为快照精确值；历史为 成交量(股)×均价 估算（中位误差约 1.5%）",
    "成交量已按快照 amount/price 校准量纲（手/股混用修正）；极端缩量日可能误判，属已知近似",
    "形态扫描覆盖 4873 只（需≥100 根日K）；共发出 突破 11 / 二波 4 / 低吸 0 / 共振 15 条",
@@ -55,7 +59,7 @@
    "first_board_count": 27,
    "up_count": 676,
    "down_count": 4172,
-   "flat_count": 0,
+   "flat_count": 51,
    "total_amount": 1214991707080.0,
    "avg_pct": -2.19,
    "median_pct": -2.29,
@@ -118,6 +122,16 @@
    ]
   },
   "trend": [
+   {
+    "date": "2026-11-11",
+    "zt_count": 85,
+    "dt_count": 0,
+    "max_consecutive": 4,
+    "blown_rate": 0.1827,
+    "prev_zt_avg_pct": 2.89,
+    "total_amount": 1641295042776.0,
+    "index_pct": 0.46
+   },
    {
     "date": "2026-11-12",
     "zt_count": 37,
@@ -237,16 +251,6 @@
     "prev_zt_avg_pct": 5.76,
     "total_amount": 1997180990450.0,
     "index_pct": 3.73
-   },
-   {
-    "date": "2026-11-30",
-    "zt_count": 226,
-    "dt_count": 0,
-    "max_consecutive": 5,
-    "blown_rate": 0.124,
-    "prev_zt_avg_pct": 8.25,
-    "total_amount": 2119560780000.0,
-    "index_pct": 1.89
    },
    {
     "date": "2026-12-01",
@@ -7947,7 +7951,7 @@
   "summary": "纳斯达克 -1.08%、道琼斯 -0.04%、富时A50期货 +0.57%、恒生科技 +1.58% → 外围分化，映射方向分化：AI算力/半导体、大盘/风险偏好"
  },
  "risk": {
-  "generated_at": "2026-12-24T00:15:02",
+  "generated_at": "2026-12-24T00:34:10",
   "date": "2026-12-23",
   "summary": {
    "high": 1,
@@ -13874,7 +13878,7 @@
   ]
  },
  "lhb_stats": {
-  "generated_at": "2026-12-24T00:15:02",
+  "generated_at": "2026-12-24T00:34:10",
   "window_days": 60,
   "date_range": [
    "2026-09-23",
@@ -16226,7 +16230,7 @@
  ],
  "core_pool": {
   "date": "2026-12-23",
-  "generated_at": "2026-12-24T00:15:02",
+  "generated_at": "2026-12-24T00:34:10",
   "summary": {
    "zt": 32,
    "strong": 22,
@@ -19318,8 +19322,8 @@
   },
   "blown": {
    "source": "ths",
-   "count": null,
-   "rebuild": null
+   "count": 18,
+   "rebuild": 28
   },
   "ladder": [
    {
@@ -19960,7 +19964,7 @@
   ]
  },
  "news": {
-  "generated_at": "2026-12-24T00:15:05",
+  "generated_at": "2026-12-24T00:34:13",
   "items": [
    {
     "time": "2026-12-23 15:25",
@@ -20372,7 +20376,7 @@
   }
  },
  "capacity_core": {
-  "generated_at": "2026-12-24T00:15:05",
+  "generated_at": "2026-12-24T00:34:13",
   "items": [
    {
     "code": "300308",
@@ -20867,7 +20871,7 @@
   "count": 24
  },
  "review_flow": {
-  "generated_at": "2026-12-24T00:15:05",
+  "generated_at": "2026-12-24T00:34:13",
   "date": "2026-12-23",
   "step1_index": {
    "items": [
