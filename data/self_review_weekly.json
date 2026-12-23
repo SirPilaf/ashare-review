@@ -1,0 +1,176 @@
+{
+ "date": "2026-12-22",
+ "week": "2026-W52",
+ "window": [
+  "2026-12-16",
+  "2026-12-17",
+  "2026-12-18",
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "day_eval": [
+  {
+   "date": "2026-12-16",
+   "stage": "ebb",
+   "stage_cn": "退潮",
+   "expect_median": "-",
+   "expect_zt": "+",
+   "n1_median": 0.0,
+   "n1_zt_chg": 16,
+   "n1_stage": "start",
+   "median_hit": false,
+   "zt_hit": true,
+   "n1_stage_cn": "启动"
+  },
+  {
+   "date": "2026-12-17",
+   "stage": "start",
+   "stage_cn": "启动",
+   "expect_median": "+",
+   "expect_zt": "+",
+   "n1_median": -0.55,
+   "n1_zt_chg": 2,
+   "n1_stage": "start",
+   "median_hit": false,
+   "zt_hit": true,
+   "n1_stage_cn": "启动"
+  },
+  {
+   "date": "2026-12-18",
+   "stage": "start",
+   "stage_cn": "启动",
+   "expect_median": "+",
+   "expect_zt": "+",
+   "n1_median": 1.77,
+   "n1_zt_chg": 36,
+   "n1_stage": "ferment",
+   "median_hit": true,
+   "zt_hit": true,
+   "n1_stage_cn": "发酵"
+  },
+  {
+   "date": "2026-12-21",
+   "stage": "ferment",
+   "stage_cn": "发酵",
+   "expect_median": "-",
+   "expect_zt": "-",
+   "n1_median": -1.35,
+   "n1_zt_chg": -54,
+   "n1_stage": "ebb",
+   "median_hit": true,
+   "zt_hit": true,
+   "n1_stage_cn": "退潮"
+  },
+  {
+   "date": "2026-12-22",
+   "stage": "ebb",
+   "stage_cn": "退潮",
+   "expect_median": "-",
+   "expect_zt": "+",
+   "n1_median": null,
+   "n1_zt_chg": null,
+   "n1_stage": null,
+   "median_hit": null,
+   "zt_hit": null,
+   "n1_stage_cn": null
+  }
+ ],
+ "median_hit_rate": 0.5,
+ "zt_hit_rate": 1.0,
+ "signals": {
+  "resonance": {
+   "n": 74,
+   "excess_avg": 0.65,
+   "win_rate": 0.49
+  },
+  "second_wave": {
+   "n": 23,
+   "excess_avg": 0.03,
+   "win_rate": 0.35
+  },
+  "breakout": {
+   "n": 104,
+   "excess_avg": 0.83,
+   "win_rate": 0.52
+  },
+  "dip": {
+   "n": 4,
+   "excess_avg": -0.27,
+   "win_rate": 0.25
+  }
+ },
+ "auction_red": [
+  {
+   "date": "2026-12-16",
+   "red": 0.585,
+   "avg_gap": 1.04,
+   "median": -0.9,
+   "stage": "ebb"
+  },
+  {
+   "date": "2026-12-17",
+   "red": 0.75,
+   "avg_gap": 3.04,
+   "median": 0.0,
+   "stage": "start"
+  },
+  {
+   "date": "2026-12-18",
+   "red": 0.766,
+   "avg_gap": 3.27,
+   "median": -0.55,
+   "stage": "start"
+  },
+  {
+   "date": "2026-12-21",
+   "red": 0.571,
+   "avg_gap": 1.75,
+   "median": 1.77,
+   "stage": "ferment"
+  },
+  {
+   "date": "2026-12-22",
+   "red": 0.738,
+   "avg_gap": 2.62,
+   "median": -1.35,
+   "stage": "ebb"
+  }
+ ],
+ "user_picks": [],
+ "changes": [
+  "2026-12-22（第 1 次迭代）",
+  "2026-12-22 补充（全样本重算 · 11-03~12-22，35 个交易日，规则一致化后）",
+  "2026-12-23 凌晨（方法学纠错）",
+  "2026-12-23 凌晨（第二轮·清洁数据后的新过滤）",
+  "2026-12-23 凌晨（第三轮·用户选股台账 + 启动日对照）",
+  "2026-12-23 凌晨（第三轮收尾·回填完成后的窗口数字）",
+  "2026-12-23 早间（第四轮·12-10 对齐当前规则 & 11-30 回补尝试）",
+  "2026-12-23 早间（第五轮·策略累计表现 & 回补受挫）",
+  "2026-12-23 早间（第六轮·低吸收紧：只留趋势大票两条路径）",
+  "2026-12-23 早间（第六轮收尾·看板自省页 v5.1 上线）",
+  "2026-12-23 早间（第七轮·风险归因 & 信号×容量状态）",
+  "2026-12-23 早间（第八轮·今日信号条件胜率 + 阶段转移概率）",
+  "2026-12-23 早间（第九轮·竞价口径纠错 + 竞价信号汇总）",
+  "2026-12-23 早间（第十轮·竞价候选补全信号）",
+  "2026-12-23 上午（第十二轮·竞价红盘率×节点 条件化；竞价归档 bug）",
+  "2026-12-23 上午（第十三轮·自省页 v5.2）",
+  "2026-12-23 午间（第十四轮·冰点/退潮的次日规律）"
+ ],
+ "prediction": {
+  "date": "2026-12-22",
+  "stage": "ebb",
+  "expect_median": "-",
+  "expect_zt": "+",
+  "capacity_state": "弱",
+  "top_theme": "新能源汽车",
+  "made_at": "2026-12-22"
+ },
+ "next_stage_dist": {
+  "ebb": 0.29,
+  "diverge": 0.27,
+  "ferment": 0.2,
+  "start": 0.17,
+  "climax": 0.05,
+  "freeze": 0.02
+ }
+}
