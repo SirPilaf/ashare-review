@@ -223,6 +223,11 @@
     }
    },
    "capacity_wind": {
+    "弱": {
+     "n": 3,
+     "n1_excess_avg": -1.32,
+     "n1_avg_avg": -0.44
+    },
     "中性": {
      "n": 10,
      "n1_excess_avg": -0.48,
@@ -232,11 +237,6 @@
      "n": 2,
      "n1_excess_avg": 0.52,
      "n1_avg_avg": 0.38
-    },
-    "弱": {
-     "n": 3,
-     "n1_excess_avg": -1.32,
-     "n1_avg_avg": -0.44
     }
    },
    "signals": {
@@ -902,6 +902,299 @@
     "code": "600584",
     "name": "长电科技",
     "excess": -2.89
+   }
+  ]
+ },
+ "auction_red_hist": {
+  "buckets": {
+   "红盘率<50%": {
+    "n": 4,
+    "median_avg": -2.49,
+    "positive_share": 0.0
+   },
+   "红盘率>=50%": {
+    "n": 30,
+    "median_avg": 0.1,
+    "positive_share": 0.47
+   }
+  },
+  "by_stage": {
+   "发酵·红盘率>=50%": {
+    "n": 5,
+    "median_avg": 1.79,
+    "positive_share": 1.0
+   },
+   "高潮·红盘率>=50%": {
+    "n": 3,
+    "median_avg": 3.76,
+    "positive_share": 1.0
+   },
+   "启动·红盘率>=50%": {
+    "n": 8,
+    "median_avg": -0.08,
+    "positive_share": 0.38
+   },
+   "分歧·红盘率>=50%": {
+    "n": 7,
+    "median_avg": -0.6,
+    "positive_share": 0.43
+   },
+   "退潮·红盘率>=50%": {
+    "n": 6,
+    "median_avg": -1.64,
+    "positive_share": 0.0
+   },
+   "冰点·红盘率>=50%": {
+    "n": 1,
+    "median_avg": -2.44,
+    "positive_share": 0.0
+   }
+  },
+  "detail": [
+   {
+    "date": "2026-11-04",
+    "red": 0.522,
+    "avg_gap": 1.54,
+    "median": 1.68,
+    "stage": "start"
+   },
+   {
+    "date": "2026-11-05",
+    "red": 0.619,
+    "avg_gap": 2.17,
+    "median": 1.97,
+    "stage": "ferment"
+   },
+   {
+    "date": "2026-11-06",
+    "red": 0.268,
+    "avg_gap": -0.33,
+    "median": -1.77,
+    "stage": "ebb"
+   },
+   {
+    "date": "2026-11-09",
+    "red": 0.778,
+    "avg_gap": 3.89,
+    "median": -0.39,
+    "stage": "diverge"
+   },
+   {
+    "date": "2026-11-10",
+    "red": 0.824,
+    "avg_gap": 4.19,
+    "median": 1.28,
+    "stage": "ferment"
+   },
+   {
+    "date": "2026-11-11",
+    "red": 0.631,
+    "avg_gap": 2.07,
+    "median": 0.6,
+    "stage": "ferment"
+   },
+   {
+    "date": "2026-11-12",
+    "red": 0.676,
+    "avg_gap": 2.41,
+    "median": -1.59,
+    "stage": "diverge"
+   },
+   {
+    "date": "2026-11-13",
+    "red": 0.472,
+    "avg_gap": 0.82,
+    "median": -1.89,
+    "stage": "ebb"
+   },
+   {
+    "date": "2026-11-16",
+    "red": 0.588,
+    "avg_gap": 2.33,
+    "median": -1.9,
+    "stage": "ebb"
+   },
+   {
+    "date": "2026-11-17",
+    "red": 0.367,
+    "avg_gap": -0.56,
+    "median": -1.37,
+    "stage": "ebb"
+   },
+   {
+    "date": "2026-11-18",
+    "red": 0.667,
+    "avg_gap": 2.98,
+    "median": -1.17,
+    "stage": "ebb"
+   },
+   {
+    "date": "2026-11-19",
+    "red": 0.667,
+    "avg_gap": 2.36,
+    "median": -2.44,
+    "stage": "freeze"
+   },
+   {
+    "date": "2026-11-20",
+    "red": 0.435,
+    "avg_gap": -0.62,
+    "median": -4.91,
+    "stage": "ebb"
+   },
+   {
+    "date": "2026-11-23",
+    "red": 0.536,
+    "avg_gap": 1.95,
+    "median": 2.18,
+    "stage": "climax"
+   },
+   {
+    "date": "2026-11-24",
+    "red": 0.864,
+    "avg_gap": 4.11,
+    "median": -0.73,
+    "stage": "diverge"
+   },
+   {
+    "date": "2026-11-25",
+    "red": 0.509,
+    "avg_gap": 1.94,
+    "median": -3.5,
+    "stage": "diverge"
+   },
+   {
+    "date": "2026-11-26",
+    "red": 0.56,
+    "avg_gap": 1.47,
+    "median": -0.74,
+    "stage": "start"
+   },
+   {
+    "date": "2026-11-27",
+    "red": 0.762,
+    "avg_gap": 2.99,
+    "median": 6.42,
+    "stage": "climax"
+   },
+   {
+    "date": "2026-11-30",
+    "red": 1.0,
+    "avg_gap": 2.97,
+    "median": 2.67,
+    "stage": "climax"
+   },
+   {
+    "date": "2026-12-01",
+    "red": 0.0,
+    "avg_gap": -5.2,
+    "median": null,
+    "stage": "ebb"
+   },
+   {
+    "date": "2026-12-02",
+    "red": 0.516,
+    "avg_gap": 0.98,
+    "median": 0.76,
+    "stage": "diverge"
+   },
+   {
+    "date": "2026-12-03",
+    "red": 0.575,
+    "avg_gap": 1.17,
+    "median": 0.61,
+    "stage": "diverge"
+   },
+   {
+    "date": "2026-12-04",
+    "red": 0.541,
+    "avg_gap": 1.69,
+    "median": -4.13,
+    "stage": "ebb"
+   },
+   {
+    "date": "2026-12-07",
+    "red": 0.618,
+    "avg_gap": 2.56,
+    "median": -1.3,
+    "stage": "start"
+   },
+   {
+    "date": "2026-12-08",
+    "red": 0.725,
+    "avg_gap": 2.55,
+    "median": 3.32,
+    "stage": "ferment"
+   },
+   {
+    "date": "2026-12-09",
+    "red": 0.642,
+    "avg_gap": 1.94,
+    "median": -1.38,
+    "stage": "start"
+   },
+   {
+    "date": "2026-12-10",
+    "red": 0.615,
+    "avg_gap": 1.15,
+    "median": 1.3,
+    "stage": "start"
+   },
+   {
+    "date": "2026-12-11",
+    "red": 0.536,
+    "avg_gap": 1.73,
+    "median": 0.34,
+    "stage": "start"
+   },
+   {
+    "date": "2026-12-14",
+    "red": 0.649,
+    "avg_gap": 2.48,
+    "median": 0.66,
+    "stage": "diverge"
+   },
+   {
+    "date": "2026-12-15",
+    "red": 0.706,
+    "avg_gap": 2.75,
+    "median": -0.41,
+    "stage": "ebb"
+   },
+   {
+    "date": "2026-12-16",
+    "red": 0.585,
+    "avg_gap": 1.04,
+    "median": -0.9,
+    "stage": "ebb"
+   },
+   {
+    "date": "2026-12-17",
+    "red": 0.75,
+    "avg_gap": 3.04,
+    "median": 0.0,
+    "stage": "start"
+   },
+   {
+    "date": "2026-12-18",
+    "red": 0.766,
+    "avg_gap": 3.27,
+    "median": -0.55,
+    "stage": "start"
+   },
+   {
+    "date": "2026-12-21",
+    "red": 0.571,
+    "avg_gap": 1.75,
+    "median": 1.77,
+    "stage": "ferment"
+   },
+   {
+    "date": "2026-12-22",
+    "red": 0.738,
+    "avg_gap": 2.62,
+    "median": -1.35,
+    "stage": "ebb"
    }
   ]
  },
