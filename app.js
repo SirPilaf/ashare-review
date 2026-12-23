@@ -5804,6 +5804,7 @@
 
   function v4PanelDefaultCollapsed(card) {
     if (!card) return false;
+    if (card.classList.contains('sr-picks') || card.classList.contains('sr-quality')) return true;
     if (card.classList.contains('sr-window')) return true;
     if (card.dataset.page === 'overview' || (card.closest && card.closest('.page') && card.closest('.page').dataset.page === 'overview')) {
       const keep = { 'ov-market': 1, 'panel-theme-pulse': 1, 'panel-core': 1 };
@@ -5905,9 +5906,11 @@
     });
   }
 
-  function v4MoreButton(kind, page, count, all) {
-    return '<div class="v4-more-row"><button type="button" class="v4-more-btn" data-v4-more="' + esc(kind) + '" data-v4-page="' + esc(page) + '" data-count="' + count + '">' +
-      (all ? '收起（前 ' + (kind === 'risk' ? 5 : kind === 'events' ? 5 : 10) + ' 条）' : '显示全部 (' + fmtInt(count) + ')') + '</button></div>';
+  function v4MoreButton(kind, page, count, all, index) {
+    const collapseText = kind === 'table' ? '收起（前 5 行）' : '收起（前 ' + (kind === 'risk' ? 5 : kind === 'events' ? 5 : 10) + ' 条）';
+    return '<div class="v4-more-row"><button type="button" class="v4-more-btn" data-v4-more="' + esc(kind) + '" data-v4-page="' + esc(page) + '" data-count="' + count + '"' +
+      (index != null ? ' data-v4-table="' + esc(index) + '"' : '') + '>' +
+      (all ? collapseText : '显示全部 (' + fmtInt(count) + ')') + '</button></div>';
   }
 
   function v4ApplyListLimit(selector, kind, page, limit, key) {
@@ -5917,10 +5920,10 @@
     nodes.forEach(function (el, i) { el.hidden = !all && i >= limit; });
     const container = nodes[0].parentNode;
     if (!container) return;
-    let row = container.querySelector(':scope > .v4-more-row[data-v4-more="' + kind + '"]');
+    let row = container.querySelector(':scope > .v4-more-row');
     if (!row) {
       container.insertAdjacentHTML('beforeend', v4MoreButton(kind, page, nodes.length, all));
-      row = container.querySelector(':scope > .v4-more-row[data-v4-more="' + kind + '"]');
+      row = container.querySelector(':scope > .v4-more-row');
     } else {
       row.outerHTML = v4MoreButton(kind, page, nodes.length, all);
     }
@@ -5938,11 +5941,11 @@
       const all = !!state.v4Collapsed[key];
       rows.forEach(function (tr, i) { tr.hidden = !all && i >= 5; });
       const wrap = table.parentNode;
-      let row = wrap.querySelector(':scope > .v4-more-row[data-v4-more="table"]');
+      let row = wrap.querySelector(':scope > .v4-more-row');
       if (!row) {
-        wrap.insertAdjacentHTML('beforeend', v4MoreButton('table', page, rows.length, all));
+        wrap.insertAdjacentHTML('beforeend', v4MoreButton('table', page, rows.length, all, ti));
       } else {
-        row.outerHTML = v4MoreButton('table', page, rows.length, all);
+        row.outerHTML = v4MoreButton('table', page, rows.length, all, ti);
       }
     });
   }
@@ -6084,7 +6087,7 @@
     } else if (kind === 'risk') {
       state.v4Collapsed.riskList = !state.v4Collapsed.riskList;
     } else if (kind === 'table') {
-      const key = 'table:' + page + ':0';
+      const key = 'table:' + page + ':' + (btn.dataset.v4Table || '0');
       state.v4Collapsed[key] = !state.v4Collapsed[key];
     }
     v4AfterRender();
@@ -6332,6 +6335,164 @@
     return { hits: hits, total: inWin.length };
   }
 
+  function renderSrExtras(sr) {
+    const has = !!(sr && typeof sr === 'object');
+    const strategyEl = $('sr-strategy-body');
+    const strategyMeta = $('sr-strategy-meta');
+    const picksEl = $('sr-picks-body');
+    const picksMeta = $('sr-picks-meta');
+    const picksSummary = $('sr-picks-summary');
+    const qualityEl = $('sr-quality-body');
+    const qualityMeta = $('sr-quality-meta');
+    if (!strategyEl && !picksEl && !qualityEl) return;
+
+    // 1) 策略累计表现（按累计超额降序，默认展开）
+    const strategy = has && sr.strategy && typeof sr.strategy === 'object' ? sr.strategy : {};
+    const kinds = Object.keys(strategy).filter(function (k) { return strategy[k] && typeof strategy[k] === 'object'; })
+      .sort(function (a, b) { return (toNum(strategy[b].cum_excess) == null ? -1e9 : toNum(strategy[b].cum_excess)) - (toNum(strategy[a].cum_excess) == null ? -1e9 : toNum(strategy[a].cum_excess)); });
+    if (strategyEl) {
+      if (!kinds.length) {
+        if (strategyMeta) strategyMeta.textContent = '--';
+        strategyEl.innerHTML = '<div class="empty-state"><div class="empty-title">暂无策略累计数据</div>' +
+          '<div class="empty-sub">策略累计表现将在信号历史积累后生成。</div></div>';
+      } else {
+        const first = strategy[kinds[0]] || {};
+        const maxDays = kinds.reduce(function (m, k) { return Math.max(m, toNum(strategy[k].days) || 0); }, 0);
+        const starts = kinds.map(function (k) { return strategy[k].start; }).filter(Boolean).sort();
+        const ends = kinds.map(function (k) { return strategy[k].end; }).filter(Boolean).sort();
+        const rangeStart = starts.length ? starts[0] : '';
+        const rangeEnd = ends.length ? ends[ends.length - 1] : '';
+        if (strategyMeta) {
+          strategyMeta.textContent = (maxDays ? fmtInt(maxDays) + ' 个交易日' : '--') +
+            (rangeStart ? ' · ' + rangeStart + ' ~ ' + (rangeEnd || '--') : '');
+        }
+        const rows = kinds.map(function (kind) {
+          const row = strategy[kind] || {};
+          const cum = toNum(row.cum_excess);
+          return '<tr><td>' + esc(srSignalName(kind)) + '<small>' + esc(kind) + '</small></td>' +
+            '<td class="num">' + fmtInt(row.signals) + '</td>' +
+            '<td class="num">' + srRateCell(row.signal_win_rate) + '</td>' +
+            '<td class="num">' + srPctCell(row.signal_excess_avg) + '</td>' +
+            '<td class="num">' + srRateCell(row.day_win_rate) + '</td>' +
+            '<td class="num"><b class="' + (cum == null ? '' : cum > 0 ? 'up' : cum < 0 ? 'down' : '') + '">' + srSigned(row.cum_excess, 2, '%') + '</b></td>' +
+            '<td class="num">' + srPctCell(row.worst_day) + '</td></tr>';
+        }).join('');
+        strategyEl.innerHTML = '<div class="sr-table-wrap"><table class="sr-table sr-strategy-table"><thead><tr>' +
+          '<th>策略</th><th>信号数</th><th>信号胜率</th><th>平均超额</th><th>日胜率</th><th>累计超额</th><th>最差单日</th>' +
+          '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
+          '<div class="sr-foot-note">样本内、未扣成本，按信号日等权复利' +
+          (rangeStart ? '；区间 ' + esc(rangeStart) + ' ~ ' + esc(rangeEnd || '--') : '') + '。</div>';
+      }
+    }
+
+    // 2) 用户选股台账（默认折叠；表格默认 5 行 + 显示全部(N) 由 v4 表格限额统一处理）
+    const picks = has && Array.isArray(sr.user_picks_eval) ? sr.user_picks_eval : [];
+    if (picksEl) {
+      if (!picks.length) {
+        if (picksMeta) picksMeta.textContent = '0 条';
+        if (picksSummary) picksSummary.textContent = '';
+        picksEl.innerHTML = '<div class="empty-state"><div class="empty-title">暂无用户选股台账（data/user_picks.jsonl）</div>' +
+          '<div class="empty-sub">用户每日选股入库后自动评估 1/3/5 日超额。</div></div>';
+      } else {
+        const exAvg = function (rows, key) {
+          const vals = [];
+          rows.forEach(function (p) {
+            const fwd = (p && p.fwd) || {};
+            const ex = fwd[key] && toNum(fwd[key].excess);
+            if (ex != null) vals.push(ex);
+          });
+          if (!vals.length) return null;
+          return vals.reduce(function (a, b) { return a + b; }, 0) / vals.length;
+        };
+        const cats = {};
+        picks.forEach(function (p) {
+          const cat = (p && p.category) || '未分类';
+          (cats[cat] = cats[cat] || []).push(p);
+        });
+        const catNames = Object.keys(cats);
+        const catChips = catNames.map(function (cat) {
+          const rows = cats[cat];
+          return '<span class="sr-cat-chip" title="' + esc(cat + ' · ' + rows.length + ' 只') + '">' + esc(cat) +
+            '<small>' + fmtInt(rows.length) + '</small><span>1日 ' + srSigned(exAvg(rows, '1'), 1, '%') +
+            ' · 3日 ' + srSigned(exAvg(rows, '3'), 1, '%') + ' · 5日 ' + srSigned(exAvg(rows, '5'), 1, '%') + '</span></span>';
+        }).join('');
+        if (picksMeta) picksMeta.textContent = fmtInt(picks.length) + ' 条 · ' + fmtInt(catNames.length) + ' 个类别';
+        if (picksSummary) {
+          picksSummary.textContent = '1日超额均值 ' + srSigned(exAvg(picks, '1'), 1, '%') +
+            ' · 3日 ' + srSigned(exAvg(picks, '3'), 1, '%') + ' · 5日 ' + srSigned(exAvg(picks, '5'), 1, '%');
+        }
+        const rows = picks.map(function (p) {
+          p = p || {};
+          const fwd = p.fwd || {};
+          const exCell = function (key) {
+            const val = fwd[key] && toNum(fwd[key].excess);
+            return val == null ? '—' : srPctCell(val);
+          };
+          const flags = Array.isArray(p.system_flags) && p.system_flags.length
+            ? p.system_flags.map(function (flag) { return '<span class="sr-flag">' + esc(flag) + '</span>'; }).join('')
+            : '<span class="sr-muted">—</span>';
+          return '<tr><td class="num">' + esc(p.date || '—') + '</td>' +
+            '<td>' + esc(p.name || '—') + '<small>' + esc(p.code || '') + '</small></td>' +
+            '<td>' + esc(p.category || '—') + '</td>' +
+            '<td class="sr-flags">' + flags + '</td>' +
+            '<td class="num">' + exCell('1') + '</td><td class="num">' + exCell('3') + '</td><td class="num">' + exCell('5') + '</td></tr>';
+        }).join('');
+        picksEl.innerHTML = (catChips ? '<div class="sr-cats">' + catChips + '</div>' : '') +
+          '<div class="sr-table-wrap"><table class="sr-table sr-picks-table"><thead><tr>' +
+          '<th>日期</th><th>股票</th><th>类别</th><th>系统当日信号</th><th>1日超额</th><th>3日超额</th><th>5日超额</th>' +
+          '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+      }
+    }
+
+    // 3) 数据质量自检（默认折叠，紧凑 chips）
+    const dq = has && sr.data_quality && typeof sr.data_quality === 'object' ? sr.data_quality : null;
+    if (qualityEl) {
+      if (!dq) {
+        if (qualityMeta) qualityMeta.textContent = '--';
+        qualityEl.innerHTML = '<div class="empty-state"><div class="empty-title">暂无数据质量自检数据</div>' +
+          '<div class="empty-sub">自省任务运行后会生成阶段一致性、窗口覆盖与缺口日期自检。</div></div>';
+      } else {
+        const checked = toNum(dq.stage_checked);
+        const mismatch = toNum(dq.stage_mismatch);
+        const wd = (dq.window_days_with_signals && typeof dq.window_days_with_signals === 'object') ? dq.window_days_with_signals : {};
+        const winChips = SR_WINDOWS.map(function (key) {
+          const text = wd[key] == null ? '—' : String(wd[key]);
+          const parts = text.split('/');
+          const full = parts.length === 2 && parts[0] === parts[1];
+          return '<span class="sr-q-chip ' + (wd[key] == null ? '' : full ? 'ok' : 'warn') + '">' + key + ' <b>' + esc(text) + '</b></span>';
+        }).join('');
+        const gaps = Array.isArray(dq.missing_days) ? dq.missing_days.filter(Boolean) : [];
+        const gapChips = gaps.length
+          ? gaps.map(function (day) { return '<span class="sr-q-chip warn"><b>' + esc(day) + '</b></span>'; }).join('')
+          : '<span class="sr-q-chip ok">无缺口</span>';
+        const consistent = (checked != null && mismatch != null) ? (checked - mismatch) : null;
+        if (qualityMeta) {
+          qualityMeta.textContent = '阶段一致 ' + (consistent == null ? '—' : fmtInt(consistent) + '/' + fmtInt(checked)) +
+            (gaps.length ? ' · 缺口 ' + fmtInt(gaps.length) + ' 天' : ' · 无缺口');
+        }
+        const auction = Array.isArray(sr.auction_eval) ? sr.auction_eval.filter(Boolean) : [];
+        let auctionHTML = '<span class="sr-q-note">0 条 · 12-23 起归档</span>';
+        if (auction.length) {
+          const auctionRows = auction.map(function (row) {
+            row = row || {};
+            const fwd = row.fwd || {};
+            const ex = function (key) { const val = fwd[key] && toNum(fwd[key].excess); return val == null ? '—' : srPctCell(val); };
+            return '<tr><td class="num">' + esc(row.date || '—') + '</td><td>' + esc(row.name || '—') + '<small>' + esc(row.code || '') + '</small></td>' +
+              '<td>' + esc(row.category || '—') + '</td><td class="num">' + ex('1') + '</td><td class="num">' + ex('3') + '</td><td class="num">' + ex('5') + '</td></tr>';
+          }).join('');
+          auctionHTML = '<div class="sr-table-wrap"><table class="sr-table"><thead><tr><th>日期</th><th>股票</th><th>类别</th><th>1日超额</th><th>3日超额</th><th>5日超额</th></tr></thead><tbody>' + auctionRows + '</tbody></table></div>';
+        }
+        qualityEl.innerHTML =
+          '<div class="sr-q-row"><span class="sr-q-label">阶段一致性</span>' +
+          '<span class="sr-q-chip ' + (mismatch ? 'warn' : 'ok') + '">已校验 <b>' + (checked == null ? '—' : fmtInt(checked)) + '</b></span>' +
+          '<span class="sr-q-chip ' + (mismatch ? 'warn' : 'ok') + '">不一致 <b>' + (mismatch == null ? '—' : fmtInt(mismatch)) + '</b></span></div>' +
+          '<div class="sr-q-row"><span class="sr-q-label">窗口覆盖</span>' + winChips + '</div>' +
+          '<div class="sr-q-row"><span class="sr-q-label">缺口日期</span>' + gapChips + '</div>' +
+          '<div class="sr-q-row"><span class="sr-q-label">竞价验证</span>' + auctionHTML + '</div>';
+      }
+    }
+  }
+
   function renderSelfReview() {
     const pageEl = $('page-self-review');
     if (!pageEl) return;
@@ -6365,6 +6526,7 @@
       if (ledgerBody) ledgerBody.innerHTML = '<div class="empty-state"><div class="empty-title">暂无预测台账</div><div class="empty-sub">self_review.json 就绪后展示。</div></div>';
       if (iterMeta) iterMeta.textContent = '暂无';
       if (iterBody) iterBody.innerHTML = '<div class="empty-state"><div class="empty-title">暂无</div></div>';
+      renderSrExtras(null);
       v4StatusRenderSafe();
       return;
     }
@@ -6447,6 +6609,7 @@
         ? '<pre class="sr-iterations-pre" tabindex="0" aria-label="累计迭代记录">' + esc(iterations) + '</pre>'
         : '<div class="empty-state"><div class="empty-title">暂无</div><div class="empty-sub">累计迭代记录将在首轮复盘后生成。</div></div>';
     }
+    renderSrExtras(sr);
     v4StatusRenderSafe();
   }
 
