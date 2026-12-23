@@ -5804,7 +5804,7 @@
 
   function v4PanelDefaultCollapsed(card) {
     if (!card) return false;
-    if (card.classList.contains('sr-auctionred') || card.classList.contains('sr-picks') || card.classList.contains('sr-quality')) return true;
+    if (card.classList.contains('sr-auctionred') || card.classList.contains('sr-picks') || card.classList.contains('sr-quality') || card.classList.contains('sr-rules')) return true;
     if (card.classList.contains('sr-window')) return true;
     if (card.dataset.page === 'overview' || (card.closest && card.closest('.page') && card.closest('.page').dataset.page === 'overview')) {
       const keep = { 'ov-market': 1, 'panel-theme-pulse': 1, 'panel-core': 1 };
@@ -5931,6 +5931,7 @@
 
   function v4LimitTables() {
     Array.prototype.forEach.call(document.querySelectorAll('.page.active table'), function (table, ti) {
+      if (table.classList.contains('sr-rules-table')) return;
       const tbody = table.querySelector('tbody');
       if (!tbody) return;
       const rows = Array.prototype.slice.call(tbody.querySelectorAll(':scope > tr'));
@@ -6607,6 +6608,53 @@
     }
   }
 
+  function renderSrRules(sr) {
+    const el = $('sr-rules-body');
+    const meta = $('sr-rules-meta');
+    if (!el) return;
+    const rules = !!(sr && typeof sr === 'object') && Array.isArray(sr.rules) ? sr.rules.filter(Boolean) : [];
+    if (!rules.length) {
+      if (meta) meta.textContent = '--';
+      el.innerHTML = '<div class="empty-state"><div class="empty-title">暂无规则台账</div>' +
+        '<div class="empty-sub">规则台账尚未生成（data/self_review/rules.json）。</div></div>';
+      return;
+    }
+    const statusOrder = { '已验证': 0, '观察': 1, '待验证': 2 };
+    const counts = { '已验证': 0, '观察': 0, '待验证': 0 };
+    rules.forEach(function (row) {
+      const st = (row && row.status) || '其他';
+      if (counts[st] === undefined) counts[st] = 0;
+      counts[st] += 1;
+    });
+    if (meta) {
+      meta.textContent = '已验证 ' + fmtInt(counts['已验证'] || 0) + ' · 观察 ' + fmtInt(counts['观察'] || 0) +
+        ' · 待验证 ' + fmtInt(counts['待验证'] || 0);
+    }
+    const sorted = rules.slice().sort(function (a, b) {
+      const ia = statusOrder[a && a.status] === undefined ? 9 : statusOrder[a.status];
+      const ib = statusOrder[b && b.status] === undefined ? 9 : statusOrder[b.status];
+      if (ia !== ib) return ia - ib;
+      return String((a && a.id) || '').localeCompare(String((b && b.id) || ''), undefined, { numeric: true });
+    });
+    const rows = sorted.map(function (row) {
+      row = row || {};
+      const status = row.status || '其他';
+      const chipCls = status === '已验证' ? 'verified' : status === '观察' ? 'watch' : status === '待验证' ? 'pending' : 'other';
+      const titleText = [row.evidence || '', row.note ? ('备注：' + row.note) : ''].filter(Boolean).join(' · ');
+      return '<tr><td><span class="sr-rule-id">' + esc(row.id || '—') + '</span></td>' +
+        '<td><span class="sr-rule-name">' + esc(row.name || '—') + '</span>' +
+        '<span class="sr-rule-text">' + esc(row.rule || '—') + '</span></td>' +
+        '<td><span class="sr-rule-chip ' + chipCls + '">' + esc(status) + '</span></td>' +
+        '<td class="num">' + esc(row.last_update || row.since || '—') + '</td>' +
+        '<td><span class="sr-evidence" title="' + esc(titleText || '—') + '">' + esc(row.evidence || '—') + '</span>' +
+        (row.note ? '<span class="sr-rule-note">备注：' + esc(row.note) + '</span>' : '') + '</td></tr>';
+    }).join('');
+    el.innerHTML = '<div class="sr-table-wrap"><table class="sr-table sr-rules-table"><thead><tr>' +
+      '<th>ID</th><th>规则</th><th>状态</th><th>最近更新</th><th>证据</th>' +
+      '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '<div class="sr-foot-note">规则台账源：data/self_review/rules.json；状态含义：已验证=样本+实盘支持 / 观察=有证据但样本不稳 / 待验证=待实盘样本。</div>';
+  }
+
   function renderSelfReview() {
     const pageEl = $('page-self-review');
     if (!pageEl) return;
@@ -6642,6 +6690,7 @@
       if (iterBody) iterBody.innerHTML = '<div class="empty-state"><div class="empty-title">暂无</div></div>';
       renderSrExtras(null);
       renderSrSignalEnv(null);
+      renderSrRules(null);
       v4StatusRenderSafe();
       return;
     }
@@ -6726,6 +6775,7 @@
     }
     renderSrExtras(sr);
     renderSrSignalEnv(sr);
+    renderSrRules(sr);
     v4StatusRenderSafe();
   }
 
