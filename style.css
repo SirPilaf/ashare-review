@@ -4676,3 +4676,55 @@ body.drawer-open { overflow: hidden; }
   .sr-watch-table th:nth-child(1), .sr-watch-table td:nth-child(1) { width: auto; min-width: 150px; }
   .sr-watch-table th:nth-child(2), .sr-watch-table td:nth-child(2) { width: 70px; }
 }
+
+/* ============================================================
+ * v5.6 自省页：RSI 维度
+ * ============================================================ */
+.sr-rsi-row td {
+  padding-top: 2px !important; padding-bottom: 5px !important;
+  border-bottom: 1px solid var(--line-soft);
+  background: rgba(59, 156, 255, 0.03);
+}
+.sr-rsi-label {
+  display: inline-block; margin-right: 5px; vertical-align: middle;
+  font-size: 8.5px; color: #cfe3ff; font-weight: 700;
+}
+.sr-rsi-text {
+  display: inline-block; vertical-align: middle;
+  font-family: var(--mono); font-size: 8.5px; color: var(--text-2);
+  white-space: normal;
+}
+.sr-rsi .panel-head .panel-meta { margin-left: auto; }
+.sr-rsi-body { display: flex; flex-direction: column; gap: 8px; }
+.sr-rsi-section h4 { font-size: 10px; color: var(--text-2); margin-bottom: 4px; }
+.sr-rsi-section h4 small { font-weight: 400; color: var(--text-3); font-size: 8.5px; margin-left: 5px; }
+.sr-rsi-today { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 5px; }
+.sr-rsi-today-chip {
+  display: inline-flex; align-items: baseline; gap: 4px;
+  padding: 2px 8px; border-radius: 9px;
+  border: 1px solid var(--line-soft); background: rgba(255, 255, 255, 0.025);
+  font-size: 9px; color: var(--text-2);
+}
+.sr-rsi-today-chip b { font-family: var(--mono); font-size: 11px; color: var(--text); }
+.sr-rsi-today-chip small { font-size: 8px; color: var(--amber); }
+.sr-rsi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; }
+.sr-rsi-grid + .sr-rsi-grid { margin-top: 8px; }
+.sr-rsi-table td:nth-child(1) { white-space: nowrap; }
+.sr-rsi-table tbody tr.rsi-current > td { background: rgba(245, 176, 66, 0.09); }
+.sr-rsi-table tbody tr.rsi-current > td:first-child { box-shadow: inset 2px 0 0 var(--amber); }
+.rsi-now-chip {
+  display: inline-block; margin-left: 4px; padding: 0 5px; border-radius: 8px;
+  font-size: 8px; font-weight: 700; color: #ffe2b0;
+  background: rgba(245, 176, 66, 0.16); border: 1px solid rgba(245, 176, 66, 0.4);
+}
+.rsi-now-chip.sub { color: #cfe3ff; background: rgba(59, 156, 255, 0.12); border-color: rgba(59, 156, 255, 0.34); }
+.sr-rsi-month { font-family: var(--mono); font-size: 8px; color: var(--text-3); }
+.sr-rsi-month b { font-weight: 600; font-size: 8.5px; }
+.sr-rsi-month b.up { color: var(--red); }
+.sr-rsi-month b.down { color: var(--green); }
+.sr-rsi-body .sr-foot-note { margin-top: 5px; }
+@media (max-width: 900px) {
+  .sr-rsi .panel-head { flex-wrap: wrap; row-gap: 2px; }
+  .sr-rsi-grid { grid-template-columns: 1fr; }
+  .sr-rsi-table th, .sr-rsi-table td { white-space: nowrap; }
+}
