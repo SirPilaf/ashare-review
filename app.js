@@ -6665,6 +6665,45 @@
       '<div class="sr-foot-note">龙虎榜为信号当日盘后发布（次日可交易前已知）；机构净买非利好（R19）；二波×LHB 分节点差异大（R18 待验证）。</div>';
   }
 
+  function renderSrWatch(sr) {
+    const el = $('sr-watch-body');
+    const meta = $('sr-watch-meta');
+    if (!el) return;
+    const list = !!(sr && typeof sr === 'object') && Array.isArray(sr.watch_eval) ? sr.watch_eval.filter(Boolean) : [];
+    const typeMap = {
+      zt: { label: '涨停', cls: 'zt' },
+      pct: { label: '涨跌幅', cls: 'pct' },
+      avg_pct: { label: '均涨/超额', cls: 'avg' },
+      amount_lt: { label: '量能', cls: 'amt' }
+    };
+    const foot = '<div class="sr-foot-note">观察项由每日报告登记到 data/self_review/watchlist.jsonl，次日自动核对。</div>';
+    if (!list.length) {
+      if (meta) meta.textContent = '0 条';
+      el.innerHTML = '<div class="sr-watch-empty"><span class="sr-watch-dot">—</span>昨日未登记观察项' +
+        '<span class="sr-watch-sub">（每日报告登记后，次日 15:05 自动核对）</span></div>' + foot;
+      return;
+    }
+    if (meta) meta.textContent = fmtInt(list.length) + ' 条';
+    const rows = list.map(function (row) {
+      row = row || {};
+      const rawType = String(row.type || '');
+      const typeInfo = typeMap[rawType] || { label: rawType || '—', cls: 'other' };
+      const codes = Array.isArray(row.codes) ? row.codes.filter(Boolean) : [];
+      const subBits = [];
+      if (row.date_added) subBits.push('登记 ' + row.date_added);
+      if (codes.length) subBits.push('代码 ' + codes.join('、'));
+      const question = String(row.question || '—');
+      const result = row.result == null ? '—' : (typeof row.result === 'string' ? row.result : JSON.stringify(row.result));
+      return '<tr>' +
+        '<td><span class="sr-watch-question" title="' + esc(question) + '">' + esc(question) + '</span>' +
+        (subBits.length ? '<span class="sr-watch-sub" title="' + esc(subBits.join(' · ')) + '">' + esc(subBits.join(' · ')) + '</span>' : '') + '</td>' +
+        '<td><span class="sr-watch-chip ' + typeInfo.cls + '" title="type=' + esc(rawType || '—') + '">' + esc(typeInfo.label) + '</span></td>' +
+        '<td><span class="sr-watch-result">' + esc(result) + '</span></td></tr>';
+    }).join('');
+    el.innerHTML = '<div class="sr-table-wrap"><table class="sr-table sr-watch-table"><thead><tr>' +
+      '<th>观察问题</th><th>类型</th><th>今日结果</th></tr></thead><tbody>' + rows + '</tbody></table></div>' + foot;
+  }
+
   function renderSrRules(sr) {
     const el = $('sr-rules-body');
     const meta = $('sr-rules-meta');
@@ -6749,6 +6788,7 @@
       renderSrSignalEnv(null);
       renderSrRules(null);
       renderSrSignalLhb(null);
+      renderSrWatch(null);
       v4StatusRenderSafe();
       return;
     }
@@ -6835,6 +6875,7 @@
     renderSrSignalEnv(sr);
     renderSrRules(sr);
     renderSrSignalLhb(sr);
+    renderSrWatch(sr);
     v4StatusRenderSafe();
   }
 
