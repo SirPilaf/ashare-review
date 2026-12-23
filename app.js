@@ -5362,7 +5362,8 @@
         return '<span class="rv-industry-chip ' + cls + '">' + esc(item.industry || '—') + '<small>' + fmtInt(item.count) + '</small></span>';
       }).join('');
     };
-    const leaders = (Array.isArray(s6.potential_leaders) ? s6.potential_leaders : []).map(function (item) {
+    const leaderList = Array.isArray(s6.potential_leaders) ? s6.potential_leaders : [];
+    const leaders = leaderList.map(function (item) {
       return '<div class="rv-leader" title="' + esc((item.name || '') + ' · ' + (item.reason || '')) + '">' +
         '<div class="rv-leader-head"><b>' + esc(item.name || '—') + '</b><span class="rv-leader-code">' + esc(item.code || '') + '</span>' +
         '<span class="rv-leader-badge">' + fmtInt(item.consecutive) + '板</span></div>' +
@@ -5400,7 +5401,7 @@
           '<div class="rv-list-body rv-list-scroll">' + listRows(rest, type) + '</div></details>' : '') +
         '</div>';
     };
-    cards.push(reviewCardHTML('⑥', '涨停与成交额榜', '潜在龙头 ' + fmtInt(leaders.length) + ' 只', 'badge-candidate',
+    cards.push(reviewCardHTML('⑥', '涨停与成交额榜', '潜在龙头 ' + fmtInt(leaderList.length) + ' 只', 'badge-candidate',
       '<div class="rv-common-row"><span>涨停共性行业</span><div class="rv-industry-chips">' + (commonChips(common.zt, 'zt') || '<span class="rv-muted">暂无</span>') + '</div></div>' +
       '<div class="rv-common-row"><span>成交额≥20亿共性行业</span><div class="rv-industry-chips">' + (commonChips(common.big_amount, 'big') || '<span class="rv-muted">暂无</span>') + '</div></div>' +
       '<div class="rv-leader-grid">' + (leaders || '<span class="rv-muted">暂无潜在龙头</span>') + '</div>' +
@@ -5804,7 +5805,7 @@
 
   function v4PanelDefaultCollapsed(card) {
     if (!card) return false;
-    if (card.classList.contains('sr-auctionred') || card.classList.contains('sr-picks') || card.classList.contains('sr-quality') || card.classList.contains('sr-rules') || card.classList.contains('sr-signallhb') || card.classList.contains('sr-rsi')) return true;
+    if (card.classList.contains('sr-auctionred') || card.classList.contains('sr-picks') || card.classList.contains('sr-quality') || card.classList.contains('sr-rules') || card.classList.contains('sr-signallhb') || card.classList.contains('sr-rsi') || card.classList.contains('sr-atr')) return true;
     if (card.classList.contains('sr-window')) return true;
     if (card.dataset.page === 'overview' || (card.closest && card.closest('.page') && card.closest('.page').dataset.page === 'overview')) {
       const keep = { 'ov-market': 1, 'panel-theme-pulse': 1, 'panel-core': 1 };
@@ -5931,7 +5932,7 @@
 
   function v4LimitTables() {
     Array.prototype.forEach.call(document.querySelectorAll('.page.active table'), function (table, ti) {
-      if (table.classList.contains('sr-rules-table') || table.classList.contains('sr-today-table') || table.classList.contains('sr-signallhb-table') || table.classList.contains('sr-rsi-table')) return;
+      if (table.classList.contains('sr-rules-table') || table.classList.contains('sr-today-table') || table.classList.contains('sr-signallhb-table') || table.classList.contains('sr-rsi-table') || table.classList.contains('sr-atr-table')) return;
       const tbody = table.querySelector('tbody');
       if (!tbody) return;
       const rows = Array.prototype.slice.call(tbody.querySelectorAll(':scope > tr'));
@@ -6543,8 +6544,11 @@
           if (toNum(row.rsi14_med) != null) rsiBits.push('RSI14 中位 ' + Number(row.rsi14_med).toFixed(1));
           if (toNum(row.rsi6_med) != null) rsiBits.push('RSI6 中位 ' + Number(row.rsi6_med).toFixed(1));
           if (toNum(row.rsi6_chg3_med) != null) rsiBits.push('dRSI6(3日) ' + rsiSignedText(row.rsi6_chg3_med, 1));
+          const atrMed = toNum(row.atr_pct_med);
+          if (atrMed != null) rsiBits.push('ATR% 中位 ' + atrMed.toFixed(1));
+          const rsiLabel = atrMed != null ? 'RSI/ATR：' : 'RSI：';
           const rsiRow = rsiBits.length
-            ? '<tr class="sr-rsi-row"><td></td><td colspan="4"><span class="sr-rsi-label">RSI：</span>' +
+            ? '<tr class="sr-rsi-row"><td></td><td colspan="4"><span class="sr-rsi-label">' + rsiLabel + '</span>' +
               '<span class="sr-rsi-text">' + esc(rsiBits.join(' · ')) + '</span></td></tr>'
             : '';
           return '<tr><td>' + esc(srSignalName(kind)) + '<small>' + esc(kind) + '</small></td>' +
@@ -6821,6 +6825,63 @@
     el.innerHTML = marketHTML + signalHTML + rsiOverallNote;
   }
 
+  function renderSrAtr(sr) {
+    const el = $('sr-atr-body');
+    const meta = $('sr-atr-meta');
+    if (!el) return;
+    const raw = !!(sr && typeof sr === 'object') && sr.atr_signal && typeof sr.atr_signal === 'object' ? sr.atr_signal : {};
+    const entries = Object.keys(raw).map(function (key) {
+      const parts = String(key).split('|');
+      return { kind: parts[0] || '', bucket: parts.slice(1).join('|') || '', row: raw[key] || {} };
+    }).filter(function (e) { return e.row && typeof e.row === 'object'; });
+    if (!entries.length) {
+      if (meta) meta.textContent = '--';
+      el.innerHTML = '<div class="empty-state"><div class="empty-title">暂无 ATR 数据</div>' +
+        '<div class="empty-sub">atr_signal 字段尚未生成。</div></div>';
+      return;
+    }
+    const ts = !!(sr && typeof sr === 'object') && sr.today_signals && typeof sr.today_signals === 'object' ? sr.today_signals : {};
+    const metaKinds = [['breakout', '突破'], ['second_wave', '二波'], ['resonance', '共振'], ['dip', '低吸']];
+    const todayArr = metaKinds.map(function (pair) {
+      return { name: pair[1], val: toNum((ts[pair[0]] || {}).atr_pct_med) };
+    }).filter(function (x) { return x.val != null; });
+    const todayText = todayArr.length
+      ? todayArr.map(function (x) { return x.val.toFixed(1); }).join(' / ') + '（' + todayArr.map(function (x) { return x.name; }).join('/') + '）'
+      : 'ATR% —';
+    if (meta) meta.textContent = 'R24 观察 · 今日信号 ATR% ' + todayText;
+    const kindOrder = ['second_wave', 'breakout', 'resonance', 'all', 'dip'];
+    const bucketOrder = ['<3', '3-4.5', '4.5-6', '6-8', '>8'];
+    const kindRank = function (k) { const i = kindOrder.indexOf(k); return i < 0 ? 90 : i; };
+    const bucketRank = function (b) { const i = bucketOrder.indexOf(b); return i < 0 ? 90 : i; };
+    entries.sort(function (a, b) {
+      const ka = kindRank(a.kind); const kb = kindRank(b.kind);
+      if (ka !== kb) return ka - kb;
+      if (a.kind !== b.kind) return String(a.kind).localeCompare(String(b.kind));
+      const ga = bucketRank(a.bucket); const gb = bucketRank(b.bucket);
+      if (ga !== gb) return ga - gb;
+      return String(a.bucket).localeCompare(String(b.bucket));
+    });
+    const rows = entries.map(function (e) {
+      const row = e.row || {};
+      const isBest = e.bucket === '4.5-6';
+      const isWeak = e.bucket === '6-8';
+      const rowCls = [isBest ? 'atr-best' : '', isWeak ? 'atr-weak' : ''].filter(Boolean).join(' ');
+      const tag = isBest ? '<span class="atr-tag best">最佳</span>' : isWeak ? '<span class="atr-tag weak">偏弱</span>' : '';
+      return '<tr class="' + rowCls + '">' +
+        '<td><span class="sr-lhb-kind">' + esc(srSignalName(e.kind)) + '<small>' + esc(e.kind) + '</small></span></td>' +
+        '<td>' + esc(e.bucket) + tag + '</td>' +
+        '<td class="num">' + fmtInt(row.n) + '</td>' +
+        '<td class="num">' + srPctCell(row.excess_avg) + '</td>' +
+        '<td class="num">' + srRateCell(row.win_rate) + '</td>' +
+        '<td class="num">' + rsiMonthCell(row.nov_avg, row.nov_n) + '</td>' +
+        '<td class="num">' + rsiMonthCell(row.dec_avg, row.dec_n) + '</td></tr>';
+    }).join('');
+    el.innerHTML = '<div class="sr-table-wrap"><table class="sr-table sr-atr-table"><thead><tr>' +
+      '<th>信号</th><th>ATR% 分档</th><th>n</th><th>次日超额</th><th>胜率</th><th>11月</th><th>12月</th>' +
+      '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '<div class="sr-foot-note">ATR%=ATR14/收盘×100；突破/共振 4.5-6% 最佳；6-8% 高波动突破偏弱（主要 12 月驱动）；二波不受高波动拖累（R24 观察，不作硬过滤）。MACD 与信号共线无对照组；KDJ/BOLL 超买、上轨不构成负向过滤（R25 观察）。</div>';
+  }
+
   function renderSrWatch(sr) {
     const el = $('sr-watch-body');
     const meta = $('sr-watch-meta');
@@ -6946,6 +7007,7 @@
       renderSrSignalLhb(null);
       renderSrWatch(null);
       renderSrRsi(null);
+      renderSrAtr(null);
       v4StatusRenderSafe();
       return;
     }
@@ -7034,6 +7096,7 @@
     renderSrSignalLhb(sr);
     renderSrWatch(sr);
     renderSrRsi(sr);
+    renderSrAtr(sr);
     v4StatusRenderSafe();
   }
 
