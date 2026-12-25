@@ -1,6 +1,6 @@
 {
  "date": "2026-12-25",
- "generated_at": "2026-12-25T17:40:31",
+ "generated_at": "2026-12-25T17:42:09",
  "data_quality": {
   "kline_stocks": 4874,
   "kline_ratio": 0.9943,
@@ -20,7 +20,7 @@
    "同花顺/财联社口径：涨停原因、涨停类型、是否反包、连板描述取自同花顺涨停池（39 个交易日）；炸板率为同花顺真实炸板池（39 个交易日），缺失日回退日K重建；人气榜/飙升榜为最近一次抓取快照；财联社快讯取最近 20 条（183 条入库）",
    "归因口径 v1.3：行业=同花顺行业优先（sectors.source=ths-industry，涨停股行业覆盖 24/24）；题材=同花顺官方涨停板块统计优先（themes 20 条：ths-block 20 / ths-concept 0 / tencent-concept 0）；涨停股板块归因 ths_block 覆盖 20/24、ths_concepts 覆盖 23/24；themes[].member_count 为同花顺概念成分口径（成分抓取不完整，仅供参考）",
    "题材评分 v1.4：强度 = 涨停家数×3 + 连板家数×1.5 + 梯队完整度×1 + 活跃天数×0.6 + 板块涨幅×0.5；环比 delta = 与上一交易日同板块强度差（新晋题材 delta=null，is_new=true）；题材族按关键词词典归类（大主题→细分分支）；事件标签规则：并购重组/控制权变更/摘帽ST修复/业绩/订单中标/涨价/政策催化/回购增持/新股次新（同花顺涨停原因+财联社快讯文本匹配）。当日最强主题 = 华为概念（强度 52.7，Δ-15.6）；题材族 8 个、轮动候选 5 个、事件池 5 类（A/B 级快讯 22 条）",
-   "隔夜映射 v1.5：外围行情 12 个（美股指数/半导体/特斯拉/富时A50/黄金/原油/离岸人民币）+ 映射 1 条（美股与半导体阈值、特斯拉→机器人链、A50/港股→风险偏好；2026-12-25T15:06:11）；风险雷达：公告风险规则（high=立案/监管函件/退市/重大风险；mid=异常波动/减持/解禁/质押/诉讼/业绩预警/终止），扫描范围=当日涨停+信号候选 30 只，items≤80（高风险股票 1 / 中风险股票 0，公告 5 条）；解禁数据来自东财 RPT_LIFT_STAGE（90 条，关注池 1 条）；财经日历当前仅含解禁（宏观日历暂无数据源）；涨停股关联最新风险公告 4/24 只",
+   "隔夜映射 v1.5：外围行情 12 个（美股指数/半导体/特斯拉/富时A50/黄金/原油/离岸人民币）+ 映射 1 条（美股与半导体阈值、特斯拉→机器人链、A50/港股→风险偏好；2026-12-25T15:06:11）；风险雷达：公告风险规则（high=立案/监管函件/退市/重大风险；mid=异常波动/减持/解禁/质押/诉讼/业绩预警/终止），扫描范围=当日涨停+信号候选 30 只，items≤80（高风险股票 1 / 中风险股票 1，公告 9 条）；解禁数据来自东财 RPT_LIFT_STAGE（90 条，关注池 1 条）；财经日历当前仅含解禁（宏观日历暂无数据源）；涨停股关联最新风险公告 6/24 只",
    "龙虎榜/财经日历 v1.6：龙虎榜来自东财 RPT_DAILYBILLBOARD_DETAILS：71 只上榜，净买合计 -484,158,600 元；机构 -2,862,180 / 游资 42,268,158，前五营业部明细按买卖两侧去重，涨停股上榜 12 只；游资识别用营业部关键词表（可扩展），拉萨席位归为 quant/散户（不计游资）；财经日历共 135 条（解禁 129 / 新股 6 / 关注池财报预约 0；宏观数据日历暂无稳定免费接口，新股/解禁时间以交易所公告为准）",
    "席位胜率 v1.7：只统计龙虎榜**买入侧**席位（跟买视角），样本=(date,code) 出现次数；次日胜率 = 买入后次日涨幅>0 的比例（后 3/5 日为对应平均涨幅）；游资标签来自营业部关键词表（启发式）；最小样本 5，窗口 60 个交易日（2026-09-28 ~ 2026-12-25）；样本（上榜天数 60 / 席位样本 8530 行 / 席位 419 个 / 达标 137 个）；按类型 5 类、胜率榜 30 条、知名游资 4 条；历史席位明细来自 scripts/backfill_lhb.py 回补（样本仍在增长，小样本胜率会波动）",
    "辨识度核心池 v1.8（减法）：候选池=当日涨停+近10日曾涨停且今日强势(≥3%)或今日≥7%且近15日板块成员；评分维度=连板高度/题材地位/资金聚焦/封板质量/历史龙头/成交额绝对值/市场记忆；主线题材=涨停家数≥5，每题材核心≤5（core_per_theme），市场级核心≤12；tier 定义：龙头(题材第1+连板/资金领先) / 核心(题材内前几) / 边缘(有辨识度但不强) / 杂毛(过滤对象)；当日：涨停 24 + 强势 19 → 主线题材 13 个、市场核心 12 只（龙头 7 / 核心 22 / 边缘 10 / 杂毛 4）；涨停明细关联核心 24/24 只，信号中龙头/核心 9/15 条；前端「只看核心」默认开启",
@@ -5385,7 +5385,17 @@
    ],
    "ths_block": null,
    "events": [],
-   "risk": null,
+   "risk": {
+    "level": "low",
+    "level_text": "低",
+    "risk_score": 11.3,
+    "tags": [
+     "异常波动"
+    ],
+    "title": "大庆华科:大庆华科股份有限公司股票交易异常波动公告",
+    "date": "2026-12-26",
+    "count": 1
+   },
    "lhb": {
     "net_amt": 35765606.6,
     "inst_net": 13148337.0,
@@ -5529,7 +5539,17 @@
    "events": [
     "并购重组"
    ],
-   "risk": null,
+   "risk": {
+    "level": "low",
+    "level_text": "低",
+    "risk_score": 11.3,
+    "tags": [
+     "异常波动"
+    ],
+    "title": "三峡新材:湖北三峡新型建材股份有限公司股票交易异常波动公告",
+    "date": "2026-12-26",
+    "count": 1
+   },
    "lhb": null,
    "core": {
     "score": 50.0,
@@ -6987,14 +7007,14 @@
   "summary": "纳斯达克 +0.63%、道琼斯 +0.86%、富时A50期货 -0.16%、恒生科技 +0.81% → 风险偏好偏暖，关注映射方向：黄金/贵金属"
  },
  "risk": {
-  "generated_at": "2026-12-25T17:40:30",
+  "generated_at": "2026-12-25T17:42:07",
   "date": "2026-12-25",
   "summary": {
    "high": 1,
-   "mid": 0,
-   "low": 3,
-   "stocks": 4,
-   "items": 5,
+   "mid": 1,
+   "low": 6,
+   "stocks": 8,
+   "items": 9,
    "unlock_count": 90,
    "unlock_watch_count": 1,
    "universe": 30
@@ -7020,6 +7040,44 @@
     "dates": [
      "2026-12-22",
      "2026-12-16"
+    ]
+   },
+   {
+    "code": "688030",
+    "name": "山石网科",
+    "risk_score": 59.3,
+    "risk_level": "中",
+    "level_code": "mid",
+    "risk_tags": [
+     "重大风险"
+    ],
+    "count": 1,
+    "latest_title": "山石网科:关于股票交易风险提示性公告",
+    "latest_date": "2026-12-22",
+    "titles": [
+     "山石网科:关于股票交易风险提示性公告"
+    ],
+    "dates": [
+     "2026-12-22"
+    ]
+   },
+   {
+    "code": "688499",
+    "name": "利元亨",
+    "risk_score": 14.8,
+    "risk_level": "低",
+    "level_code": "low",
+    "risk_tags": [
+     "业绩预警"
+    ],
+    "count": 1,
+    "latest_title": "利元亨:广东利元亨智能装备股份有限公司关于公司使用公积金弥补亏损的公告",
+    "latest_date": "2026-12-11",
+    "titles": [
+     "利元亨:广东利元亨智能装备股份有限公司关于公司使用公积金弥补亏损的公告"
+    ],
+    "dates": [
+     "2026-12-11"
     ]
    },
    {
@@ -7078,6 +7136,44 @@
     "dates": [
      "2026-12-25"
     ]
+   },
+   {
+    "code": "000985",
+    "name": "大庆华科",
+    "risk_score": 11.3,
+    "risk_level": "低",
+    "level_code": "low",
+    "risk_tags": [
+     "异常波动"
+    ],
+    "count": 1,
+    "latest_title": "大庆华科:大庆华科股份有限公司股票交易异常波动公告",
+    "latest_date": "2026-12-26",
+    "titles": [
+     "大庆华科:大庆华科股份有限公司股票交易异常波动公告"
+    ],
+    "dates": [
+     "2026-12-26"
+    ]
+   },
+   {
+    "code": "600293",
+    "name": "三峡新材",
+    "risk_score": 11.3,
+    "risk_level": "低",
+    "level_code": "low",
+    "risk_tags": [
+     "异常波动"
+    ],
+    "count": 1,
+    "latest_title": "三峡新材:湖北三峡新型建材股份有限公司股票交易异常波动公告",
+    "latest_date": "2026-12-26",
+    "titles": [
+     "三峡新材:湖北三峡新型建材股份有限公司股票交易异常波动公告"
+    ],
+    "dates": [
+     "2026-12-26"
+    ]
    }
   ],
   "unlocks": [
@@ -7086,8 +7182,8 @@
     "name": "视涯科技",
     "free_date": "2026-12-25",
     "shares_wan": 3222.2855,
-    "market_cap_wan": 128955.87,
-    "ratio": 0.774048,
+    "market_cap_wan": 107140.99,
+    "ratio": 0.436317,
     "shares_type": "首发机构配售股份",
     "in_watch": false
    },
@@ -7096,8 +7192,8 @@
     "name": "凯撒旅业",
     "free_date": "2026-12-25",
     "shares_wan": 27302.0088,
-    "market_cap_wan": 106477.83,
-    "ratio": 0.20516,
+    "market_cap_wan": 95830.05,
+    "ratio": 0.170234,
     "shares_type": "其他类型",
     "in_watch": false
    },
@@ -7106,8 +7202,8 @@
     "name": "光迅科技",
     "free_date": "2026-12-25",
     "shares_wan": 1295.1358,
-    "market_cap_wan": 117417.01,
-    "ratio": 0.016476,
+    "market_cap_wan": 112197.61,
+    "ratio": 0.016209,
     "shares_type": "定向增发机构配售股份",
     "in_watch": false
    },
@@ -7116,8 +7212,8 @@
     "name": "广东宏大",
     "free_date": "2026-12-25",
     "shares_wan": 322.2858,
-    "market_cap_wan": 8808.07,
-    "ratio": 0.004654,
+    "market_cap_wan": 8920.87,
+    "ratio": 0.004632,
     "shares_type": "股权激励限售股份",
     "in_watch": false
    },
@@ -7126,8 +7222,8 @@
     "name": "恒坤新材",
     "free_date": "2026-12-25",
     "shares_wan": 80.0,
-    "market_cap_wan": 2038.4,
-    "ratio": 0.002834,
+    "market_cap_wan": 1982.4,
+    "ratio": 0.002826,
     "shares_type": "首发原股东限售股份",
     "in_watch": false
    },
@@ -7136,8 +7232,8 @@
     "name": "ST海泰",
     "free_date": "2026-12-25",
     "shares_wan": 46.8,
-    "market_cap_wan": 146.48,
-    "ratio": 0.000738,
+    "market_cap_wan": 140.87,
+    "ratio": 0.000737,
     "shares_type": "股权分置限售股份",
     "in_watch": false
    },
@@ -7146,7 +7242,7 @@
     "name": "鼎智科技",
     "free_date": "2026-12-25",
     "shares_wan": 4.06,
-    "market_cap_wan": 75.92,
+    "market_cap_wan": 74.5,
     "ratio": 0.00025,
     "shares_type": "股权激励限售股份",
     "in_watch": false
@@ -7156,7 +7252,7 @@
     "name": "鼎龙科技",
     "free_date": "2026-12-28",
     "shares_wan": 17664.0,
-    "market_cap_wan": 311063.04,
+    "market_cap_wan": 310003.2,
     "ratio": 3.0,
     "shares_type": "首发原股东限售股份",
     "in_watch": false
@@ -7166,7 +7262,7 @@
     "name": "川宁生物",
     "free_date": "2026-12-28",
     "shares_wan": 160988.7643,
-    "market_cap_wan": 1097943.37,
+    "market_cap_wan": 1080234.61,
     "ratio": 2.600106,
     "shares_type": "追加承诺限售股份上市流通",
     "in_watch": false
@@ -7176,7 +7272,7 @@
     "name": "方正阀门",
     "free_date": "2026-12-28",
     "shares_wan": 14301.0429,
-    "market_cap_wan": 83089.06,
+    "market_cap_wan": 79942.83,
     "ratio": 2.49912,
     "shares_type": "公开发行原股东限售股份",
     "in_watch": false
@@ -7186,7 +7282,7 @@
     "name": "国际复材",
     "free_date": "2026-12-28",
     "shares_wan": 236648.5125,
-    "market_cap_wan": 3686983.82,
+    "market_cap_wan": 3589957.93,
     "ratio": 1.685077,
     "shares_type": "首发原股东限售股份",
     "in_watch": false
@@ -7196,7 +7292,7 @@
     "name": "锡南科技",
     "free_date": "2026-12-28",
     "shares_wan": 6199.6275,
-    "market_cap_wan": 117420.94,
+    "market_cap_wan": 112275.25,
     "ratio": 1.631321,
     "shares_type": "追加承诺限售股份上市流通",
     "in_watch": false
@@ -7206,7 +7302,7 @@
     "name": "辰奕智能",
     "free_date": "2026-12-28",
     "shares_wan": 4296.92,
-    "market_cap_wan": 143731.97,
+    "market_cap_wan": 134794.38,
     "ratio": 1.426559,
     "shares_type": "首发原股东限售股份",
     "in_watch": false
@@ -7216,7 +7312,7 @@
     "name": "广康生化",
     "free_date": "2026-12-28",
     "shares_wan": 2713.5,
-    "market_cap_wan": 106450.6,
+    "market_cap_wan": 106911.9,
     "ratio": 0.986727,
     "shares_type": "追加承诺限售股份上市流通",
     "in_watch": false
@@ -7226,7 +7322,7 @@
     "name": "美硕科技",
     "free_date": "2026-12-28",
     "shares_wan": 1784.9998,
-    "market_cap_wan": 46856.24,
+    "market_cap_wan": 44660.69,
     "ratio": 0.607143,
     "shares_type": "追加承诺限售股份上市流通",
     "in_watch": false
@@ -7236,7 +7332,7 @@
     "name": "溯联股份",
     "free_date": "2026-12-28",
     "shares_wan": 2695.212,
-    "market_cap_wan": 46384.6,
+    "market_cap_wan": 44740.52,
     "ratio": 0.292027,
     "shares_type": "追加承诺限售股份上市流通",
     "in_watch": false
@@ -7246,7 +7342,7 @@
     "name": "京蓝科技",
     "free_date": "2026-12-28",
     "shares_wan": 54000.0,
-    "market_cap_wan": 196560.0,
+    "market_cap_wan": 196020.0,
     "ratio": 0.229103,
     "shares_type": "其他类型",
     "in_watch": false
@@ -7256,7 +7352,7 @@
     "name": "长江通信",
     "free_date": "2026-12-28",
     "shares_wan": 5150.5546,
-    "market_cap_wan": 168268.62,
+    "market_cap_wan": 164148.18,
     "ratio": 0.185201,
     "shares_type": "定向增发机构配售股份",
     "in_watch": false
@@ -7276,7 +7372,7 @@
     "name": "惠科股份",
     "free_date": "2026-12-28",
     "shares_wan": 4379.2506,
-    "market_cap_wan": 65557.38,
+    "market_cap_wan": 62535.7,
     "ratio": 0.101709,
     "shares_type": "首发机构配售股份",
     "in_watch": false
@@ -7286,7 +7382,7 @@
     "name": "天罡股份",
     "free_date": "2026-12-28",
     "shares_wan": 406.5,
-    "market_cap_wan": 7223.51,
+    "market_cap_wan": 7032.45,
     "ratio": 0.098029,
     "shares_type": "追加承诺限售股份上市流通",
     "in_watch": false
@@ -7296,7 +7392,7 @@
     "name": "广信科技",
     "free_date": "2026-12-28",
     "shares_wan": 294.0,
-    "market_cap_wan": 9460.92,
+    "market_cap_wan": 9222.78,
     "ratio": 0.037554,
     "shares_type": "公开发行战略配售股份",
     "in_watch": false
@@ -7306,7 +7402,7 @@
     "name": "海菲曼",
     "free_date": "2026-12-28",
     "shares_wan": 42.498,
-    "market_cap_wan": 1087.95,
+    "market_cap_wan": 1061.18,
     "ratio": 0.036846,
     "shares_type": "公开发行原股东限售股份",
     "in_watch": false
@@ -7316,7 +7412,7 @@
     "name": "汉马科技",
     "free_date": "2026-12-28",
     "shares_wan": 1000.0,
-    "market_cap_wan": 2770.0,
+    "market_cap_wan": 2710.0,
     "ratio": 0.006837,
     "shares_type": "其他类型",
     "in_watch": false
@@ -7326,7 +7422,7 @@
     "name": "金风科技",
     "free_date": "2026-12-28",
     "shares_wan": 1140.9,
-    "market_cap_wan": 14740.43,
+    "market_cap_wan": 14466.61,
     "ratio": 0.00339,
     "shares_type": "股权激励限售股份",
     "in_watch": false
@@ -7336,7 +7432,7 @@
     "name": "民生健康",
     "free_date": "2026-12-28",
     "shares_wan": 106.1,
-    "market_cap_wan": 1187.26,
+    "market_cap_wan": 1166.04,
     "ratio": 0.002987,
     "shares_type": "股权激励限售股份",
     "in_watch": false
@@ -7346,7 +7442,7 @@
     "name": "中超控股",
     "free_date": "2026-12-28",
     "shares_wan": 355.2,
-    "market_cap_wan": 1481.18,
+    "market_cap_wan": 1353.31,
     "ratio": 0.002613,
     "shares_type": "股权激励限售股份",
     "in_watch": false
@@ -7356,7 +7452,7 @@
     "name": "奥特佳",
     "free_date": "2026-12-28",
     "shares_wan": 634.975,
-    "market_cap_wan": 1428.69,
+    "market_cap_wan": 1396.94,
     "ratio": 0.001934,
     "shares_type": "股权激励限售股份",
     "in_watch": false
@@ -7366,7 +7462,7 @@
     "name": "尚太科技",
     "free_date": "2026-12-28",
     "shares_wan": 34.146,
-    "market_cap_wan": 1419.11,
+    "market_cap_wan": 1438.91,
     "ratio": 0.001318,
     "shares_type": "股权激励限售股份",
     "in_watch": false
@@ -7376,7 +7472,7 @@
     "name": "ST洲际",
     "free_date": "2026-12-28",
     "shares_wan": 507.0,
-    "market_cap_wan": 851.76,
+    "market_cap_wan": 826.41,
     "ratio": 0.001224,
     "shares_type": "股权分置限售股份",
     "in_watch": false
@@ -7386,7 +7482,7 @@
     "name": "九号公司",
     "free_date": "2026-12-28",
     "shares_wan": 28.05,
-    "market_cap_wan": 971.93,
+    "market_cap_wan": 993.81,
     "ratio": 0.000499,
     "shares_type": "股权激励期权行权",
     "in_watch": false
@@ -7396,7 +7492,7 @@
     "name": "利通电子",
     "free_date": "2026-12-28",
     "shares_wan": 16.8,
-    "market_cap_wan": 803.04,
+    "market_cap_wan": 757.68,
     "ratio": 0.000464,
     "shares_type": "股权激励限售股份",
     "in_watch": false
@@ -7406,7 +7502,7 @@
     "name": "徐工机械",
     "free_date": "2026-12-28",
     "shares_wan": 246.5054,
-    "market_cap_wan": 1629.4,
+    "market_cap_wan": 1624.47,
     "ratio": 0.000274,
     "shares_type": "股权激励限售股份",
     "in_watch": false
@@ -7416,7 +7512,7 @@
     "name": "菊乐股份",
     "free_date": "2026-12-29",
     "shares_wan": 2293.2621,
-    "market_cap_wan": 86272.52,
+    "market_cap_wan": 79255.14,
     "ratio": 2.294621,
     "shares_type": "公开发行原股东限售股份",
     "in_watch": false
@@ -7426,7 +7522,7 @@
     "name": "华光源海",
     "free_date": "2026-12-29",
     "shares_wan": 4470.5,
-    "market_cap_wan": 41039.19,
+    "market_cap_wan": 39340.4,
     "ratio": 1.083355,
     "shares_type": "追加承诺限售股份上市流通",
     "in_watch": false
@@ -7436,7 +7532,7 @@
     "name": "聆达股份",
     "free_date": "2026-12-29",
     "shares_wan": 17011.8048,
-    "market_cap_wan": 97137.41,
+    "market_cap_wan": 91183.27,
     "ratio": 0.471555,
     "shares_type": "其他类型",
     "in_watch": false
@@ -7446,7 +7542,7 @@
     "name": "一致魔芋",
     "free_date": "2026-12-29",
     "shares_wan": 69.0064,
-    "market_cap_wan": 972.99,
+    "market_cap_wan": 933.66,
     "ratio": 0.010061,
     "shares_type": "股权激励限售股份",
     "in_watch": false
@@ -7456,7 +7552,7 @@
     "name": "建邦科技",
     "free_date": "2026-12-29",
     "shares_wan": 33.285,
-    "market_cap_wan": 355.15,
+    "market_cap_wan": 345.17,
     "ratio": 0.006312,
     "shares_type": "股权激励限售股份",
     "in_watch": false
@@ -7466,7 +7562,7 @@
     "name": "ST通葡",
     "free_date": "2026-12-29",
     "shares_wan": 137.5,
-    "market_cap_wan": 380.88,
+    "market_cap_wan": 360.25,
     "ratio": 0.00313,
     "shares_type": "股权激励限售股份",
     "in_watch": false
@@ -7476,7 +7572,7 @@
     "name": "嵘泰股份",
     "free_date": "2026-12-29",
     "shares_wan": 64.948,
-    "market_cap_wan": 1767.88,
+    "market_cap_wan": 1680.2,
     "ratio": 0.002302,
     "shares_type": "股权激励限售股份",
     "in_watch": false
@@ -7486,8 +7582,8 @@
     "name": "恒坤新材",
     "free_date": "2026-12-29",
     "shares_wan": 48.0,
-    "market_cap_wan": 1223.04,
-    "ratio": 0.0017,
+    "market_cap_wan": 1189.44,
+    "ratio": 0.001696,
     "shares_type": "首发原股东限售股份",
     "in_watch": false
    },
@@ -7496,7 +7592,7 @@
     "name": "海南矿业",
     "free_date": "2026-12-29",
     "shares_wan": 178.1567,
-    "market_cap_wan": 1270.26,
+    "market_cap_wan": 1257.79,
     "ratio": 0.000904,
     "shares_type": "股权激励限售股份",
     "in_watch": false
@@ -7506,7 +7602,7 @@
     "name": "信捷电气",
     "free_date": "2026-12-29",
     "shares_wan": 10.4,
-    "market_cap_wan": 464.15,
+    "market_cap_wan": 461.86,
     "ratio": 0.000745,
     "shares_type": "股权激励限售股份",
     "in_watch": false
@@ -7526,7 +7622,7 @@
     "name": "强一股份",
     "free_date": "2026-12-30",
     "shares_wan": 7284.1843,
-    "market_cap_wan": 2008978.03,
+    "market_cap_wan": 1905396.93,
     "ratio": 2.007953,
     "shares_type": "首发原股东限售股份,首发战略配售股份",
     "in_watch": false
@@ -7536,7 +7632,7 @@
     "name": "双欣材料",
     "free_date": "2026-12-30",
     "shares_wan": 40551.958,
-    "market_cap_wan": 399842.31,
+    "market_cap_wan": 388487.76,
     "ratio": 1.95475,
     "shares_type": "首发原股东限售股份,首发战略配售股份",
     "in_watch": false
@@ -7546,7 +7642,7 @@
     "name": "明阳电气",
     "free_date": "2026-12-30",
     "shares_wan": 13742.8805,
-    "market_cap_wan": 513434.02,
+    "market_cap_wan": 496255.41,
     "ratio": 0.826329,
     "shares_type": "首发原股东限售股份,追加承诺限售股份上市流通",
     "in_watch": false
@@ -7556,7 +7652,7 @@
     "name": "达利凯普",
     "free_date": "2026-12-30",
     "shares_wan": 16069.6417,
-    "market_cap_wan": 272059.03,
+    "market_cap_wan": 260810.28,
     "ratio": 0.744276,
     "shares_type": "首发原股东限售股份",
     "in_watch": false
@@ -7566,7 +7662,7 @@
     "name": "誉帆科技",
     "free_date": "2026-12-30",
     "shares_wan": 918.4976,
-    "market_cap_wan": 22466.45,
+    "market_cap_wan": 21400.99,
     "ratio": 0.404314,
     "shares_type": "首发原股东限售股份,首发战略配售股份",
     "in_watch": false
@@ -7576,7 +7672,7 @@
     "name": "穗恒运A",
     "free_date": "2026-12-30",
     "shares_wan": 13165.5844,
-    "market_cap_wan": 63721.43,
+    "market_cap_wan": 63194.81,
     "ratio": 0.144717,
     "shares_type": "定向增发机构配售股份",
     "in_watch": false
@@ -7586,7 +7682,7 @@
     "name": "张家界",
     "free_date": "2026-12-30",
     "shares_wan": 4100.0,
-    "market_cap_wan": 23042.0,
+    "market_cap_wan": 22427.0,
     "ratio": 0.110644,
     "shares_type": "其他类型",
     "in_watch": false
@@ -7596,7 +7692,7 @@
     "name": "华海诚科",
     "free_date": "2026-12-30",
     "shares_wan": 1266.1549,
-    "market_cap_wan": 107445.9,
+    "market_cap_wan": 97367.31,
     "ratio": 0.089088,
     "shares_type": "债转股股东限售股份",
     "in_watch": false
@@ -7606,8 +7702,8 @@
     "name": "中国海诚",
     "free_date": "2026-12-30",
     "shares_wan": 355.1729,
-    "market_cap_wan": 2198.52,
-    "ratio": 0.006428,
+    "market_cap_wan": 2159.45,
+    "ratio": 0.006417,
     "shares_type": "股权激励限售股份",
     "in_watch": false
    },
@@ -7616,7 +7712,7 @@
     "name": "和远气体",
     "free_date": "2026-12-30",
     "shares_wan": 97.05,
-    "market_cap_wan": 2917.32,
+    "market_cap_wan": 2752.34,
     "ratio": 0.006028,
     "shares_type": "股权激励限售股份",
     "in_watch": false
@@ -7626,7 +7722,7 @@
     "name": "力生制药",
     "free_date": "2026-12-30",
     "shares_wan": 70.2574,
-    "market_cap_wan": 804.45,
+    "market_cap_wan": 789.69,
     "ratio": 0.00234,
     "shares_type": "股权激励限售股份",
     "in_watch": false
@@ -7636,7 +7732,7 @@
     "name": "银禧科技",
     "free_date": "2026-12-30",
     "shares_wan": 86.0,
-    "market_cap_wan": 1025.98,
+    "market_cap_wan": 980.4,
     "ratio": 0.001872,
     "shares_type": "股权激励限售股份",
     "in_watch": false
@@ -7646,7 +7742,7 @@
     "name": "苏盐井神",
     "free_date": "2026-12-30",
     "shares_wan": 54.9348,
-    "market_cap_wan": 492.77,
+    "market_cap_wan": 496.61,
     "ratio": 0.000582,
     "shares_type": "股权激励限售股份",
     "in_watch": false
@@ -7656,7 +7752,7 @@
     "name": "蘅东光",
     "free_date": "2026-12-31",
     "shares_wan": 6712.1618,
-    "market_cap_wan": 2037812.32,
+    "market_cap_wan": 1826983.32,
     "ratio": 2.382011,
     "shares_type": "公开发行原股东限售股份,公开发行战略配售股份",
     "in_watch": false
@@ -7666,7 +7762,7 @@
     "name": "金杨精密",
     "free_date": "2026-12-31",
     "shares_wan": 9961.0582,
-    "market_cap_wan": 319351.53,
+    "market_cap_wan": 307497.87,
     "ratio": 1.621163,
     "shares_type": "首发原股东限售股份,追加承诺限售股份上市流通",
     "in_watch": false
@@ -7676,7 +7772,7 @@
     "name": "新广益",
     "free_date": "2026-12-31",
     "shares_wan": 2084.6189,
-    "market_cap_wan": 64664.88,
+    "market_cap_wan": 60662.41,
     "ratio": 0.669158,
     "shares_type": "首发原股东限售股份,首发战略配售股份",
     "in_watch": false
@@ -7686,7 +7782,7 @@
     "name": "诺思兰德",
     "free_date": "2026-12-31",
     "shares_wan": 2354.1384,
-    "market_cap_wan": 23400.14,
+    "market_cap_wan": 22929.31,
     "ratio": 0.130708,
     "shares_type": "追加承诺限售股份上市流通",
     "in_watch": false
@@ -7696,7 +7792,7 @@
     "name": "江苏华辰",
     "free_date": "2026-12-31",
     "shares_wan": 30.03,
-    "market_cap_wan": 620.72,
+    "market_cap_wan": 560.06,
     "ratio": 0.001337,
     "shares_type": "股权激励限售股份",
     "in_watch": false
@@ -7706,7 +7802,7 @@
     "name": "天广实",
     "free_date": "2027-01-04",
     "shares_wan": 3973.5203,
-    "market_cap_wan": 238729.1,
+    "market_cap_wan": 229272.12,
     "ratio": 3.616698,
     "shares_type": "公开发行原股东限售股份",
     "in_watch": false
@@ -7716,7 +7812,7 @@
     "name": "智翔金泰",
     "free_date": "2027-01-04",
     "shares_wan": 22329.0,
-    "market_cap_wan": 549963.27,
+    "market_cap_wan": 527634.27,
     "ratio": 1.557222,
     "shares_type": "追加承诺限售股份上市流通",
     "in_watch": false
@@ -7726,7 +7822,7 @@
     "name": "仁信新材",
     "free_date": "2027-01-04",
     "shares_wan": 10542.0,
-    "market_cap_wan": 192602.34,
+    "market_cap_wan": 192496.92,
     "ratio": 0.814994,
     "shares_type": "追加承诺限售股份上市流通",
     "in_watch": false
@@ -7736,7 +7832,7 @@
     "name": "裕太微",
     "free_date": "2027-01-04",
     "shares_wan": 3018.06,
-    "market_cap_wan": 299542.46,
+    "market_cap_wan": 282671.5,
     "ratio": 0.6058,
     "shares_type": "首发原股东限售股份",
     "in_watch": false
@@ -7746,7 +7842,7 @@
     "name": "华润新能源",
     "free_date": "2027-01-04",
     "shares_wan": 30731.1709,
-    "market_cap_wan": 306697.09,
+    "market_cap_wan": 301472.79,
     "ratio": 0.289261,
     "shares_type": "首发机构配售股份",
     "in_watch": false
@@ -7756,7 +7852,7 @@
     "name": "吉大正元",
     "free_date": "2027-01-04",
     "shares_wan": 1143.9127,
-    "market_cap_wan": 27099.29,
+    "market_cap_wan": 28723.65,
     "ratio": 0.065149,
     "shares_type": "定向增发机构配售股份",
     "in_watch": false
@@ -7766,7 +7862,7 @@
     "name": "信通电子",
     "free_date": "2027-01-04",
     "shares_wan": 591.0627,
-    "market_cap_wan": 10822.36,
+    "market_cap_wan": 10172.19,
     "ratio": 0.04724,
     "shares_type": "首发战略配售股份",
     "in_watch": false
@@ -7776,7 +7872,7 @@
     "name": "紫金银行",
     "free_date": "2027-01-04",
     "shares_wan": 10941.6316,
-    "market_cap_wan": 27025.83,
+    "market_cap_wan": 27135.25,
     "ratio": 0.030807,
     "shares_type": "首发原股东限售股份",
     "in_watch": false
@@ -7786,7 +7882,7 @@
     "name": "拓荆科技",
     "free_date": "2027-01-04",
     "shares_wan": 798.5972,
-    "market_cap_wan": 435578.87,
+    "market_cap_wan": 412076.16,
     "ratio": 0.028101,
     "shares_type": "定向增发机构配售股份",
     "in_watch": false
@@ -7796,7 +7892,7 @@
     "name": "中微公司",
     "free_date": "2027-01-04",
     "shares_wan": 515.6765,
-    "market_cap_wan": 130507.41,
+    "market_cap_wan": 125995.24,
     "ratio": 0.00547,
     "shares_type": "定向增发机构配售股份",
     "in_watch": false
@@ -7806,7 +7902,7 @@
     "name": "力鼎光电",
     "free_date": "2027-01-04",
     "shares_wan": 32.2,
-    "market_cap_wan": 905.79,
+    "market_cap_wan": 815.3,
     "ratio": 0.000788,
     "shares_type": "股权激励限售股份",
     "in_watch": false
@@ -7816,7 +7912,7 @@
     "name": "欧普照明",
     "free_date": "2027-01-04",
     "shares_wan": 6.2,
-    "market_cap_wan": 98.58,
+    "market_cap_wan": 101.87,
     "ratio": 8.4e-05,
     "shares_type": "股权激励限售股份",
     "in_watch": false
@@ -7826,7 +7922,7 @@
     "name": "启明星辰",
     "free_date": "2027-01-05",
     "shares_wan": 28310.9667,
-    "market_cap_wan": 448162.6,
+    "market_cap_wan": 492893.93,
     "ratio": 0.388589,
     "shares_type": "定向增发机构配售股份",
     "in_watch": true
@@ -7836,7 +7932,7 @@
     "name": "浙江医药",
     "free_date": "2027-01-05",
     "shares_wan": 512.2,
-    "market_cap_wan": 5173.22,
+    "market_cap_wan": 5137.37,
     "ratio": 0.005384,
     "shares_type": "股权激励限售股份",
     "in_watch": false
@@ -7846,7 +7942,7 @@
     "name": "中控技术",
     "free_date": "2027-01-05",
     "shares_wan": 399.0412,
-    "market_cap_wan": 24924.11,
+    "market_cap_wan": 24437.28,
     "ratio": 0.005069,
     "shares_type": "股权激励期权行权",
     "in_watch": false
@@ -7856,7 +7952,7 @@
     "name": "正邦科技",
     "free_date": "2027-01-05",
     "shares_wan": 25.737,
-    "market_cap_wan": 73.09,
+    "market_cap_wan": 72.58,
     "ratio": 3.3e-05,
     "shares_type": "其他类型",
     "in_watch": false
@@ -7866,7 +7962,7 @@
     "name": "陕西旅游",
     "free_date": "2027-01-06",
     "shares_wan": 3447.5207,
-    "market_cap_wan": 165480.99,
+    "market_cap_wan": 163481.43,
     "ratio": 1.371693,
     "shares_type": "首发原股东限售股份",
     "in_watch": false
@@ -7876,7 +7972,7 @@
     "name": "森峰激光",
     "free_date": "2027-01-06",
     "shares_wan": 1647.5935,
-    "market_cap_wan": 38372.45,
+    "market_cap_wan": 35917.54,
     "ratio": 0.88467,
     "shares_type": "公开发行原股东限售股份",
     "in_watch": false
@@ -7886,7 +7982,7 @@
     "name": "酉立智能",
     "free_date": "2027-01-06",
     "shares_wan": 37.6,
-    "market_cap_wan": 985.12,
+    "market_cap_wan": 931.73,
     "ratio": 0.027839,
     "shares_type": "股权激励限售股份",
     "in_watch": false
@@ -7896,7 +7992,7 @@
     "name": "凯龙股份",
     "free_date": "2027-01-06",
     "shares_wan": 18.02,
-    "market_cap_wan": 120.55,
+    "market_cap_wan": 119.83,
     "ratio": 0.000391,
     "shares_type": "股权激励限售股份",
     "in_watch": false
@@ -7906,7 +8002,7 @@
     "name": "中科环保",
     "free_date": "2027-01-07",
     "shares_wan": 85000.0,
-    "market_cap_wan": 481950.0,
+    "market_cap_wan": 477700.0,
     "ratio": 1.350836,
     "shares_type": "追加承诺限售股份上市流通",
     "in_watch": false
@@ -7916,7 +8012,7 @@
     "name": "致尚科技",
     "free_date": "2027-01-07",
     "shares_wan": 4977.594,
-    "market_cap_wan": 532403.45,
+    "market_cap_wan": 504728.03,
     "ratio": 0.682621,
     "shares_type": "追加承诺限售股份上市流通",
     "in_watch": false
@@ -7926,7 +8022,7 @@
     "name": "易明医药",
     "free_date": "2027-01-07",
     "shares_wan": 172.0,
-    "market_cap_wan": 2684.92,
+    "market_cap_wan": 2597.2,
     "ratio": 0.009341,
     "shares_type": "股权激励限售股份",
     "in_watch": false
@@ -7936,7 +8032,7 @@
     "name": "优彩资源",
     "free_date": "2027-01-07",
     "shares_wan": 25.9587,
-    "market_cap_wan": 166.65,
+    "market_cap_wan": 160.42,
     "ratio": 0.00096,
     "shares_type": "股权激励限售股份",
     "in_watch": false
@@ -7946,7 +8042,7 @@
     "name": "中航沈飞",
     "free_date": "2027-01-07",
     "shares_wan": 200.0,
-    "market_cap_wan": 8486.0,
+    "market_cap_wan": 8520.0,
     "ratio": 0.000707,
     "shares_type": "定向增发机构配售股份",
     "in_watch": false
@@ -7956,7 +8052,7 @@
     "name": "西大门",
     "free_date": "2027-01-08",
     "shares_wan": 155.3,
-    "market_cap_wan": 1765.76,
+    "market_cap_wan": 1680.35,
     "ratio": 0.008286,
     "shares_type": "股权激励限售股份",
     "in_watch": false
@@ -7966,7 +8062,7 @@
     "name": "三未信安",
     "free_date": "2027-01-08",
     "shares_wan": 65.0549,
-    "market_cap_wan": 3696.42,
+    "market_cap_wan": 3672.35,
     "ratio": 0.003866,
     "shares_type": "股权激励期权行权",
     "in_watch": false
@@ -7976,7 +8072,7 @@
     "name": "中重科技",
     "free_date": "2027-01-08",
     "shares_wan": 188.76,
-    "market_cap_wan": 1959.33,
+    "market_cap_wan": 1763.02,
     "ratio": 0.002998,
     "shares_type": "股权激励限售股份",
     "in_watch": false
@@ -7988,7 +8084,7 @@
     "name": "启明星辰",
     "free_date": "2027-01-05",
     "shares_wan": 28310.9667,
-    "market_cap_wan": 448162.6,
+    "market_cap_wan": 492893.93,
     "ratio": 0.388589,
     "shares_type": "定向增发机构配售股份",
     "in_watch": true
@@ -7998,28 +8094,28 @@
    {
     "date": "2026-12-25",
     "kind": "unlock",
-    "title": "视涯科技 解禁 3,222.29 万股（占股本 77.40%）",
+    "title": "视涯科技 解禁 3,222.29 万股（占股本 43.63%）",
     "detail": "首发机构配售股份；不在关注池",
     "importance": "high"
    },
    {
     "date": "2026-12-25",
     "kind": "unlock",
-    "title": "凯撒旅业 解禁 27,302.01 万股（占股本 20.52%）",
+    "title": "凯撒旅业 解禁 27,302.01 万股（占股本 17.02%）",
     "detail": "其他类型；不在关注池",
     "importance": "high"
    },
    {
     "date": "2026-12-25",
     "kind": "unlock",
-    "title": "光迅科技 解禁 1,295.14 万股（占股本 1.65%）",
+    "title": "光迅科技 解禁 1,295.14 万股（占股本 1.62%）",
     "detail": "定向增发机构配售股份；不在关注池",
     "importance": "high"
    },
    {
     "date": "2026-12-25",
     "kind": "unlock",
-    "title": "广东宏大 解禁 322.29 万股（占股本 0.47%）",
+    "title": "广东宏大 解禁 322.29 万股（占股本 0.46%）",
     "detail": "股权激励限售股份；不在关注池",
     "importance": "mid"
    },
@@ -12565,7 +12661,7 @@
   ]
  },
  "lhb_stats": {
-  "generated_at": "2026-12-25T17:40:30",
+  "generated_at": "2026-12-25T17:42:07",
   "window_days": 60,
   "date_range": [
    "2026-09-28",
@@ -14877,7 +14973,7 @@
  ],
  "core_pool": {
   "date": "2026-12-25",
-  "generated_at": "2026-12-25T17:40:30",
+  "generated_at": "2026-12-25T17:42:07",
   "summary": {
    "zt": 24,
    "strong": 19,
@@ -18581,7 +18677,7 @@
   ]
  },
  "news": {
-  "generated_at": "2026-12-25T17:40:31",
+  "generated_at": "2026-12-25T17:42:09",
   "items": [
    {
     "time": "2026-12-25 15:03",
@@ -18975,7 +19071,7 @@
   }
  },
  "capacity_core": {
-  "generated_at": "2026-12-25T17:40:31",
+  "generated_at": "2026-12-25T17:42:09",
   "items": [
    {
     "code": "300308",
@@ -19290,7 +19386,7 @@
   "count": 15
  },
  "review_flow": {
-  "generated_at": "2026-12-25T17:40:31",
+  "generated_at": "2026-12-25T17:42:09",
   "date": "2026-12-25",
   "step1_index": {
    "items": [
