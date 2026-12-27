@@ -3284,7 +3284,7 @@ textarea:focus-visible { outline: none; }
 .kpi-grid-compact .kpi-sub { font-size: 9.5px; color: var(--text-3); }
 .kpi-grid-compact .kpi.is-null .kpi-value { color: var(--text-3); opacity: 0.85; }
 
-/* ---------- 7. 总览：最强主题 / 升温分支 ---------- */
+/* ---------- 7. 总览：主线题材 / 升温分支 ---------- */
 .panel.ov-pulse { border-radius: var(--radius); }
 .ov-pulse .pulse-body { padding: 9px 12px; gap: 8px; }
 .pulse-strong {
@@ -4164,8 +4164,6 @@ textarea:focus-visible { outline: none; }
 .si-label { font-size: 8.5px; color: var(--text-3); letter-spacing: 0.3px; }
 .si-value { font-family: var(--mono); font-size: 16px; font-weight: 800; line-height: 1.25; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .si-sub { font-size: 8.5px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-.status-item.si-up .si-value { color: var(--red); }
-.status-item.si-down .si-value { color: var(--green); }
 .status-item.si-zone-hot .si-value { color: var(--red); }
 .status-item.si-zone-boom .si-value { color: #f59e0b; }
 .status-item.si-zone-chaos .si-value { color: var(--amber); }
@@ -4391,4 +4389,84 @@ body.drawer-open { overflow: hidden; }
 /* 移动端页头第一列不按 320px 高度拉伸（v4 的 flex-basis 在 column 方向会变成高度） */
 @media (max-width: 900px) {
   .page-head > div:first-child { flex: 0 0 auto; width: 100%; }
+}
+
+/* ============================================================
+ * 批次 A（task-39）：红绿语义 / 主线口径 / 标签计数 / 状态泄漏 / 截断
+ * ============================================================ */
+/* 1) 状态条：涨停红、跌停绿分开着色（不再用 zt>dt 决定整段颜色） */
+.si-value.status-zt-dt { display: inline-flex; align-items: baseline; gap: 2px; }
+.si-value.status-zt-dt .si-zt { color: var(--red); }
+.si-value.status-zt-dt .si-dt { color: var(--green); }
+.si-value.status-zt-dt .si-sep { color: var(--text-3); font-size: 0.78em; font-weight: 600; margin: 0 1px; }
+
+/* 2) 主线口径标签 */
+.pulse-basis {
+  display: inline-flex; align-items: center; height: 18px; padding: 0 6px;
+  font-size: 8.5px; letter-spacing: 0.2px; border-radius: 9px;
+  color: #ffe2b0; background: rgba(245, 176, 66, 0.13);
+  border: 1px solid rgba(245, 176, 66, 0.38); white-space: nowrap;
+}
+.pulse-basis.is-fallback { color: #9cc9ff; background: rgba(59, 156, 255, 0.12); border-color: rgba(59, 156, 255, 0.4); }
+
+/* 3) 明细筛选态：重置/全部按钮更明显 */
+.btn-reset.is-active {
+  color: #1a1205; background: linear-gradient(135deg, #ffd76e, #f5b042);
+  border-color: rgba(245, 176, 66, 0.9); font-weight: 700;
+  box-shadow: 0 0 0 1px rgba(245, 176, 66, 0.25);
+}
+.panel-detail.is-filtering .detail-head { background: linear-gradient(180deg, rgba(245, 176, 66, 0.08), transparent); }
+.rating-clear { font-weight: 700; }
+.rating-clear { box-shadow: 0 0 0 1px rgba(245, 176, 66, 0.16); }
+
+/* 4) 标题/元信息不省略（修「只看核心 命中16/全…」「显…」「6/135 项 …」） */
+.panel-meta { flex: 0 1 auto; white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.35; }
+.panel-head { row-gap: 2px; }
+
+/* 5) Top50：行业列 & 横向滚动 */
+.rank-industry { color: var(--text-2); max-width: 96px; overflow: hidden; text-overflow: ellipsis; }
+.grid-amount .panel-rank .panel-body, #page-stats .panel-rank .panel-body { overflow-x: auto; }
+
+/* 6) 解禁：ratio 异常提示 */
+.unlock-row { flex-wrap: wrap; row-gap: 1px; }
+.unlock-meta { white-space: normal; text-align: right; overflow-wrap: anywhere; }
+.cal-ratio { color: var(--amber); }
+
+/* 7) 信号抽屉：四层共振分项 */
+.dw-section { display: flex; flex-direction: column; gap: 4px; }
+.dw-section-title { font-size: 9px; letter-spacing: 0.3px; color: var(--text-3); }
+.dw-levels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+.dw-level {
+  display: flex; align-items: center; gap: 5px; padding: 5px 8px;
+  border-radius: 6px; border: 1px solid var(--line-soft); background: rgba(255, 255, 255, 0.025);
+  font-size: 10px; color: var(--text-2);
+}
+.dw-level .dw-level-name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dw-level .dw-level-state { flex: none; font-size: 9px; font-weight: 700; padding: 1px 5px; border-radius: 4px; }
+.dw-level.green .dw-level-state { color: #6ee7a8; background: rgba(52, 211, 153, 0.12); }
+.dw-level.yellow .dw-level-state { color: #ffd76e; background: rgba(245, 176, 66, 0.14); }
+.dw-level.red .dw-level-state { color: #ff8d9a; background: rgba(242, 73, 92, 0.14); }
+.dw-level.gray .dw-level-state { color: var(--text-3); background: rgba(255, 255, 255, 0.06); }
+.dw-level.green { border-color: rgba(52, 211, 153, 0.28); }
+.dw-level.yellow { border-color: rgba(245, 176, 66, 0.3); }
+.dw-level.red { border-color: rgba(242, 73, 92, 0.32); }
+.dw-text { font-size: 11px; }
+.dw-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.dw-chip { font-size: 9.5px; padding: 2px 7px; border-radius: 5px; color: var(--text-2); border: 1px solid var(--line-soft); background: rgba(255, 255, 255, 0.03); }
+.dw-chip b { font-family: var(--mono); color: var(--text); margin-left: 2px; }
+.dw-gates { display: flex; flex-direction: column; gap: 4px; }
+.dw-gate {
+  display: flex; align-items: baseline; gap: 6px; padding: 4px 7px;
+  border-radius: 5px; background: rgba(255, 255, 255, 0.022); font-size: 10px; line-height: 1.45;
+}
+.dw-gate .dw-gate-text { flex: 1; min-width: 0; color: var(--text-2); overflow-wrap: anywhere; }
+.dw-gate .gate-dot { flex: none; width: 6px; height: 6px; border-radius: 50%; margin-top: 4px; background: var(--text-3); }
+.dw-gate.green .gate-dot { background: #34d399; }
+.dw-gate.yellow .gate-dot { background: #f5b042; }
+.dw-gate.red .gate-dot { background: #f2495c; }
+.dw-gate.gray .gate-dot { background: #64748b; }
+
+@media (max-width: 900px) {
+  .dw-levels { grid-template-columns: 1fr; }
+  .panel-head { row-gap: 2px; }
 }
