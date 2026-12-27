@@ -4470,3 +4470,145 @@ body.drawer-open { overflow: hidden; }
   .dw-levels { grid-template-columns: 1fr; }
   .panel-head { row-gap: 2px; }
 }
+
+/* ============================================================
+ * 批次 B（task-40）：核心池网格 / 风险 chips / 情绪结构 / 首屏去重 / sticky / 静态模式 / 图表
+ * ============================================================ */
+/* 1) 主线卡：主数字=涨停家数，强度降为次要 */
+.pulse-main { display: inline-flex; align-items: baseline; gap: 3px; margin-left: auto; white-space: nowrap; }
+.pulse-main em { font-style: normal; font-size: 9.5px; color: var(--text-3); letter-spacing: 0.4px; }
+.pulse-main b { font-family: var(--mono); font-size: 24px; line-height: 0.95; font-weight: 800; color: var(--red); }
+.pulse-main small { font-size: 10px; color: var(--text-2); }
+.pulse-side { flex: none; font-family: var(--mono); font-size: 9px; color: var(--text-3); white-space: nowrap; }
+.pulse-basis-line { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
+.pulse-basis-note { font-size: 9px; color: var(--text-3); line-height: 1.35; }
+
+/* 2) 风险 / 筹码 chips（仅高信号：高风险公告 / 近期解禁 / 机构净卖 / 大额净卖） */
+.risk-chips { display: inline-flex; align-items: center; gap: 3px; flex-wrap: wrap; }
+.risk-chip {
+  display: inline-flex; align-items: center; height: 15px; padding: 0 4px;
+  border-radius: 3px; font-size: 8px; font-weight: 700; line-height: 1; white-space: nowrap;
+  border: 1px solid transparent; cursor: help;
+}
+.risk-chip.high { color: #ffb3bd; background: rgba(242, 73, 92, 0.16); border-color: rgba(242, 73, 92, 0.42); }
+.risk-chip.unlock { color: #ffe2b0; background: rgba(245, 176, 66, 0.14); border-color: rgba(245, 176, 66, 0.42); }
+.risk-chip.inst { color: #cfe3ff; background: rgba(59, 156, 255, 0.14); border-color: rgba(59, 156, 255, 0.42); }
+.risk-chip.big { color: #ff9e8a; background: rgba(242, 73, 92, 0.1); border-color: rgba(242, 73, 92, 0.36); }
+.risk-chip.more { color: var(--text-3); background: rgba(255, 255, 255, 0.05); border-color: var(--line-soft); }
+
+/* 3) 总览情绪结构 + 首屏去重 */
+.ov-market-head { gap: 3px; }
+.ov-market-head .stage-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ov-market-head .stage-title { font-size: 10px; letter-spacing: 1.1px; color: var(--text-3); }
+.sev-chip {
+  display: inline-flex; align-items: center; height: 18px; padding: 0 8px;
+  border-radius: 9px; font-size: 10px; font-weight: 700; white-space: nowrap;
+}
+.sev-chip.sev-heavy { color: #ffb3bd; background: rgba(242, 73, 92, 0.16); border: 1px solid rgba(242, 73, 92, 0.45); }
+.sev-chip.sev-mid { color: #ffe2b0; background: rgba(245, 176, 66, 0.14); border: 1px solid rgba(245, 176, 66, 0.42); }
+.sev-chip.sev-light { color: #7ff3ff; background: rgba(34, 211, 238, 0.1); border: 1px solid rgba(34, 211, 238, 0.34); }
+.stage-brief { margin-left: auto; font-family: var(--mono); font-size: 9.5px; color: var(--text-3); white-space: nowrap; }
+.sev-note {
+  margin: 1px 0 0; font-size: 9.5px; line-height: 1.42; color: var(--text-3);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.kpi-grid-compact .kpi { max-height: 88px; }
+.kpi-grid-compact .kpi-sub { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.25; }
+.kpi-grid-compact .kpi-value { font-size: 18px; }
+
+/* 4) 核心池：2 组 × 4 列网格 + 展开全部，无横向裁切 */
+.ov-core-body { display: block; overflow: visible; padding: 6px 10px 8px; }
+.core-group + .core-group { margin-top: 7px; padding-top: 6px; border-top: 1px dashed var(--line-soft); }
+.cg-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; min-height: 18px; }
+.cg-title { font-size: 11px; font-weight: 700; color: var(--text); letter-spacing: 0.2px; }
+.cg-title::before { content: "▍"; color: var(--amber); margin-right: 2px; }
+.cg-count { font-family: var(--mono); font-size: 9px; color: var(--amber); }
+.cg-hint { font-size: 9px; color: var(--text-3); }
+.cg-more {
+  margin-left: auto; padding: 1px 8px; border-radius: 9px; cursor: pointer;
+  font-family: inherit; font-size: 9px; color: var(--text-2);
+  border: 1px solid var(--line); background: rgba(255, 255, 255, 0.035);
+}
+.cg-more:hover { color: #ffe2b0; border-color: rgba(245, 176, 66, 0.45); background: var(--amber-soft); }
+.cg-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.cg-empty { font-size: 10px; color: var(--text-3); padding: 4px 2px; }
+.ov-core .core-card, .core-group .core-card {
+  width: auto; min-width: 0; min-height: 0; height: auto;
+  display: flex; flex-direction: column; justify-content: flex-start; gap: 2px;
+  padding: 6px 8px; border-radius: 7px; font-family: inherit; text-align: left;
+}
+.cc-top .cc-pct { margin-left: auto; }
+.cc-meta-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 1px 7px; font-size: 9px; color: var(--text-3); min-width: 0; }
+.cc-boards { color: #ffd76e; font-family: var(--mono); font-weight: 700; font-size: 9.5px; white-space: nowrap; }
+.cc-amount { font-family: var(--mono); white-space: nowrap; }
+.cc-meta-line .cc-theme { white-space: normal; overflow: visible; text-overflow: clip; max-width: 100%; }
+.cc-meta-line .cc-score { margin-left: auto; white-space: nowrap; }
+.cc-role-line { flex-wrap: wrap; row-gap: 2px; }
+.cc-kawei {
+  white-space: normal; overflow: visible; text-overflow: clip;
+  line-height: 1.35; overflow-wrap: anywhere; font-size: 9px;
+}
+.cc-tag { font-size: 8px; padding: 0 4px; border-radius: 3px; color: var(--text-3); border: 1px solid var(--line-soft); white-space: nowrap; }
+.cc-tag.more { cursor: help; }
+.cc-res { flex-wrap: wrap; row-gap: 2px; }
+.stk-risk-chips { margin-top: 1px; }
+.signal-risk { margin-top: 4px; }
+
+/* 5) 隔夜映射：全量报价 + 日期标注 + 不裁切（含恒生/中概） */
+.overnight-strip { flex-wrap: wrap; align-items: flex-start; row-gap: 3px; overflow: visible; }
+.os-quotes { flex: 1 1 480px; flex-wrap: wrap; overflow: visible; gap: 2px 10px; min-width: 0; }
+.os-quote { gap: 3px; }
+.os-date {
+  font-family: var(--mono); font-size: 8px; color: var(--text-3); opacity: 0.9;
+  padding: 0 3px; border: 1px solid var(--line-soft); border-radius: 3px; line-height: 1.35;
+}
+.os-mapping { flex: 0 1 auto; flex-wrap: wrap; }
+.os-summary { flex: 1 1 100%; white-space: normal; text-align: left; overflow: visible; text-overflow: clip; line-height: 1.35; }
+
+/* 6) 静态模式（GitHub Pages / file://）：隐藏刷新/回看，显示静态快照 */
+.source-badge.static { color: #9cc9ff; border-color: rgba(59, 156, 255, 0.42); background: rgba(59, 156, 255, 0.12); }
+.static-mode #refresh-btn,
+.static-mode #rail-refresh,
+.static-mode #date-nav { display: none !important; }
+.static-mode .refresh-state,
+.static-mode .refresh-log-toggle { display: none !important; }
+
+/* 7) 龙虎榜：底部「展开全部」与列表分离，不遮挡最后一行 */
+.panel-lhb .lhb-body { padding-bottom: 16px; }
+.panel-lhb .lhb-footer { position: static; z-index: 1; padding: 8px 10px 10px; margin-top: 2px; border-top: 1px dashed var(--line-soft); background: transparent; }
+.panel-lhb .lhb-expand { position: static; }
+
+/* 8) 明细：固定左侧 代码 / 名称 / 连板（横向滚动时不被滚走） */
+.detail-table th:nth-child(1), .detail-table td:nth-child(1) {
+  position: sticky; left: 0; z-index: 3; background: #0b141f;
+  width: 60px; min-width: 60px; max-width: 60px;
+}
+.detail-table th:nth-child(2), .detail-table td:nth-child(2) {
+  position: sticky; left: 60px; z-index: 3; background: #0b141f;
+  width: 150px; min-width: 150px; max-width: 150px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.detail-table th:nth-child(3), .detail-table td:nth-child(3) {
+  position: sticky; left: 210px; z-index: 3; background: #0b141f;
+  width: 54px; min-width: 54px; max-width: 54px;
+  box-shadow: 3px 0 8px rgba(0, 0, 0, 0.3);
+}
+.detail-table thead th:nth-child(-n+3) { z-index: 6; background: #101b28; }
+.detail-table tbody tr:hover td:nth-child(-n+3) { background: #121d2a; }
+
+/* 9) 复盘 step4 涨跌分布柱状图 */
+.rv-dist-chart { width: 100%; height: 150px; margin-top: 8px; }
+
+@media (max-width: 1180px) {
+  .cg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .cg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ov-core-body { padding: 5px 8px 7px; }
+  .pulse-main { margin-left: 0; }
+  .os-quotes { flex: 1 1 100%; }
+  .stage-brief { margin-left: 0; white-space: normal; }
+  .rv-dist-chart { height: 130px; }
+  .detail-table th:nth-child(1), .detail-table td:nth-child(1) { width: 54px; min-width: 54px; max-width: 54px; }
+  .detail-table th:nth-child(2), .detail-table td:nth-child(2) { left: 54px; width: 118px; min-width: 118px; max-width: 118px; }
+  .detail-table th:nth-child(3), .detail-table td:nth-child(3) { left: 172px; width: 48px; min-width: 48px; max-width: 48px; }
+}
