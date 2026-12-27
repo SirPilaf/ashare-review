@@ -62,10 +62,10 @@
       <span class="si-value" id="status-stage">--</span>
       <span class="si-sub" id="status-stage-score">--</span>
     </button>
-    <button type="button" class="status-item" data-jump="detail" title="涨停/跌停 → 涨停明细">
+    <button type="button" class="status-item" data-jump="detail" title="涨停 / 跌停 → 涨停明细">
       <span class="si-label">涨停 / 跌停</span>
-      <span class="si-value" id="status-zt">--</span>
-      <span class="si-sub" id="status-dt">--</span>
+      <span class="si-value status-zt-dt"><span id="status-zt" class="si-zt">--</span><span class="si-sep"> / </span><span id="status-dt" class="si-dt">--</span></span>
+      <span class="si-sub">涨停 / 跌停</span>
     </button>
     <button type="button" class="status-item" data-jump="review" data-anchor="review-step-2" title="量能区间 → 复盘第②步">
       <span class="si-label">市场量能</span>
@@ -77,10 +77,10 @@
       <span class="si-value" id="status-maxboard">--</span>
       <span class="si-sub" id="status-maxboard-sub">连板梯队</span>
     </button>
-    <button type="button" class="status-item" data-jump="themes" title="主线题材 → 题材页">
-      <span class="si-label">主线题材</span>
+    <button type="button" class="status-item" data-jump="themes" title="主线题材（涨停家数口径）→ 题材页">
+      <span class="si-label">主线</span>
       <span class="si-value" id="status-mainline">--</span>
-      <span class="si-sub" id="status-mainline-sub">最强族</span>
+      <span class="si-sub" id="status-mainline-sub">涨停家数口径</span>
     </button>
   </section>
 
@@ -97,7 +97,6 @@
         <div class="rail-group-title">市场研究</div>
         <a class="rail-item" data-page="themes" href="#/themes"><span class="ri-icon">◈</span>题材</a>
         <a class="rail-item" data-page="detail" href="#/detail"><span class="ri-icon">☰</span>明细</a>
-        <a class="rail-item" data-page="stats" href="#/stats"><span class="ri-icon">▤</span>统计</a>
       </div>
       <div class="rail-group">
         <div class="rail-group-title">风险与事件</div>
@@ -146,9 +145,9 @@
           <div class="kpi-grid-compact" id="kpi-grid" aria-label="关键指标"></div>
         </section>
 
-        <section class="panel ov-pulse" id="panel-theme-pulse" aria-label="最强主题与升温分支">
+        <section class="panel ov-pulse" id="panel-theme-pulse" aria-label="主线题材与升温分支">
           <header class="panel-head">
-            <h2>最强主题</h2>
+            <h2>主线题材（涨停家数口径）</h2>
             <span class="panel-meta" id="theme-pulse-meta">--</span>
             <a class="link-more" href="#/themes">题材页 →</a>
           </header>
@@ -264,9 +263,9 @@
         </section>
 
         <div class="themes-side">
-          <section class="panel" id="panel-families" aria-label="题材族">
+          <section class="panel" id="panel-families" aria-label="题材族强度">
             <header class="panel-head">
-              <h2>题材族 → 分支</h2>
+              <h2>题材族强度 → 分支</h2>
               <span class="panel-meta" id="families-meta">--</span>
             </header>
             <div class="panel-body scroll-y" id="families-body">
@@ -369,7 +368,7 @@
             <label class="detail-more-toggle" id="detail-core-only-wrap" title="只显示辨识度为核心/龙头的个股（减法聚焦）" hidden>
               <input type="checkbox" id="detail-core-only"> 只看核心
             </label>
-            <button id="detail-reset" class="btn-reset" type="button">重置</button>
+            <button id="detail-reset" class="btn-reset" type="button" title="清除全部筛选并显示全部涨停">重置 / 全部</button>
           </div>
         </header>
         <div class="table-wrap detail-wrap" id="detail-body">
@@ -558,7 +557,7 @@
           <header class="panel-head"><h2>先看哪里</h2></header>
           <div class="panel-body">
             <ol class="help-list">
-              <li><b>盘后（10 分钟）</b>：总览 → 情绪节点决定仓位 → 最强主题 / 升温分支确认主线 → 连板梯队看空间板 → 信号预览挑次日候选 → 明细核对封单/换手。</li>
+              <li><b>盘后（10 分钟）</b>：总览 → 情绪节点决定仓位 → 主线题材（涨停家数口径）/ 升温分支确认方向 → 连板梯队看空间板 → 信号预览挑次日候选 → 明细核对封单/换手。</li>
               <li><b>盘前（5 分钟）</b>：总览看隔夜映射条（外围涨跌 + 映射方向）→ 竞价摘要条（高开/低开/一字/昨涨停红盘率）→ 风险页扫一遍高风险公告/解禁 → 事件页看隔夜消息 → 信号页确认候选。</li>
               <li><b>复盘校验</b>：页脚「✓ 数据校验」→ 东财/同花顺涨停数、炸板口径、连板逐档对比。</li>
             </ol>
@@ -570,10 +569,10 @@
           <div class="panel-body">
             <dl class="help-dl">
               <dt>情绪节点</dt><dd>冰点/启动/发酵/高潮/分歧/退潮 6 档 + 0-100 温度，综合涨停/跌停/炸板率/晋级率/溢价。</dd>
-              <dt>最强主题 / 升温分支</dt><dd>题材强度分（正=强势，负=退潮）与环比 delta；最强主题看当日核心，升温分支看明日轮动。</dd>
+              <dt>主线题材 / 升温分支</dt><dd>主线按「单板块涨停家数」（同花顺涨停板块统计 rank=1）统一口径；后端缺 mainline 时回退 theme_pulse.strongest 并标注「强度口径」。升温分支看明日轮动；强度分（正=强势，负=退潮）与环比 delta 仅作题材族参考。</dd>
               <dt>连板梯队</dt><dd>按板数降序；金色为空间板，断板/炸板折叠；4 板以下折叠进「其余梯队」。</dd>
               <dt>信号</dt><dd>首次突破 / 二波 / 趋势低吸 / 四层共振；每条附五道闸（绿=通过、黄=存疑、红=不通过、灰=待确认）与 detail 摘要。</dd>
-              <dt>题材评分 / 题材族 / 轮动</dt><dd>评分榜回答「今天谁最强」；族视图回答「大主题下的分支结构」；轮动回答「明天可能轮动到谁」。</dd>
+              <dt>题材评分 / 题材族强度 / 轮动</dt><dd>评分榜回答「今天谁最强」；题材族强度回答「大主题下的分支结构」；轮动回答「明天可能轮动到谁」。族强度只反映分支结构，不等同主线口径。</dd>
               <dt>事件驱动</dt><dd>按并购重组/业绩/政策等类型归组，联动涨停股与财联社快讯。</dd>
               <dt>明细</dt><dd>涨停池全字段；默认核心列，勾选「更多字段」展开次级字段；点击题材/行业榜行可筛明细。</dd>
               <dt>隔夜映射</dt><dd>外围 12 个行情（纳指/道指/英伟达/特斯拉/A50/黄金/原油/离岸人民币等）的隔夜涨跌 + 对 A 股题材的映射方向与强度；点击映射 chip 可跳题材页筛选对应题材。</dd>
@@ -598,7 +597,7 @@
               <li><b>交易日回看</b>：头部「回看」下拉切换历史日；历史日 signals/成交额可能为空，属正常。</li>
               <li><b>口径</b>：涨停/跌停/连板为东财池精确口径（近 14 日）；更早日期为日 K 重建；炸板优先同花顺真实炸板池，缺失回退重建；行业=同花顺行业优先，题材=同花顺概念+涨停板块统计优先、腾讯概念兜底。</li>
               <li><b>已知限制</b>：北交所不参与形态扫描；财联社快讯关联个股部分缺失；题材族/轮动为启发式口径，仅作候选不构成结论。</li>
-              <li><b>快捷键</b>：<span class="kbd">1</span>-<span class="kbd">9</span> 切换 Tab；<span class="kbd">/</span> 聚焦全局搜索；<span class="kbd">R</span> 刷新数据；<span class="kbd">?</span> 打开帮助。</li>
+              <li><b>快捷键</b>：<span class="kbd">1</span>-<span class="kbd">9</span> 切换页面（1 总览 / 2 复盘 / 3 题材 / 4 事件 / 5 信号 / 6 明细 / 7 统计 / 8 风险 / 9 帮助；统计页不在左侧导航，可按 <span class="kbd">7</span> 或 <code>#/stats</code> 直达）；<span class="kbd">/</span> 聚焦全局搜索；<span class="kbd">R</span> 刷新数据；<span class="kbd">?</span> 打开帮助。</li>
             </ul>
           </div>
         </section>
@@ -614,11 +613,11 @@
               <li>折叠状态（更多字段 / 成交额 / 竞价候选）会记忆在本机浏览器。</li>
               <li>隔夜映射 chip 点击 → 题材页自动聚焦对应题材；风险角标 ⚠ → 风险页；风险公告/解禁里的股票点击 → 明细筛选。</li>
               <li>全局搜索：输入代码/名称/题材/事件类型，↑↓ 选择、Enter 跳转、Esc 关闭；股票→明细、题材→题材页、事件→事件页。</li>
-              <li>统计页龙虎榜：点席位标签筛选（机构净买/游资净买/北向参与/量化席位），「展开全部」看 40 条；点股票跳明细。明细表「榜」标记 hover 可看净买额+席位标签。</li>
+              <li>统计页（<code>#/stats</code>，不在左侧导航）龙虎榜：点席位标签筛选（机构净买/游资净买/北向参与/量化席位），「展开全部」看 40 条；点股票跳明细。明细表「榜」标记 hover 可看净买额+席位标签。</li>
               <li>龙虎榜右上切「席位胜率」：看类型胜率卡与席位排行（≥55% 红 / 45-55% 中性 / &lt;45% 绿），可按知名游资/机构/北向/高频筛选，「展开 30 条」看更多；席位表仅展示、不可点跳。</li>
-              <li>核心池：总览点核心卡→明细筛该股；信号页「只看核心」默认开（记忆设置）只看龙头/核心；明细「更多字段」辨识度/韧性列与「只看核心」开关；题材页可展开各主线题材的边缘/杂毛。</li><li>弱市/冰点：核心池卡片与信号卡上的「弱市抗跌」（青）、「冰点领涨」（金）标签，对应缩量弱市抱团抗跌、冰点反转先行走出来的核心机制；hover 可看韧性分、弱市α、冰点领先具体数值。</li>
+              <li>核心池：总览点核心卡→明细筛该股；信号页「只看核心」默认开（记忆设置）只看龙头/核心；明细「更多字段」辨识度/韧性列与「只看核心」开关；题材页可展开各题材的边缘/杂毛。</li><li>弱市/冰点：核心池卡片与信号卡上的「弱市抗跌」（青）、「冰点领涨」（金）标签，对应缩量弱市抱团抗跌、冰点反转先行走出来的核心机制；hover 可看韧性分、弱市α、冰点领先具体数值。</li>
               <li>地位/卡位：核心池卡片上的地位徽章与「卡位 09:45 早封 · 开板7 · 封单质0.07」小字，说明个股在市场/题材中的地位与封板质量；明细「更多字段」可看「地位」「卡位」列，信号卡有 core_role 时显示地位小标。断板观察池点股票→明细筛选（不在涨停池则提示）。</li>
-              <li>v4 布局：左侧分组导航（每日复盘 / 市场研究 / 风险与事件 + 底部帮助/刷新；移动端 ☰ 汉堡抽屉）、顶部状态条 6 项（日期 / 情绪节点 / 涨停跌停 / 量能 / 最高连板 / 主线题材，点击可跳转）；每页标题右侧「展开全部 / 收起全部」；内容卡片右上角统一「展开 ▾ / 收起 ▴」，表格默认 5 行、列表默认 5-10 条，超出显示「显示全部 (N)」；卡片底部「查看全部 →」跳转对应页；折叠状态在本次会话内记忆。</li>
+              <li>v4 布局：左侧分组导航（每日复盘 / 市场研究 / 风险与事件 + 底部帮助/刷新，统计页不占导航；移动端 ☰ 汉堡抽屉）、顶部状态条 6 项（日期 / 情绪节点 / 涨停跌停 / 量能 / 最高连板 / 主线题材，点击可跳转）；每页标题右侧「展开全部 / 收起全部」；内容卡片右上角统一「展开 ▾ / 收起 ▴」，表格默认 5 行、列表默认 5-10 条，超出显示「显示全部 (N)」；卡片底部「查看全部 →」跳转对应页；折叠状态在本次会话内记忆。</li>
               <li>复盘页：顶部 sticky ①-⑧ 步骤导航（点击锚点跳转+高亮当前步），默认展开 ①②③、其余折叠；可用页面右侧「展开全部 / 收起全部」切换。第⑥步榜单可展开全部涨停/成交额名单，第⑧步可对照宽基 ETF 放量情况与容量核心池。</li>
               <li>风险页财经日历：按「全部/解禁/新股/财报」筛选；「重要」「关注池」高亮，财报预约醒目色。</li>
             </ul>
