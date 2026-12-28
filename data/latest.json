@@ -1,19 +1,15 @@
 {
  "date": "2026-12-28",
- "generated_at": "2026-12-28T15:07:00",
+ "generated_at": "2026-12-28T15:10:45",
  "data_quality": {
   "kline_stocks": 4874,
   "kline_ratio": 0.9943,
-  "kline_any_stocks": 4897,
+  "kline_any_stocks": 4902,
   "pool_window": [
    "2026-11-03",
    "2026-12-28"
   ],
   "notes": [
-   "池子覆盖 2026-11-03 ~ 2026-12-28：涨停/跌停/连板为东财精确口径",
-   "其余交易日为日K重建口径（主板9.7%/创业板科创板19.5%/主板ST4.8%）",
-   "炸板口径：39 个交易日为同花顺真实炸板池，其余为日K重建（blown_rate = 炸板数/(炸板数+封板数)，封板数取东财涨停池）",
-   "形态/涨跌停主用前复权日K（qfq 优先、raw 兜底）：qfq 4897 只 / raw 4897 只 / merged 4897 只",
    "成交额：最新交易日为快照精确值；历史为 成交量(股)×均价 估算（中位误差约 1.5%）",
    "成交量已按快照 amount/price 校准量纲（手/股混用修正）；极端缩量日可能误判，属已知近似",
    "形态扫描覆盖 4874 只（需≥100 根日K）；共发出 突破 8 / 二波 4 / 低吸 0 / 共振 12 条",
@@ -36,7 +32,7 @@
    "题材归并 v3.3：题材核心股按「题材族」合并（机器人概念+人形机器人+减速器+传感器→机器人/具身智能；芯片/CPO/算力→AI算力/半导体 等）；个股按涨停原因（ths_zt_pool.reason，当日优先、近5日兜底）归入对应题材族，解决「同类炒作概念被拆开/个股挂在错误板块」的问题（例：华盛昌原挂新能源汽车→按原因CPO归入AI算力/半导体；福赛科技原挂新能源汽车→按原因机器人零部件归入机器人/具身智能）",
    "复盘流程 v3.2（review_flow，按用户 8 步复盘动作自动计算）：①指数涨跌结构（上证/创业板/科创50/科创综指/上证50/中证1000，判定科技占优/全面涨跌/老登占优）②量能四档阈值（≥2.5万亿过热、2-2.5万亿繁荣、1.5-2万亿混沌、<1.5万亿枯竭）+ 趋势/穿越判断 ③涨停/跌停环比 ④涨跌分布（>5%/0-5%/0~-5%/<-5%，剔北交所）⑤板块涨跌前10 + 行业/概念资金净流入流出前10 + 延续性 ⑥全部涨停（剔北交所/ST）+成交额≥20亿：题材共性/潜在龙头 ⑦连板梯队与断板 ⑧核心观测（上证50/中证1000、CPO三剑客、消费/金融/银行核心、容量核心池、宽基ETF放量）",
    "市场环境 v2.1（只加不改）：量能状态 = 当日全市场成交额 / 近20日均额（<0.85 缩量、>1.15 放量、其余平量）；轮动观察 rotation_watch = 昨日涨幅≥7% 的票今日表现（接力≥+3% / 分歧(-2%,+3%) / 退潮≤-2%）；theme_rotation = 板块涨停家数环比升降 Top6；缩量市应降低「板块集体主升」预期，以轮动观察为主",
-   "容量核心池 v2.2（后台观察，前端未展示）：筛选 = 前序主升浪≥100%（近260日峰值/峰前低点）+ 流通市值≥100亿 + 当日成交额≥20亿 + 所属板块当日仍在风口（板块内涨停成员≥3 或板块平均涨幅≥3%）+ 行业核心（板块内成交额前3 或流通市值≥300亿）；其中「前序趋势容量核心」指上一轮主升的行业龙头大票（如 CPO 的天孚/中际/新易盛），行情转好时资金无脑买入、机构首选，它们领涨=题材延续风向标，它们滞涨=题材可能退潮；wind = 池内当日平均涨幅 vs 全市场中位（超额≥2%且上涨占比≥60% 为强、≤-2% 为弱）；当日池内 15 只，平均 1.28%，全市场中位 None%，超额 None%，状态 中性（板块热度用同花顺成分近似，成分表可能截断到50只）",
+   "容量核心池 v2.2（后台观察，前端未展示）：筛选 = 前序主升浪≥100%（近260日峰值/峰前低点）+ 流通市值≥100亿 + 当日成交额≥20亿 + 所属板块当日仍在风口（板块内涨停成员≥3 或板块平均涨幅≥3%）+ 行业核心（板块内成交额前3 或流通市值≥300亿）；其中「前序趋势容量核心」指上一轮主升的行业龙头大票（如 CPO 的天孚/中际/新易盛），行情转好时资金无脑买入、机构首选，它们领涨=题材延续风向标，它们滞涨=题材可能退潮；wind = 池内当日平均涨幅 vs 全市场中位（超额≥2%且上涨占比≥60% 为强、≤-2% 为弱）；当日池内 15 只，平均 1.28%，全市场中位 -0.49%，超额 1.77%，状态 中性（板块热度用同花顺成分近似，成分表可能截断到50只）",
    "主线/主题材 v3.17：主线 mainline = 同花顺涨停板块统计 rank=1（涨停家数口径，含 def；theme_pulse.strongest 与 mainline 同对象，不再用题材族强度冒充主线）；每只涨停股唯一主题材（core.py 按同花顺涨停原因归位，zt_detail.theme=core_pool theme）；leader 优先取「主题材=该题材」的最高板成员、其次同题材族成员，同一只票不跨题材重复当 leader，无合格成员的题材 leader=null；当日主线 = 储能（11 家涨停，leader {'code': '002212', 'name': '天融信', 'consecutive': 3}）",
    "核心计数 v3.17：核心池 = 龙头+核心 tier（summary.core_pool），涨停中核心 summary.zt_core、强势中核心 summary.strong_core、市场核心 summary.market_core、relay/trend 分组计数；review_flow.summary 与 step6.counts 同源（detail/统计页请用 zt_core 而非「core 非空」计核心）；zt_detail.core 保留全量入池映射（龙头/核心/边缘/杂毛 均有 score/tier/role）；role 后处理：杂毛 tier 不得为 总龙/空间高度/妖股/分支老大，总龙全市场唯一（恒宝股份，龙头 tier）、空间高度唯一=最高板（广东鸿图 4 板），爱丽家居（3 板/杂毛/无题材）→ 前排跟风；当日：涨停 44 = 龙头+核心 30 / 边缘 7 / 杂毛 7；core_pool.summary={'market_core': 12, 'core_pool': 38, 'zt_core': 30, 'strong_core': 8, 'relay': 6, 'trend': 6}",
    "首封 v3.17：zt_pool.first_seal 缺失时用 ths_block_daily.stocks_json[].first_limit_up_time（epoch 秒 → Asia/Shanghai HH:MM:SS）回填，ths_ladder/zt_detail 同步（scripts/backfill_first_seal.py 持久化；无同花顺板块统计的票仍为空）；当日首封覆盖 42/44",
@@ -46,7 +42,7 @@
    "成交额榜 v3.17：补 industry（同花顺行业→新浪 industry_map→涨停池东财行业→概念关键词「半导体」兜底；50/50）与 lb 量比（当日成交量/前5个交易日平均成交量，不复权 kline；50/50）；main_inflow 数据源全空保持 null（不编造，前端隐藏该列）",
    "情绪扩展 v3.17：sentiment.continuation（昨日涨停/连板今日平均涨幅与红盘率、核按钮=跌停或≤-9.5%、1→2/2→3/3→4 晋级率 n/hit/rate、炸板大面率=炸板且收盘≤0 或最高价→收盘回撤≥5%、昨日涨停今日平均/红盘率）；sentiment.score_detail（earn 赚钱效应 0-100 / loss 亏钱效应 0-100 / severity 轻中重 / severity_note；公式见 definitions；不改 stage score 与分档）；当日：昨日涨停今日平均 1.89%、红盘率 0.6667，炸板大面 7/15；earn 51.2 / loss 45.4 / severity 中",
    "核心/信号风险摘要 v3.17：core_pool.market_core[] 与 themes[].core[] 增 group（relay=总龙/空间高度/分支老大/情绪风标/妖股/连板≥2；其余 trend）、risk（仅高风险公告 level/tags/title/date，不把「异常波动」当风险）、unlock（近期解禁标记）、lhb（net_amt/inst_net/youzi_net/tags）；signals.*[] 每条增 risk/unlock/lhb 摘要；risk.unlock_marks 按 code 索引",
-   "趋势数据 v3.18：trends.sentiment = metrics_daily 全量 187 个交易日（2026-03-25 ~ 2026-12-25，升序不截断；amount_yi=成交额亿元，amount_avg5/avg20=前5/20日均值（不足为 null）；promote_1to2/2to3/3to4 来自 promote_json，rate 为 0-1 小数）；trends.families = 同花顺涨停板块前20成分股按题材族去重并集涨停家数（40 日，2026-11-03 ~ 2026-12-28；17 个族；0=当日该族无板块前20，属低估口径）；仅用于趋势展示，不改其他字段/信号/评分",
+   "趋势数据 v3.18：trends.sentiment = metrics_daily 全量 188 个交易日（2026-03-25 ~ 2026-12-28，升序不截断；amount_yi=成交额亿元，amount_avg5/avg20=前5/20日均值（不足为 null）；promote_1to2/2to3/3to4 来自 promote_json，rate 为 0-1 小数）；trends.families = 同花顺涨停板块前20成分股按题材族去重并集涨停家数（40 日，2026-11-03 ~ 2026-12-28；17 个族；0=当日该族无板块前20，属低估口径）；仅用于趋势展示，不改其他字段/信号/评分",
    "leader 双轨 v3.17.1：leader = 主题材龙头（leader_basis=primary；优先「主题材=该题材」最高板成员，全市场唯一不重复）；无主题材成员的板块 leader = board_high（该板块官方最高板成员，按同花顺涨停板块明细/连板最高取，leader_basis=board_high，同一票可作多板块最高板，如 华为概念/机器人概念/无人机=广东鸿图 4板）；同时保留 board_high 字段（不随 leader 回退丢失）；mainline / theme_pulse.strongest / theme_pulse.warming / themes[] / families（及 core_pool.themes、family_groups）均带 leader/board_high/leader_basis；当日 mainline=储能：leader={'code': '002212', 'name': '天融信', 'consecutive': 3}（primary），board_high={'code': '002212', 'name': '天融信', 'consecutive': 3}"
   ]
  },
@@ -71,7 +67,7 @@
    "first_board_count": 38,
    "up_count": 1801,
    "down_count": 2922,
-   "flat_count": 174,
+   "flat_count": 0,
    "total_amount": 1054291206670.0,
    "avg_pct": -0.47,
    "median_pct": -0.49,
@@ -134,16 +130,6 @@
    ]
   },
   "trend": [
-   {
-    "date": "2026-11-16",
-    "zt_count": 32,
-    "dt_count": 60,
-    "max_consecutive": 4,
-    "blown_rate": 0.3333,
-    "prev_zt_avg_pct": 0.99,
-    "total_amount": 1459197687247.0,
-    "index_pct": -0.87
-   },
    {
     "date": "2026-11-17",
     "zt_count": 37,
@@ -233,6 +219,16 @@
     "prev_zt_avg_pct": 5.76,
     "total_amount": 2065294878801.0,
     "index_pct": 3.73
+   },
+   {
+    "date": "2026-11-30",
+    "zt_count": 226,
+    "dt_count": 0,
+    "max_consecutive": 5,
+    "blown_rate": 0.124,
+    "prev_zt_avg_pct": 8.25,
+    "total_amount": 2119560780000.0,
+    "index_pct": 1.89
    },
    {
     "date": "2026-12-01",
@@ -9358,7 +9354,7 @@
   "summary": "纳斯达克 +0.63%、道琼斯 +0.86%、富时A50期货 -0.37%、恒生科技 -3.10% → 风险偏好偏冷，注意回避映射方向：大盘/风险偏好、黄金/贵金属"
  },
  "risk": {
-  "generated_at": "2026-12-28T15:06:58",
+  "generated_at": "2026-12-28T15:10:43",
   "date": "2026-12-28",
   "summary": {
    "high": 1,
@@ -13048,7 +13044,7 @@
  },
  "lhb": null,
  "lhb_stats": {
-  "generated_at": "2026-12-28T15:06:58",
+  "generated_at": "2026-12-28T15:10:43",
   "window_days": 60,
   "date_range": [
    "2026-09-28",
@@ -15320,7 +15316,7 @@
  ],
  "core_pool": {
   "date": "2026-12-28",
-  "generated_at": "2026-12-28T15:06:58",
+  "generated_at": "2026-12-28T15:10:43",
   "summary": {
    "zt": 44,
    "strong": 26,
@@ -19605,8 +19601,8 @@
   },
   "blown": {
    "source": "ths",
-   "count": 15,
-   "rebuild": 21
+   "count": null,
+   "rebuild": null
   },
   "ladder": [
    {
@@ -20248,7 +20244,7 @@
   ]
  },
  "news": {
-  "generated_at": "2026-12-28T15:07:00",
+  "generated_at": "2026-12-28T15:10:44",
   "items": [
    {
     "time": "2026-12-28 15:04",
@@ -20439,33 +20435,33 @@
  },
  "env": {
   "amount": {
-   "total_yi": 11356.0,
-   "avg5_yi": 12524.0,
-   "avg20_yi": 15243.0,
-   "ratio5": 0.91,
-   "ratio20": 0.74,
+   "total_yi": 10543.0,
+   "avg5_yi": 12242.0,
+   "avg20_yi": 14779.0,
+   "ratio5": 0.86,
+   "ratio20": 0.71,
    "status": "缩量",
    "note": "缩量市→题材轮动为主，难走板块集体主升；放量市→核心主升概率提升"
   },
   "breadth": {
-   "zt": 24,
-   "dt": 65,
-   "blow_rate": 0.3846
+   "zt": 44,
+   "dt": 46,
+   "blow_rate": 0.2542
   },
   "rotation_watch": {
-   "strong_yesterday": 144,
+   "strong_yesterday": 48,
    "relay": [
     {
-     "code": "301190",
-     "name": "善水科技",
-     "y_pct": 8.8,
-     "t_pct": 20.0
+     "code": "002235",
+     "name": "安妮股份",
+     "y_pct": 10.0,
+     "t_pct": 10.1
     },
     {
-     "code": "000837",
-     "name": "秦川机床",
-     "y_pct": 10.0,
-     "t_pct": 10.0
+     "code": "600120",
+     "name": "浙江东方",
+     "y_pct": 9.9,
+     "t_pct": 10.1
     },
     {
      "code": "002212",
@@ -20474,110 +20470,92 @@
      "t_pct": 10.0
     },
     {
-     "code": "603976",
-     "name": "正川股份",
+     "code": "002474",
+     "name": "榕基软件",
+     "y_pct": 9.9,
+     "t_pct": 10.0
+    },
+    {
+     "code": "002645",
+     "name": "华宏科技",
      "y_pct": 10.0,
      "t_pct": 10.0
     },
     {
      "code": "002193",
      "name": "ST如意",
-     "y_pct": 9.8,
+     "y_pct": 10.1,
      "t_pct": 9.9
     },
     {
-     "code": "300488",
-     "name": "恒锋工具",
-     "y_pct": 19.1,
-     "t_pct": 8.3
-    },
-    {
-     "code": "603062",
-     "name": "麦加芯彩",
-     "y_pct": 8.0,
-     "t_pct": 7.3
-    },
-    {
-     "code": "603270",
-     "name": "金帝股份",
+     "code": "600868",
+     "name": "梅雁吉祥",
      "y_pct": 10.0,
-     "t_pct": 5.8
+     "t_pct": 9.9
+    },
+    {
+     "code": "300340",
+     "name": "科恒股份",
+     "y_pct": 20.0,
+     "t_pct": 7.7
     }
    ],
    "diverge": [
     {
      "code": "000078",
      "name": "ST海王",
-     "y_pct": 10.0,
+     "y_pct": 10.4,
      "t_pct": 0
     },
     {
-     "code": "000573",
-     "name": "粤宏远A",
-     "y_pct": 9.0,
+     "code": "002327",
+     "name": "富安娜",
+     "y_pct": 7.0,
+     "t_pct": 1.8
+    },
+    {
+     "code": "002439",
+     "name": "启明星辰",
+     "y_pct": 10.0,
      "t_pct": 1.1
     },
     {
-     "code": "001339",
-     "name": "智微智能",
-     "y_pct": 10.0,
-     "t_pct": -0.4
-    },
-    {
-     "code": "002126",
-     "name": "银轮股份",
-     "y_pct": 10.0,
-     "t_pct": -2.0
-    },
-    {
-     "code": "002164",
-     "name": "宁波东力",
-     "y_pct": 10.0,
-     "t_pct": 0
-    },
-    {
-     "code": "002292",
-     "name": "奥飞娱乐",
+     "code": "002514",
+     "name": "*ST宝馨",
      "y_pct": 10.1,
      "t_pct": -0.6
     },
     {
-     "code": "002472",
-     "name": "双环传动",
+     "code": "002882",
+     "name": "金龙羽",
      "y_pct": 10.0,
-     "t_pct": -1.7
+     "t_pct": 2.0
     },
     {
-     "code": "002547",
-     "name": "*ST春兴",
-     "y_pct": 9.9,
-     "t_pct": -0.7
+     "code": "300066",
+     "name": "三川智慧",
+     "y_pct": 15.0,
+     "t_pct": -0.9
+    },
+    {
+     "code": "300921",
+     "name": "南凌科技",
+     "y_pct": 7.1,
+     "t_pct": -0.9
+    },
+    {
+     "code": "301662",
+     "name": "宏工科技",
+     "y_pct": 10.8,
+     "t_pct": 1.9
     }
    ],
    "fade": [
     {
-     "code": "300608",
-     "name": "思特奇",
-     "y_pct": 11.9,
-     "t_pct": -11.1
-    },
-    {
-     "code": "002005",
-     "name": "德豪润达",
-     "y_pct": 10.1,
-     "t_pct": -10.2
-    },
-    {
-     "code": "002086",
-     "name": "东方海洋",
-     "y_pct": 10.0,
-     "t_pct": -10.1
-    },
-    {
-     "code": "002681",
-     "name": "奋达科技",
-     "y_pct": 10.0,
-     "t_pct": -10.1
+     "code": "301030",
+     "name": "*ST仕净",
+     "y_pct": 8.8,
+     "t_pct": -10.5
     },
     {
      "code": "000985",
@@ -20588,62 +20566,81 @@
     {
      "code": "001326",
      "name": "联域股份",
+     "y_pct": 9.7,
+     "t_pct": -10.0
+    },
+    {
+     "code": "002889",
+     "name": "东方嘉盛",
      "y_pct": 10.0,
      "t_pct": -10.0
     },
     {
-     "code": "002969",
-     "name": "嘉美包装",
+     "code": "603221",
+     "name": "爱丽家居",
      "y_pct": 10.0,
      "t_pct": -10.0
     },
     {
-     "code": "600376",
-     "name": "首开股份",
-     "y_pct": 9.9,
-     "t_pct": -10.0
+     "code": "300338",
+     "name": "*ST开元",
+     "y_pct": 19.9,
+     "t_pct": -7.6
+    },
+    {
+     "code": "000795",
+     "name": "英洛华",
+     "y_pct": 8.0,
+     "t_pct": -7.3
+    },
+    {
+     "code": "002104",
+     "name": "恒宝股份",
+     "y_pct": 10.0,
+     "t_pct": -7.3
     }
    ],
-   "summary": "昨日强势 144 只：今日接力 16 / 分歧 53 / 退潮 75"
+   "summary": "昨日强势 48 只：今日接力 16 / 分歧 17 / 退潮 15"
   },
   "theme_rotation": {
-   "rising": [],
-   "falling": [
+   "rising": [
+    {
+     "name": "储能",
+     "limit_up_num": 11,
+     "delta": 5
+    },
+    {
+     "name": "锂电池概念",
+     "limit_up_num": 8,
+     "delta": 3
+    },
+    {
+     "name": "数据中心(AIDC)",
+     "limit_up_num": 8,
+     "delta": 3
+    },
     {
      "name": "机器人概念",
      "limit_up_num": 9,
-     "delta": -23
+     "delta": 2
     },
     {
-     "name": "新能源汽车",
-     "limit_up_num": 9,
-     "delta": -15
-    },
+     "name": "一带一路",
+     "limit_up_num": 8,
+     "delta": 2
+    }
+   ],
+   "falling": [
     {
      "name": "华为概念",
      "limit_up_num": 8,
-     "delta": -5
-    },
-    {
-     "name": "工业互联网",
-     "limit_up_num": 6,
-     "delta": -4
-    },
-    {
-     "name": "数字经济",
-     "limit_up_num": 7,
-     "delta": -3
-    },
-    {
-     "name": "专精特新",
-     "limit_up_num": 9,
-     "delta": -2
+     "delta": -1
     }
    ]
   }
  },
  "capacity_core": {
-  "generated_at": "2026-12-28T15:06:59",
+  "generated_at": "2026-12-28T15:10:44",
   "items": [
    {
     "code": "300308",
@@ -20948,8 +20945,8 @@
   ],
   "wind": {
    "avg_pct": 1.28,
-   "market_median_pct": null,
-   "excess": null,
+   "market_median_pct": -0.49,
+   "excess": 1.77,
    "up_ratio": 80.0,
    "lead5_count": 0,
    "state": "中性",
@@ -20958,7 +20955,7 @@
   "count": 15
  },
  "review_flow": {
-  "generated_at": "2026-12-28T15:07:00",
+  "generated_at": "2026-12-28T15:10:45",
   "date": "2026-12-28",
   "step1_index": {
    "items": [
@@ -22732,7 +22729,7 @@
   }
  },
  "trends": {
-  "generated_at": "2026-12-28T15:07:00",
+  "generated_at": "2026-12-28T15:10:45",
   "sentiment": [
    {
     "date": "2026-03-25",
@@ -23545,12 +23542,12 @@
     "max_consecutive": 0,
     "consecutive_count": 0,
     "first_board_count": 0,
-    "up": 3450,
-    "down": 1300,
+    "up": 0,
+    "down": 0,
     "amount_yi": 31879.3,
     "amount_avg5_yi": 33749.2,
     "amount_avg20_yi": 31976.2,
-    "median_pct": 1.17,
+    "median_pct": null,
     "prev_zt_avg_pct": null,
     "prev_zt_red_rate": null,
     "promote_1to2": null,
@@ -23706,13 +23703,13 @@
    },
    {
     "date": "2026-06-03",
-    "stage": "ebb",
-    "zt": 67,
-    "dt": 17,
-    "blown_rate": 0.4724,
-    "max_consecutive": 1,
+    "stage": "freeze",
+    "zt": 0,
+    "dt": 0,
+    "blown_rate": null,
+    "max_consecutive": 0,
     "consecutive_count": 0,
-    "first_board_count": 67,
+    "first_board_count": 0,
     "up": 1464,
     "down": 3331,
     "amount_yi": 33563.1,
@@ -23729,24 +23726,20 @@
     "date": "2026-06-04",
     "stage": "ferment",
     "zt": 75,
-    "dt": 13,
-    "blown_rate": 0.2991,
-    "max_consecutive": 2,
-    "consecutive_count": 10,
-    "first_board_count": 65,
+    "dt": 12,
+    "blown_rate": 0.2925,
+    "max_consecutive": 1,
+    "consecutive_count": 0,
+    "first_board_count": 75,
     "up": 1152,
     "down": 3668,
     "amount_yi": 29745.5,
     "amount_avg5_yi": 32857.7,
     "amount_avg20_yi": 33964.6,
     "median_pct": -1.69,
-    "prev_zt_avg_pct": 1.59,
-    "prev_zt_red_rate": 0.6119,
-    "promote_1to2": {
-     "total": 67,
-     "success": 10,
-     "rate": 0.1493
-    },
+    "prev_zt_avg_pct": null,
+    "prev_zt_red_rate": null,
+    "promote_1to2": null,
     "promote_2to3": null,
     "promote_3to4": null
    },
@@ -23756,7 +23749,7 @@
     "zt": 72,
     "dt": 18,
     "blown_rate": 0.4504,
-    "max_consecutive": 3,
+    "max_consecutive": 2,
     "consecutive_count": 6,
     "first_board_count": 66,
     "up": 2810,
@@ -23768,15 +23761,11 @@
     "prev_zt_avg_pct": -0.65,
     "prev_zt_red_rate": 0.48,
     "promote_1to2": {
-     "total": 65,
-     "success": 4,
-     "rate": 0.0615
+     "total": 75,
+     "success": 6,
+     "rate": 0.08
     },
-    "promote_2to3": {
-     "total": 10,
-     "success": 2,
-     "rate": 0.2
-    },
+    "promote_2to3": null,
     "promote_3to4": null
    },
    {
@@ -23785,7 +23774,7 @@
     "zt": 56,
     "dt": 44,
     "blown_rate": 0.2222,
-    "max_consecutive": 4,
+    "max_consecutive": 3,
     "consecutive_count": 14,
     "first_board_count": 42,
     "up": 625,
@@ -23802,22 +23791,18 @@
      "rate": 0.1667
     },
     "promote_2to3": {
-     "total": 4,
-     "success": 1,
-     "rate": 0.25
+     "total": 6,
+     "success": 3,
+     "rate": 0.5
     },
-    "promote_3to4": {
-     "total": 2,
-     "success": 2,
-     "rate": 1.0
-    }
+    "promote_3to4": null
    },
    {
     "date": "2026-06-09",
     "stage": "ferment",
     "zt": 122,
     "dt": 11,
-    "blown_rate": 0.2078,
+    "blown_rate": 0.2026,
     "max_consecutive": 3,
     "consecutive_count": 10,
     "first_board_count": 112,
@@ -23840,7 +23825,7 @@
      "rate": 0.1818
     },
     "promote_3to4": {
-     "total": 1,
+     "total": 3,
      "success": 0,
      "rate": 0.0
     }
@@ -24374,7 +24359,7 @@
     "stage": "ebb",
     "zt": 103,
     "dt": 26,
-    "blown_rate": 0.3941,
+    "blown_rate": 0.3905,
     "max_consecutive": 3,
     "consecutive_count": 13,
     "first_board_count": 90,
@@ -28245,9 +28230,9 @@
     "max_consecutive": 4,
     "consecutive_count": 7,
     "first_board_count": 17,
-    "up": 688,
-    "down": 4147,
-    "amount_yi": 11356.0,
+    "up": 686,
+    "down": 4145,
+    "amount_yi": 11375.7,
     "amount_avg5_yi": 12524.4,
     "amount_avg20_yi": 15243.3,
     "median_pct": -3.11,
@@ -28267,6 +28252,39 @@
      "total": 1,
      "success": 1,
      "rate": 1.0
+    }
+   },
+   {
+    "date": "2026-12-28",
+    "stage": "ebb",
+    "zt": 44,
+    "dt": 46,
+    "blown_rate": 0.2542,
+    "max_consecutive": 3,
+    "consecutive_count": 6,
+    "first_board_count": 38,
+    "up": 1801,
+    "down": 2922,
+    "amount_yi": 10542.9,
+    "amount_avg5_yi": 12241.7,
+    "amount_avg20_yi": 14779.4,
+    "median_pct": -0.49,
+    "prev_zt_avg_pct": 1.89,
+    "prev_zt_red_rate": 0.6667,
+    "promote_1to2": {
+     "total": 17,
+     "success": 5,
+     "rate": 0.2941
+    },
+    "promote_2to3": {
+     "total": 4,
+     "success": 1,
+     "rate": 0.25
+    },
+    "promote_3to4": {
+     "total": 2,
+     "success": 0,
+     "rate": 0.0
     }
    }
   ],
