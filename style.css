@@ -4652,3 +4652,70 @@ body.drawer-open { overflow: hidden; }
   .trend-tabs { flex-wrap: wrap; }
   .review-trend-chart, .theme-temp-chart { height: 224px; }
 }
+
+/* ============================================================
+ * task-43：总览趋势行 + 去文字化/专业感 + 核心池 3 行卡 + 复盘趋势卡默认展开
+ * ============================================================ */
+/* 1) 总览趋势行：情绪周期（纯折线）+ 量能，桌面并排 / ≤900 单列 */
+.ov-grid-trend { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); align-items: stretch; }
+.ov-trend { flex: none; }
+.ov-trend .panel-head { flex-wrap: wrap; row-gap: 3px; min-height: 30px; padding-top: 5px; padding-bottom: 5px; }
+.ov-trend .panel-head h2 { font-size: 11px; letter-spacing: 0.4px; }
+.ov-trend .panel-meta { margin-left: auto; font-size: 9px; }
+.ov-trend .trend-range { gap: 2px; }
+.ov-trend .trend-range-btn { padding: 1px 6px; font-size: 9px; }
+.ov-trend .panel-body { padding: 2px 8px 6px; }
+.overview-trend-chart { width: 100%; height: 196px; overflow: hidden; }
+.overview-trend-chart > div { max-width: 100% !important; }
+.ov-trend .trend-fallback { padding: 18px 12px; }
+
+/* 2) 情绪结构：header 只留 严重度 + 赚钱/亏钱/综合 chips；note 在 title */
+.ov-market-head { gap: 3px; }
+.ov-market-head .stage-head { flex-wrap: wrap; row-gap: 2px; }
+.stage-brief { font-family: var(--mono); font-size: 9px; color: var(--text-2); line-height: 1.5; white-space: normal; }
+
+/* 3) 核心池 3 行卡：名称+角色+风险chips+涨幅 / 板数·成交额·题材 / 首封·开板·封单质 */
+.core-group .core-card .cc-top { flex-wrap: wrap; row-gap: 2px; }
+.core-group .core-card .cc-top .cc-risk-chips { margin-top: 0; flex-wrap: nowrap; }
+.core-group .core-card .cc-top .risk-chip { font-size: 8px; padding: 0 3px; line-height: 1.5; }
+.core-group .core-card .cc-info-line { display: block; min-width: 0; margin-top: 0; }
+.core-group .core-card .cc-info-line .cc-kawei {
+  display: block; font-size: 8.5px; line-height: 1.35; color: var(--text-3);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; overflow-wrap: normal;
+}
+.core-group .core-card .cc-meta-line { flex-wrap: nowrap; overflow: hidden; }
+.core-group .core-card .cc-meta-line .cc-theme { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.core-group .core-card { gap: 1px; padding: 5px 8px; }
+.cg-hint { display: none; }
+
+/* 4) 主线/隔夜去文字化后的头部更紧凑 */
+.overnight-strip { align-items: center; }
+.os-quotes { row-gap: 2px; }
+.ov-pulse .pulse-body { gap: 4px; }
+
+@media (max-width: 900px) {
+  .ov-grid-trend { grid-template-columns: 1fr; }
+  .overview-trend-chart { height: 190px; }
+  .ov-trend .panel-meta { margin-left: 0; width: 100%; }
+  .core-group .core-card .cc-info-line .cc-kawei { white-space: normal; overflow: visible; text-overflow: clip; }
+  .core-group .core-card .cc-meta-line { flex-wrap: wrap; }
+  .core-group .core-card .cc-meta-line .cc-theme { white-space: normal; overflow: visible; }
+}
+
+/* task-43 收尾：折叠后的总览下排不再保留固定高度空白；移动端核心池头部不再挤压 meta */
+#page-overview .ov-grid-main > .panel.v4-collapsed {
+  height: auto !important;
+  min-height: 0 !important;
+  flex: none;
+}
+@media (max-width: 900px) {
+  #page-overview .ov-core .panel-head { flex-wrap: wrap; row-gap: 3px; }
+  #page-overview .ov-core .panel-head .link-more { display: none; }
+  #page-overview .ov-core .panel-meta { order: 3; flex: 1 1 100%; margin-left: 0; }
+  #page-overview .ov-core .v4-toggle { margin-left: auto; }
+}
+
+/* task-43 收尾 2：总览下排折叠时彻底收起（不留 min-height 空白 / 不拉伸），展开后才显示脚注链接 */
+#page-overview .ov-grid-main { min-height: 0; align-items: start; }
+#page-overview .ov-grid-main > .panel { align-self: start; }
+#page-overview .ov-grid-main > .panel.v4-collapsed > .v4-foot-more { display: none; }
