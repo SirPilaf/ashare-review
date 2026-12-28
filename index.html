@@ -65,7 +65,6 @@
     <button type="button" class="status-item" data-jump="detail" title="涨停 / 跌停 → 涨停明细">
       <span class="si-label">涨停 / 跌停</span>
       <span class="si-value status-zt-dt"><span id="status-zt" class="si-zt">--</span><span class="si-sep"> / </span><span id="status-dt" class="si-dt">--</span></span>
-      <span class="si-sub">涨停 / 跌停</span>
     </button>
     <button type="button" class="status-item" data-jump="review" data-anchor="review-step-2" title="量能区间 → 复盘第②步">
       <span class="si-label">市场量能</span>
@@ -122,7 +121,6 @@
           <span class="os-title">隔夜映射</span>
           <div class="os-quotes" id="overnight-quotes"></div>
           <div class="os-mapping" id="overnight-mapping"></div>
-          <span class="os-summary" id="overnight-summary"></span>
         </section>
         <button type="button" class="risk-badge" id="risk-badge" hidden title="查看风险雷达（风险公告 / 解禁 / 财经日历）">
           <span class="rb-icon" aria-hidden="true">⚠</span>
@@ -139,19 +137,51 @@
               <span class="sev-chip" id="sev-chip" hidden>严重度 --</span>
               <span class="stage-brief" id="sev-brief"></span>
             </div>
-            <p class="sev-note" id="sev-note" hidden></p>
           </div>
           <div class="kpi-grid-compact" id="kpi-grid" aria-label="情绪结构指标"></div>
         </section>
 
         <section class="panel ov-pulse" id="panel-theme-pulse" aria-label="主线题材与升温分支">
           <header class="panel-head">
-            <h2>主线题材（涨停家数口径）</h2>
+            <h2 title="主线=单板块涨停家数（同花顺涨停板块统计 rank=1）">主线题材</h2>
             <span class="panel-meta" id="theme-pulse-meta">--</span>
             <a class="link-more" href="#/themes">题材页 →</a>
           </header>
           <div class="panel-body pulse-body" id="theme-pulse-body">
             <div class="loading">加载中…</div>
+          </div>
+        </section>
+      </div>
+
+      <div class="ov-grid ov-grid-trend" id="ov-trend-row" hidden>
+        <section class="panel ov-trend" id="panel-ov-sentiment-trend" aria-label="情绪周期趋势">
+          <header class="panel-head">
+            <h2>情绪周期</h2>
+            <div class="trend-range ov-trend-range" id="ov-sentiment-range" role="group" aria-label="区间">
+              <button type="button" class="trend-range-btn" data-ov-range="20">20日</button>
+              <button type="button" class="trend-range-btn active" data-ov-range="60">60日</button>
+              <button type="button" class="trend-range-btn" data-ov-range="120">120日</button>
+            </div>
+            <span class="panel-meta" id="ov-sentiment-meta">--</span>
+          </header>
+          <div class="panel-body">
+            <div class="overview-trend-chart" id="ov-trend-sentiment-chart" role="img" aria-label="情绪周期折线图"></div>
+            <div class="trend-fallback" id="ov-sentiment-fallback" hidden></div>
+          </div>
+        </section>
+        <section class="panel ov-trend" id="panel-ov-volume-trend" aria-label="量能趋势">
+          <header class="panel-head">
+            <h2>量能</h2>
+            <div class="trend-range ov-trend-range" id="ov-volume-range" role="group" aria-label="区间">
+              <button type="button" class="trend-range-btn" data-ov-range="20">20日</button>
+              <button type="button" class="trend-range-btn active" data-ov-range="60">60日</button>
+              <button type="button" class="trend-range-btn" data-ov-range="120">120日</button>
+            </div>
+            <span class="panel-meta" id="ov-volume-meta">--</span>
+          </header>
+          <div class="panel-body">
+            <div class="overview-trend-chart" id="ov-trend-volume-chart" role="img" aria-label="量能折线图"></div>
+            <div class="trend-fallback" id="ov-volume-fallback" hidden></div>
           </div>
         </section>
       </div>
@@ -582,7 +612,7 @@
           <header class="panel-head"><h2>模块含义</h2></header>
           <div class="panel-body">
             <dl class="help-dl">
-              <dt>情绪节点</dt><dd>冰点/启动/发酵/高潮/分歧/退潮 6 档 + 0-100 温度，综合涨停/跌停/炸板率/晋级率/溢价。首屏去重：顶部状态条保留 0=冰点分档等精简状态；总览情绪卡改为「情绪结构」——赚钱效应 / 亏钱效应（0-100）、严重度（轻/中/重 + 说明）、分梯队晋级率、昨日涨停溢价、昨日连板表现（红盘率/核按钮）、炸板大面率与指数槽（创业板指 / 科创50）。</dd>
+              <dt>情绪节点</dt><dd>冰点/启动/发酵/高潮/分歧/退潮 6 档 + 0-100 温度，综合涨停/跌停/炸板率/晋级率/溢价。顶部状态条保留精简状态（0=冰点分档）；总览情绪卡为「情绪结构」：赚钱效应 / 亏钱效应、严重度（轻/中/重）、分梯队晋级率、昨日涨停溢价、昨日连板表现、炸板大面率与指数槽（创业板指 / 科创50）；严重度说明放在标题 hover。总览趋势行：左「情绪周期」折线（涨停红/跌停绿 + 最高连板右轴）、右「量能」（成交额 + 5/20日均），区间 20/60/120 日（默认 60，会话记忆），缺 trends 整行隐藏。</dd>
               <dt>主线题材 / 升温分支</dt><dd>主线按「单板块涨停家数」（同花顺涨停板块统计 rank=1）统一口径；后端缺 mainline 时回退 theme_pulse.strongest 并标注「强度口径」。升温分支看明日轮动；强度分（正=强势，负=退潮）与环比 delta 仅作题材族参考。</dd>
               <dt>连板梯队</dt><dd>按板数降序；金色为空间板，断板/炸板折叠；4 板以下折叠进「其余梯队」。</dd>
               <dt>信号</dt><dd>首次突破 / 二波 / 趋势低吸 / 四层共振；每条附五道闸（绿=通过、黄=存疑、红=不通过、灰=待确认）与 detail 摘要。</dd>
@@ -629,10 +659,10 @@
               <li>全局搜索：输入代码/名称/题材/事件类型，↑↓ 选择、Enter 跳转、Esc 关闭；股票→明细、题材→题材页、事件→事件页。</li>
               <li>统计页（<code>#/stats</code>，不在左侧导航）龙虎榜：点席位标签筛选（机构净买/游资净买/北向参与/量化席位），「展开全部」看 40 条；点股票跳明细。明细表「榜」标记 hover 可看净买额+席位标签。</li>
               <li>龙虎榜右上切「席位胜率」：看类型胜率卡与席位排行（≥55% 红 / 45-55% 中性 / &lt;45% 绿），可按知名游资/机构/北向/高频筛选，「展开 30 条」看更多；席位表仅展示、不可点跳。</li>
-              <li>核心池：按后端 group 拆「情绪接力核心 / 趋势容量中军」两组，2×4 网格（每组默认 4 张 + 展开全部），不再横向裁切；卡片保留 名称/板数/成交额/角色/主题/标签，卡位/开板/封单质完整显示。风险 chips 仅高信号（高风险公告 / 近期解禁 / 机构净卖 / 大额净卖），核心池、信号卡、连板梯队个股均就地展示，最多 2 个 +N，悬停看详情；总览点核心卡→明细筛该股；信号页「只看核心」默认开（记忆设置）；明细「更多字段」辨识度/韧性列与「只看核心」开关；题材页可展开各题材的边缘/杂毛。</li><li>弱市/冰点：核心池卡片与信号卡上的「弱市抗跌」（青）、「冰点领涨」（金）标签，对应缩量弱市抱团抗跌、冰点反转先行走出来的核心机制；hover 可看韧性分、弱市α、冰点领先具体数值。</li>
-              <li>地位/卡位：核心池卡片上的地位徽章与「卡位 09:45 早封 · 开板7 · 封单质0.07」小字，说明个股在市场/题材中的地位与封板质量；明细「更多字段」可看「地位」「卡位」列，信号卡有 core_role 时显示地位小标。断板观察池点股票→明细筛选（不在涨停池则提示）。</li>
+              <li>核心池：按后端 group 拆「情绪接力核心 / 趋势容量中军」两组，2×4 网格（每组默认 4 张 + 展开全部），不再横向裁切；卡片精简为 3 行——名称+角色+涨幅 / 板数·成交额·题材 / 首封·开板·封单质，辨识度/韧性/评分/标签等移到悬停 title；风险 chips 仅高信号（高风险公告 / 近期解禁 / 机构净卖 / 大额净卖），核心池、信号卡、连板梯队个股均就地展示，最多 2 个 +N；总览点核心卡→明细筛该股；信号页「只看核心」默认开；明细「更多字段」辨识度/韧性列与「只看核心」开关；题材页可展开各题材的边缘/杂毛。</li><li>弱市/冰点：信号卡上的「弱市抗跌」（青）、「冰点领涨」（金）标签，对应缩量弱市抱团抗跌、冰点反转先行走出来的核心机制；核心池卡片不再直接占行显示，hover title 可看韧性分、弱市α、冰点领先具体数值。</li>
+              <li>地位/卡位：核心池卡片保留角色徽章与「首封 09:45 · 开板 7 · 封单质 0.07」compact 小字（早封/卡位加分等完整口径在 hover title），说明个股在市场/题材中的地位与封板质量；明细「更多字段」可看「地位」「卡位」列，信号卡有 core_role 时显示地位小标。断板观察池点股票→明细筛选（不在涨停池则提示）。</li>
               <li>v4 布局：左侧分组导航（每日复盘 / 市场研究 / 风险与事件 + 底部帮助/刷新，统计页不占导航；移动端 ☰ 汉堡抽屉）、顶部状态条 6 项（日期 / 情绪节点 / 涨停跌停 / 量能 / 最高连板 / 主线题材，点击可跳转）；每页标题右侧「展开全部 / 收起全部」；内容卡片右上角统一「展开 ▾ / 收起 ▴」，表格默认 5 行、列表默认 5-10 条，超出显示「显示全部 (N)」；卡片底部「查看全部 →」跳转对应页；折叠状态在本次会话内记忆。静态分享站（GitHub Pages，无 /api）会自动隐藏 刷新/重新加载/回看，并显示「静态快照 MM-DD」。</li>
-              <li>复盘页：顶部 sticky ①-⑧ 步骤导航（点击锚点跳转+高亮当前步），默认展开 ①②③、其余折叠；可用页面右侧「展开全部 / 收起全部」切换。③/④之间有「情绪与量能趋势」卡（默认折叠懒加载；Tabs：情绪周期 / 接力质量 / 量能；区间 20/60/120 日，默认 60；Tab/区间本次会话记忆）。第④步涨跌分布含今日 vs 昨日柱状图；第⑥步榜单可展开全部涨停/成交额名单，第⑧步可对照宽基 ETF 放量情况与容量核心池。</li>
+              <li>复盘页：顶部 sticky ①-⑧ 步骤导航（点击锚点跳转+高亮当前步），默认展开 ①②③、其余折叠；可用页面右侧「展开全部 / 收起全部」切换。③/④之间有「情绪与量能趋势」卡（默认展开；可收起；Tabs：情绪周期 / 接力质量 / 量能；区间 20/60/120 日，默认 60；Tab/区间本次会话记忆）。第④步涨跌分布含今日 vs 昨日柱状图；第⑥步榜单可展开全部涨停/成交额名单，第⑧步可对照宽基 ETF 放量情况与容量核心池。</li>
               <li>风险页财经日历：按「全部/解禁/新股/财报」筛选；「重要」「关注池」高亮，财报预约醒目色。</li>
             </ul>
           </div>
