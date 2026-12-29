@@ -1,6 +1,6 @@
 {
  "date": "2026-12-29",
- "generated_at": "2026-12-29T17:40:34",
+ "generated_at": "2026-12-29T23:59:28",
  "data_quality": {
   "kline_stocks": 4874,
   "kline_ratio": 0.9943,
@@ -43,6 +43,7 @@
    "情绪扩展 v3.17：sentiment.continuation（昨日涨停/连板今日平均涨幅与红盘率、核按钮=跌停或≤-9.5%、1→2/2→3/3→4 晋级率 n/hit/rate、炸板大面率=炸板且收盘≤0 或最高价→收盘回撤≥5%、昨日涨停今日平均/红盘率）；sentiment.score_detail（earn 赚钱效应 0-100 / loss 亏钱效应 0-100 / severity 轻中重 / severity_note；公式见 definitions；不改 stage score 与分档）；当日：昨日涨停今日平均 2.64%、红盘率 0.6279，炸板大面 0/14；earn 59.3 / loss 19.5 / severity 轻",
    "核心/信号风险摘要 v3.17：core_pool.market_core[] 与 themes[].core[] 增 group（relay=总龙/空间高度/分支老大/情绪风标/妖股/连板≥2；其余 trend）、risk（仅高风险公告 level/tags/title/date，不把「异常波动」当风险）、unlock（近期解禁标记）、lhb（net_amt/inst_net/youzi_net/tags）；signals.*[] 每条增 risk/unlock/lhb 摘要；risk.unlock_marks 按 code 索引",
    "趋势数据 v3.18：trends.sentiment = metrics_daily 全量 189 个交易日（2026-03-25 ~ 2026-12-29，升序不截断；amount_yi=成交额亿元，amount_avg5/avg20=前5/20日均值（不足为 null）；promote_1to2/2to3/3to4 来自 promote_json，rate 为 0-1 小数）；trends.families = 同花顺涨停板块前20成分股按题材族去重并集涨停家数（41 日，2026-11-03 ~ 2026-12-29；17 个族；0=当日该族无板块前20，属低估口径）；仅用于趋势展示，不改其他字段/信号/评分",
+   "低吸观察池 v3.19（非信号，只记录）：dip_watch.items = 当日 dip 预筛选池（signals + signals_dropped 的 dip，仅 趋势大票回踩MA60 / 趋势大票深跌放量确认，剔除 legacy 大趋势低吸/短线低吸；含被 stage/fmc 剔除项） + cross4 观察标记（一阳穿四线主口径A：开盘<MA5/10/20/30 最低、收盘>四线最高、收阳；kline 原值计算）；只记录、不进入评分/共振/自动信号，signals 规则不变；shadow = 2026-11-03 起影子跟踪（data/dip_watch_shadow.jsonl；ex1/3/5/10=事件日收盘→T+h 收盘相对全A等权超额，未到期 null；hold5/broke 仅 cross4 按 R27 口径）；当前：items 3 只；shadow n=80 / cross4=5 / 已满5日=72；ex5_all=0.18%（胜率 0.4444），cross4 ex5=2.6%（胜率 0.6，n=5）→ cross4 样本小，仅观察，不构成买入依据",
    "leader 双轨 v3.17.1：leader = 主题材龙头（leader_basis=primary；优先「主题材=该题材」最高板成员，全市场唯一不重复）；无主题材成员的板块 leader = board_high（该板块官方最高板成员，按同花顺涨停板块明细/连板最高取，leader_basis=board_high，同一票可作多板块最高板，如 华为概念/机器人概念/无人机=广东鸿图 4板）；同时保留 board_high 字段（不随 leader 回退丢失）；mainline / theme_pulse.strongest / theme_pulse.warming / themes[] / families（及 core_pool.themes、family_groups）均带 leader/board_high/leader_basis；当日 mainline=机器人概念：leader={'code': '002212', 'name': '天融信', 'consecutive': 4}（primary），board_high={'code': '002212', 'name': '天融信', 'consecutive': 4}"
   ]
  },
@@ -11758,7 +11759,7 @@
   "summary": "纳斯达克 -0.38%、道琼斯 -0.11%、富时A50期货 +1.06%、恒生科技 +0.99% → 外围分化，映射方向分化：AI算力/半导体、大盘/风险偏好"
  },
  "risk": {
-  "generated_at": "2026-12-29T17:40:33",
+  "generated_at": "2026-12-29T23:59:19",
   "date": "2026-12-29",
   "summary": {
    "high": 4,
@@ -19334,7 +19335,7 @@
   ]
  },
  "lhb_stats": {
-  "generated_at": "2026-12-29T17:40:33",
+  "generated_at": "2026-12-29T23:59:19",
   "window_days": 60,
   "date_range": [
    "2026-09-30",
@@ -21546,7 +21547,7 @@
  ],
  "core_pool": {
   "date": "2026-12-29",
-  "generated_at": "2026-12-29T17:40:33",
+  "generated_at": "2026-12-29T23:59:20",
   "summary": {
    "zt": 60,
    "strong": 57,
@@ -27803,7 +27804,7 @@
   ]
  },
  "news": {
-  "generated_at": "2026-12-29T17:40:34",
+  "generated_at": "2026-12-29T23:59:23",
   "items": [
    {
     "time": "2026-12-29 15:04",
@@ -28213,7 +28214,7 @@
   }
  },
  "capacity_core": {
-  "generated_at": "2026-12-29T17:40:34",
+  "generated_at": "2026-12-29T23:59:22",
   "items": [
    {
     "code": "300308",
@@ -28548,7 +28549,7 @@
   "count": 16
  },
  "review_flow": {
-  "generated_at": "2026-12-29T17:40:34",
+  "generated_at": "2026-12-29T23:59:27",
   "date": "2026-12-29",
   "step1_index": {
    "items": [
@@ -30452,7 +30453,7 @@
   }
  },
  "trends": {
-  "generated_at": "2026-12-29T17:40:34",
+  "generated_at": "2026-12-29T23:59:23",
   "sentiment": [
    {
     "date": "2026-03-25",
@@ -36879,5 +36880,75 @@
    ]
   },
   "note": "trends v3.18：sentiment = metrics_daily 全量交易日（升序、不截断；amount_yi=成交额亿元，amount_avg5_yi/avg20_yi 为前 5/20 个交易日均值（不足则为 null）；promote_1to2/2to3/3to4 来自 promote_json，rate 为 0-1 小数；stage = freeze/start/ferment/climax/diverge/ebb）；families = 同花顺涨停板块统计前 20 板块的涨停股成分股按题材族（theme._family_of）去重并集后的涨停家数（同一股票只计一次，首板/连板不区分）；dates 为 39 个交易日；0 = 当日该族无板块进入前 20（低估口径）；本数据仅用于趋势展示，不参与信号/评分"
+ },
+ "dip_watch": {
+  "date": "2026-12-29",
+  "note": "低吸观察池（非信号）：只记录、不进入评分/共振/自动信号；来源=signals+signals_dropped 的 dip 预筛选池（仅 趋势大票回踩MA60 / 趋势大票深跌放量确认，剔除 legacy 大趋势低吸/短线低吸）；cross4=当日一阳穿四线主口径A（开盘<MA5/10/20/30最低、收盘>四线最高、收阳；kline），仅作观察标签，不构成买入依据",
+  "items": [
+   {
+    "code": "688120",
+    "name": "华海清科",
+    "dip_mode": "趋势大票回踩MA60",
+    "source": "dropped",
+    "drop_reason": "stage_start",
+    "stage": "start",
+    "is_big_cap": true,
+    "cross4": false,
+    "cross4_basis": "A",
+    "close": 198.64,
+    "pct": 1.87,
+    "prior_gain": 156.8,
+    "dd_from_peak": -42.3,
+    "float_mktcap_yi": 986.6
+   },
+   {
+    "code": "000938",
+    "name": "紫光股份",
+    "dip_mode": "趋势大票回踩MA60",
+    "source": "dropped",
+    "drop_reason": "stage_start",
+    "stage": "start",
+    "is_big_cap": true,
+    "cross4": false,
+    "cross4_basis": "A",
+    "close": 24.26,
+    "pct": 7.16,
+    "prior_gain": 91.1,
+    "dd_from_peak": -46.0,
+    "float_mktcap_yi": 693.9
+   },
+   {
+    "code": "688037",
+    "name": "芯源微",
+    "dip_mode": "趋势大票回踩MA60",
+    "source": "dropped",
+    "drop_reason": "stage_start",
+    "stage": "start",
+    "is_big_cap": true,
+    "cross4": false,
+    "cross4_basis": "A",
+    "close": 278.37,
+    "pct": 1.97,
+    "prior_gain": 252.7,
+    "dd_from_peak": -36.6,
+    "float_mktcap_yi": 562.6
+   }
+  ],
+  "shadow": {
+   "since": "2026-11-03",
+   "as_of": "2026-12-29",
+   "n": 80,
+   "cross4_n": 5,
+   "resolved_ex5_n": 72,
+   "ex5_all": 0.18,
+   "win_all": 0.4444,
+   "ex5_cross4": 2.6,
+   "win_cross4": 0.6,
+   "cross4_n_ex5": 5,
+   "ex5_no_cross4": 0.0,
+   "win_no_cross4": 0.4328,
+   "no_cross4_n_ex5": 67,
+   "note": "影子跟踪（非信号）：since 2026-11-03；ex1/ex3/ex5/ex10=事件日收盘→T+h 收盘相对全A等权超额（kline 收盘，全A等权=当日与目标日均有的全部股票等权均值；未到期/缺数据=null）；win=ex5>0 比例；hold5/broke 仅 cross4 样本按 R27 口径（阳穿后 5 交易日内收盘跌破事件日开盘价或四线最低=破回，否则守住）；cross4 样本<5 时仅作样本不足提示；只作观察说明，不构成买入依据；cross4 已满5日样本 5 个（小样本，仅观察）"
+  }
  }
 }
