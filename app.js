@@ -1876,19 +1876,170 @@
     });
   }
 
+  /* ============================================================
+   * task-45：低吸观察池（dip_watch，非信号）
+   * 仅展示，不改变 dip 信号列表 / 评分 / 共振 / 自动信号；缺 dip_watch 隐藏
+   * ============================================================ */
+  const DIP_WATCH_MODE_MAP = {
+    ma60_pullback: '趋势大票回踩MA60',
+    trend_big_pullback_ma60: '趋势大票回踩MA60',
+    pullback_ma60: '趋势大票回踩MA60',
+    deep_volume: '趋势大票深跌放量确认',
+    trend_big_deep_volume: '趋势大票深跌放量确认',
+    deep_drop_volume: '趋势大票深跌放量确认'
+  };
+  function dipWatchModeLabel(value) {
+    if (value == null || value === '') return '低吸观察';
+    const s = String(value);
+    if (/[\u4e00-\u9fa5]/.test(s)) return s;
+    if (DIP_WATCH_MODE_MAP[s]) return DIP_WATCH_MODE_MAP[s];
+    if (/ma60|pullback|回踩/i.test(s)) return '趋势大票回踩MA60';
+    if (/deep|volume|放量/i.test(s)) return '趋势大票深跌放量确认';
+    return s;
+  }
+  function dipWatchStageLabel(stage) {
+    if (stage == null || stage === '') return '';
+    const s = String(stage);
+    return STAGE_LABELS[s] || s;
+  }
+  function dipWatchSourceText(item) {
+    if (!item) return '观察池（未成信号）';
+    if (item.source === 'signal') return '已入低吸信号';
+    const raw = String(item.drop_reason == null ? '' : item.drop_reason);
+    const stageMatch = raw.match(/^stage[_-]([a-z]+)$/i);
+    if (stageMatch) {
+      const code = stageMatch[1].toLowerCase();
+      return '阶段过滤：' + (STAGE_LABELS[code] || code);
+    }
+    return '观察池（未成信号）';
+  }
+  function dipWatchPctText(value) {
+    const n = toNum(value);
+    return n == null ? '—' : (n > 0 ? '+' : '') + n.toFixed(2) + '%';
+  }
+  function dipWatchWinText(value) {
+    const n = toNum(value);
+    if (n == null) return '';
+    return (n <= 1 ? n * 100 : n).toFixed(2) + '%';
+  }
+  function dipWatchTitle(item) {
+    const parts = [];
+    if (item.dip_mode) parts.push(dipWatchModeLabel(item.dip_mode));
+    const stage = dipWatchStageLabel(item.stage);
+    if (stage) parts.push('阶段 ' + stage);
+    parts.push('来源 ' + dipWatchSourceText(item));
+    if (item.close != null) parts.push('收 ' + fmtNum(item.close, 2));
+    if (item.pct != null) parts.push('当日 ' + dipWatchPctText(item.pct));
+    if (item.prior_gain != null) parts.push('前期涨幅 ' + dipWatchPctText(item.prior_gain));
+    if (item.dd_from_peak != null) parts.push('距峰值 ' + dipWatchPctText(item.dd_from_peak));
+    if (item.float_mktcap_yi != null) parts.push('流通市值 ' + fmtNum(item.float_mktcap_yi, 1) + ' 亿');
+    parts.push(item.cross4 === true ? '一阳穿四线（观察标签，非信号）' : '未穿四线（观察标签，非信号）');
+    if (item.drop_reason && item.source !== 'signal') parts.push('剔除原因 ' + String(item.drop_reason));
+    return parts.join(' · ');
+  }
+  function dipWatchItemHTML(item) {
+    const source = item.source === 'signal' ? 'signal' : 'dropped';
+    const cross4 = item.cross4 === true;
+    const pct = toNum(item.pct);
+    const pctCls = pct == null ? '' : pct > 0 ? 'up' : pct < 0 ? 'down' : '';
+    const stage = dipWatchStageLabel(item.stage);
+    const sourceText = dipWatchSourceText(item);
+    const bigChip = item.is_big_cap === true
+      ? '<span class="dw-chip dw-big" title="大票（流通市值口径）">大票</span>'
+      : item.is_big_cap === false
+        ? '<span class="dw-chip" title="非大票">非大票</span>'
+        : '';
+    const crossChip = cross4
+      ? '<span class="dw-chip dw-cross4-on" title="一阳穿四线（观察标签，非信号；口径 ' + esc(item.cross4_basis || 'A') + '）">一阳穿四线</span>'
+      : '<span class="dw-chip dw-cross4-off" title="未穿四线（观察标签，非信号）">未穿四线</span>';
+    return '<div class="dw-item" data-code="' + esc(item.code || '') + '" data-name="' + esc(item.name || '') + '" data-source="' + source + '" data-cross4="' + (cross4 ? '1' : '0') + '" title="' + esc(dipWatchTitle(item)) + '">' +
+      '<div class="dw-main"><span class="dw-name">' + esc(item.name || '—') + '</span><span class="dw-code">' + esc(item.code || '') + '</span>' +
+      (stage ? '<span class="dw-chip dw-stage" title="阶段标签">' + esc(stage) + '</span>' : '') +
+      '<span class="dw-chip ' + (source === 'signal' ? 'dw-signal-src' : 'dw-reason') + '" title="' + esc(source === 'signal' ? '已进入低吸信号列表（仍仅观察展示）' : '来源 / 剔除原因：' + (item.drop_reason || '观察池')) + '">' + esc(sourceText) + '</span>' +
+      bigChip + crossChip + '</div>' +
+      '<div class="dw-side"><span class="dw-mode">' + esc(dipWatchModeLabel(item.dip_mode)) + '</span>' +
+      '<span class="dw-pct ' + pctCls + '">' + (pct == null ? '—' : dipWatchPctText(pct)) + '</span></div>' +
+      '</div>';
+  }
+  function dipWatchShadowHTML(dw) {
+    const sh = (dw && dw.shadow && typeof dw.shadow === 'object') ? dw.shadow : null;
+    if (!sh) return '';
+    const n = toNum(sh.n);
+    const cross4N = toNum(sh.cross4_n);
+    const ex5All = toNum(sh.ex5_all);
+    const winAll = toNum(sh.win_all);
+    const ex5Cross4 = toNum(sh.ex5_cross4);
+    const cross4SampleRaw = toNum(sh.cross4_n_ex5);
+    const cross4Sample = cross4SampleRaw != null ? cross4SampleRaw : cross4N;
+    const ex5No = toNum(sh.ex5_no_cross4);
+    const winCross4 = toNum(sh.win_cross4 != null ? sh.win_cross4 : (sh.win_cross4_rate != null ? sh.win_cross4_rate : sh.cross4_win));
+    const winNo = toNum(sh.win_no_cross4 != null ? sh.win_no_cross4 : (sh.win_no_cross4_rate != null ? sh.win_no_cross4_rate : sh.no_cross4_win));
+    const bits = [];
+    if (n != null) bits.push('观察池累计 ' + fmtInt(n) + ' 个');
+    if (cross4N != null) bits.push('其中一阳穿四线 ' + fmtInt(cross4N) + ' 个');
+    const resolvedN = toNum(sh.resolved_ex5_n);
+    const noCrossN = toNum(sh.no_cross4_n_ex5);
+    const exBits = [];
+    if (ex5All != null) exBits.push('全部 ' + dipWatchPctText(ex5All) + (winAll != null ? '/胜率 ' + dipWatchWinText(winAll) : '') + (resolvedN != null ? '，样本 ' + fmtInt(resolvedN) : ''));
+    if (ex5Cross4 != null || cross4Sample != null) {
+      exBits.push('穿四线 ' + dipWatchPctText(ex5Cross4) + (winCross4 != null ? '/胜率 ' + dipWatchWinText(winCross4) : '') + (cross4Sample != null ? '，样本 ' + fmtInt(cross4Sample) : ''));
+    }
+    if (ex5No != null) exBits.push('未穿 ' + dipWatchPctText(ex5No) + (winNo != null ? '/胜率 ' + dipWatchWinText(winNo) : '') + (noCrossN != null ? '，样本 ' + fmtInt(noCrossN) : ''));
+    if (exBits.length) bits.push('5日超额（' + exBits.join('；') + '）');
+    if (!bits.length) return '';
+    const noteText = String(sh.note || '');
+    // 样本提示：穿四线已满5日样本 <5 → 「样本不足，仅作观察」；=5 或后端 note 明示小样本 → 「小样本，仅作观察」（不硬编码样本不足）
+    const lowSample = cross4Sample != null && cross4Sample < 5;
+    const smallSample = !lowSample && ((cross4Sample != null && cross4Sample <= 10) || /小样本|样本偏小/.test(noteText));
+    const sampleText = lowSample ? '样本不足，仅作观察' : (smallSample ? '小样本，仅作观察' : '');
+    const since = sh.since ? String(sh.since) : '';
+    const asOf = sh.as_of ? String(sh.as_of) : (dw.date || '');
+    const titleText = [
+      noteText,
+      (since || asOf) ? ('影子回填 ' + (since || '--') + ' ~ ' + (asOf || '--')) : '',
+      resolvedN != null ? ('全部已满5日样本 ' + fmtInt(resolvedN) + ' 个；穿四线已满5日样本 ' + (cross4Sample == null ? '—' : fmtInt(cross4Sample)) + ' 个') : '',
+      '仅作观察，不构成买入依据'
+    ].filter(Boolean).join(' ｜ ');
+    return '<div class="dip-watch-shadow" title="' + esc(titleText) + '">' +
+      '<span class="dw-shadow-label">影子统计（非信号）</span>' +
+      '<span class="dw-shadow-text">' + esc(bits.join(' · ')) + '</span>' +
+      (sampleText ? '<span class="dw-chip dw-low-sample" title="一阳穿四线已满5日样本 ' + (cross4Sample == null ? '不足' : fmtInt(cross4Sample) + ' 个') + '，' + sampleText + '">' + sampleText + '</span>' : '') +
+      '</div>';
+  }
+  function dipWatchHTML() {
+    const dw = (state.data && state.data.dip_watch && typeof state.data.dip_watch === 'object') ? state.data.dip_watch : null;
+    if (!dw) return '';
+    const items = Array.isArray(dw.items) ? dw.items.filter(Boolean) : [];
+    const listHTML = items.length
+      ? '<div class="dw-list">' + items.map(dipWatchItemHTML).join('') + '</div>'
+      : '<div class="dw-empty">今日无低吸观察候选</div>';
+    const note = dw.note ? String(dw.note) : '';
+    return '<section class="dip-watch" id="dip-watch" aria-label="低吸观察池（非信号）">' +
+      '<div class="dip-watch-head"><h3 class="dip-watch-title">低吸观察池（非信号）</h3>' +
+      '<span class="dip-watch-badge" title="仅观察：不进入评分 / 共振 / 自动信号；一阳穿四线为观察标签，不是信号">仅观察 · 非信号</span>' +
+      '<span class="dip-watch-date">数据日 ' + esc(dw.date || '--') + '</span></div>' +
+      '<p class="dip-watch-note">仅观察，不进入评分 / 共振 / 自动信号；一阳穿四线为观察标签，非信号，不构成买入依据。</p>' +
+      (note ? '<p class="dip-watch-note dip-watch-origin" title="' + esc(note) + '">' + esc(note) + '</p>' : '') +
+      listHTML +
+      dipWatchShadowHTML(dw) +
+      '</section>';
+  }
+
   function renderSignalBody() {
     const body = $('signals-body');
     const signals = visibleSignals((state.data && state.data.signals) || {});
     const summary = signalCounts(signals);
     const tab = SIGNAL_TABS.find(function (t) { return t.key === state.signalTab; }) || SIGNAL_TABS[0];
     const list = Array.isArray(signals[tab.key]) ? signals[tab.key] : [];
+    // task-45：低吸观察池（非信号）独立于 dip 信号，只作观察展示；不参与计数/评分/共振/自动信号
+    const watchHTML = tab.key === 'dip' ? dipWatchHTML() : '';
 
     if (!list.length) {
       const others = SIGNAL_TABS.filter(function (t) {
         return t.key !== tab.key && summary.counts[t.key] > 0;
       }).map(function (t) { return t.label + ' ' + summary.counts[t.key]; });
       const finished = summary.total > 0;
-      body.innerHTML = '<div class="empty-state">' +
+      body.innerHTML = watchHTML + '<div class="empty-state">' +
         '<div class="radar"></div>' +
         '<div class="empty-title">' + esc(finished ? '本日无' + tab.label + '候选' : '信号计算中') + '</div>' +
         '<div class="empty-sub">' + esc(finished ? tab.doneDesc : tab.emptyDesc) + '</div>' +
@@ -1899,7 +2050,7 @@
       return;
     }
 
-    body.innerHTML = '<div class="signal-list">' + list.map(function (item) {
+    body.innerHTML = watchHTML + '<div class="signal-list">' + list.map(function (item) {
       return tab.key === 'resonance' ? resonanceCardHTML(item) : signalCardHTML(item, tab);
     }).join('') + '</div>';
     if (!body.dataset.drawerBound) {
@@ -5647,6 +5798,10 @@
     el.style.display = '';
     try {
       const option = reviewTrendsOption(rows);
+      if (state.reviewTrendsChart && !el.querySelector('canvas')) {
+        try { state.reviewTrendsChart.dispose(); } catch (e) { /* ignore */ }
+        state.reviewTrendsChart = null;
+      }
       if (state.reviewTrendsChart) {
         state.reviewTrendsChart.setOption(option, true);
         state.reviewTrendsChart.resize();
@@ -5864,6 +6019,10 @@
       el.style.display = '';
       try {
         const option = cfg.build(rows);
+        if (state[cfg.key] && !el.querySelector('canvas')) {
+          try { state[cfg.key].dispose(); } catch (e) { /* ignore */ }
+          state[cfg.key] = null;
+        }
         if (state[cfg.key]) {
           state[cfg.key].setOption(option, true);
           state[cfg.key].resize();
@@ -6011,6 +6170,10 @@
     el.style.display = '';
     try {
       const option = themeTempOption(ds, top, n);
+      if (state.themeTempChart && !el.querySelector('canvas')) {
+        try { state.themeTempChart.dispose(); } catch (e) { /* ignore */ }
+        state.themeTempChart = null;
+      }
       if (state.themeTempChart) {
         state.themeTempChart.setOption(option, true);
         state.themeTempChart.resize();
@@ -6355,8 +6518,14 @@
     if (!el || typeof echarts === 'undefined') return;
     if (el.offsetParent === null || el.clientWidth < 30) return;
     if (state.reviewBreadthChart) {
-      try { state.reviewBreadthChart.resize(); } catch (err) { /* ignore */ }
-      return;
+      if (!el.querySelector('canvas')) {
+        // 隐藏期间 resize 等极端情况下 canvas 被移除：销毁重建，避免永久空白
+        try { state.reviewBreadthChart.dispose(); } catch (err) { /* ignore */ }
+        state.reviewBreadthChart = null;
+      } else {
+        try { state.reviewBreadthChart.resize(); } catch (err) { /* ignore */ }
+        return;
+      }
     }
     const rf = (state.data && state.data.review_flow) || {};
     const s4 = rf.step4_breadth || {};
@@ -7502,40 +7671,20 @@
     });
 
     window.addEventListener('resize', debounce(function () {
-      if (state.chart) {
+      // 仅对可见容器 resize；隐藏页/折叠卡不参与，避免 ECharts 在 0 宽下丢失 canvas（恢复时由展开/切页钩子重建）
+      const resizeIfVisible = function (chart) {
+        if (!chart) return;
         try {
-          state.chart.resize();
-        } catch (err) {
-          /* 忽略 resize 异常 */
-        }
-      }
-      if (state.reviewBreadthChart) {
-        try {
-          state.reviewBreadthChart.resize();
-        } catch (err) {
-          /* 忽略 resize 异常 */
-        }
-      }
-      if (state.reviewTrendsChart) {
-        try {
-          state.reviewTrendsChart.resize();
-        } catch (err) {
-          /* 忽略 resize 异常 */
-        }
-      }
-      if (state.themeTempChart) {
-        try {
-          state.themeTempChart.resize();
-        } catch (err) {
-          /* 忽略 resize 异常 */
-        }
-      }
-      if (state.ovSentimentTrendChart) {
-        try { state.ovSentimentTrendChart.resize(); } catch (err) { /* 忽略 resize 异常 */ }
-      }
-      if (state.ovVolumeTrendChart) {
-        try { state.ovVolumeTrendChart.resize(); } catch (err) { /* 忽略 resize 异常 */ }
-      }
+          const dom = chart.getDom ? chart.getDom() : null;
+          if (dom && dom.offsetParent !== null && dom.clientWidth > 0) chart.resize();
+        } catch (err) { /* 忽略 resize 异常 */ }
+      };
+      resizeIfVisible(state.chart);
+      resizeIfVisible(state.reviewBreadthChart);
+      resizeIfVisible(state.reviewTrendsChart);
+      resizeIfVisible(state.themeTempChart);
+      resizeIfVisible(state.ovSentimentTrendChart);
+      resizeIfVisible(state.ovVolumeTrendChart);
     }, 150));
 
     window.addEventListener('error', function (event) {
